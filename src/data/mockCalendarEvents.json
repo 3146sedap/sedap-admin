@@ -1,0 +1,156 @@
+[
+  {
+    "id": "evt-101",
+    "title": "Qishki menyu taqdimoti",
+    "startDate": "2026-11-29",
+    "endDate": "2026-12-02",
+    "startTime": "18:00",
+    "endTime": "21:30",
+    "category": "promo",
+    "color": "green",
+    "description": "Yangi mavsumiy taomlar degustatsiyasi va blogerlar uchun yopiq tadbir. Asosiy zal bezatiladi."
+  },
+  {
+    "id": "evt-102",
+    "title": "Go'sht va sabzavot yetkazish",
+    "startDate": "2026-12-04",
+    "endDate": "2026-12-04",
+    "startTime": "08:30",
+    "endTime": "10:00",
+    "category": "delivery",
+    "color": "blue",
+    "description": "Asosiy ta'minotchidan haftalik mahsulotlarni qabul qilish va ombor tekshiruvi."
+  },
+  {
+    "id": "evt-103",
+    "title": "Korporativ banket — Navro'z Tech",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-10",
+    "startTime": "19:00",
+    "endTime": "23:00",
+    "category": "banquet",
+    "color": "green",
+    "description": "65 kishilik uch kunlik konferensiya kechki ovqatlari. VIP zal va terassa band."
+  },
+  {
+    "id": "evt-104",
+    "title": "Oshpazlar treningi",
+    "startDate": "2026-12-11",
+    "endDate": "2026-12-12",
+    "startTime": "10:00",
+    "endTime": "14:00",
+    "category": "staff",
+    "color": "yellow",
+    "description": "Yangi gril texnikasi va taom bezash bo'yicha ichki master-klass."
+  },
+  {
+    "id": "evt-105",
+    "title": "Yangi yil bezak ishlari",
+    "startDate": "2026-12-14",
+    "endDate": "2026-12-17",
+    "startTime": null,
+    "endTime": null,
+    "category": "promo",
+    "color": "blue",
+    "description": "Zal, kirish qismi va vitrinani bayramona bezash. Kun bo'yi davom etadi."
+  },
+  {
+    "id": "evt-106",
+    "title": "VIP mehmonlar kechasi",
+    "startDate": "2026-12-19",
+    "endDate": "2026-12-19",
+    "startTime": "20:00",
+    "endTime": "23:30",
+    "category": "banquet",
+    "color": "red",
+    "description": "Doimiy mijozlar uchun maxsus jonli musiqa va 5 taomli degustatsion menyu."
+  },
+  {
+    "id": "evt-107",
+    "title": "Sanitariya va inventarizatsiya",
+    "startDate": "2026-12-21",
+    "endDate": "2026-12-21",
+    "startTime": "09:00",
+    "endTime": "12:00",
+    "category": "staff",
+    "color": "yellow",
+    "description": "Oylik oshxona sanitariya nazorati va mahsulot qoldiqlarini sanash."
+  },
+  {
+    "id": "evt-108",
+    "title": "Oila kuni aksiyasi",
+    "startDate": "2026-12-21",
+    "endDate": "2026-12-23",
+    "startTime": "12:00",
+    "endTime": "22:00",
+    "category": "promo",
+    "color": "green",
+    "description": "Bolalar menyusiga 25% chegirma va oilaviy setlarga bepul desert."
+  },
+  {
+    "id": "evt-109",
+    "title": "Kuryerlar yig'ilishi",
+    "startDate": "2026-12-21",
+    "endDate": "2026-12-21",
+    "startTime": "15:00",
+    "endTime": "16:30",
+    "category": "staff",
+    "color": "blue",
+    "description": "Bayram kunlari yetkazib berish grafigini tasdiqlash."
+  },
+  {
+    "id": "evt-110",
+    "title": "Shoshilinch ichimlik buyurtmasi",
+    "startDate": "2026-12-21",
+    "endDate": "2026-12-21",
+    "startTime": "17:00",
+    "endTime": "18:00",
+    "category": "delivery",
+    "color": "red",
+    "description": "Yangi yil banketlari uchun qo'shimcha sharbat va gazlangan ichimliklar."
+  },
+  {
+    "id": "evt-111",
+    "title": "Chegirmalar marafoni",
+    "startDate": "2026-12-24",
+    "endDate": "2026-12-28",
+    "startTime": null,
+    "endTime": null,
+    "category": "promo",
+    "color": "yellow",
+    "description": "Online buyurtmalar uchun promo-kod: SEDAP2027 (15% chegirma)."
+  },
+  {
+    "id": "evt-112",
+    "title": "Yangi yil gala-kechasi",
+    "startDate": "2026-12-30",
+    "endDate": "2027-01-02",
+    "startTime": "19:00",
+    "endTime": "01:00",
+    "category": "banquet",
+    "color": "red",
+    "description": "Asosiy bayram dasturi. Barcha zallar band, qo'shimcha ofitsiantlar jalb qilinadi."
+  },
+  {
+    "id": "evt-113",
+    "title": "Yanvar menyu yangilash",
+    "startDate": "2027-01-06",
+    "endDate": "2027-01-08",
+    "startTime": "11:00",
+    "endTime": "16:00",
+    "category": "staff",
+    "color": "blue",
+    "description": "Qishki menyudan eng yaxshi taomlarni saralash va narxlarni qayta ko'rish."
+  },
+  {
+    "id": "evt-114",
+    "title": "Mijozlar kechasi",
+    "startDate": "2027-01-15",
+    "endDate": "2027-01-15",
+    "startTime": "19:30",
+    "endTime": "22:30",
+    "category": "banquet",
+    "color": "green",
+    "description": "Loyalty dasturi a'zolari uchun maxsus kechki ovqat."
+  }
+]
