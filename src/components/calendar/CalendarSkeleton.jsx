@@ -1,32 +1,36 @@
-import { Card } from '../ui/Card'
-import { WEEKDAYS_SHORT } from '../../lib/calendarUtils'
+import { Card } from '../ui'
 
 export function CalendarSkeleton() {
   return (
-    <Card className="overflow-hidden animate-pulse" aria-label="Kalendar yuklanmoqda">
-      {/* Desktop skeleton */}
+    <Card
+      className="!p-0 overflow-hidden animate-pulse"
+      aria-busy="true"
+      aria-label="Kalendar yuklanmoqda"
+    >
+      {/* Desktop oy to'ri */}
       <div className="hidden md:block">
-        <div className="grid grid-cols-7 border-b border-[#EBEAF2] dark:border-[#2C3042] bg-[#FAF9FC] dark:bg-[#1A1D2B]">
-          {WEEKDAYS_SHORT.map((day) => (
-            <div key={day} className="px-3 py-3 text-center">
-              <div className="h-3.5 w-8 mx-auto rounded bg-[#E6E5EE] dark:bg-[#2F3347]" />
+        <div className="grid grid-cols-7 border-b border-slate-200 dark:border-slate-700 bg-[#F3F2F7]/70 dark:bg-slate-900/50">
+          {Array.from({ length: 7 }).map((_, idx) => (
+            <div key={idx} className="py-3 px-3 flex justify-center">
+              <div className="h-3.5 w-8 rounded bg-slate-200 dark:bg-slate-700" />
             </div>
           ))}
         </div>
-        <div className="divide-y divide-[#EBEAF2] dark:divide-[#2C3042]">
+
+        <div className="divide-y divide-slate-200 dark:divide-slate-700">
           {Array.from({ length: 5 }).map((_, weekIdx) => (
             <div
               key={weekIdx}
-              className="grid grid-cols-7 divide-x divide-[#EBEAF2] dark:divide-[#2C3042]"
+              className="grid grid-cols-7 min-h-[126px] divide-x divide-slate-200 dark:divide-slate-700"
             >
               {Array.from({ length: 7 }).map((__, dayIdx) => (
-                <div key={dayIdx} className="h-28 p-2.5 space-y-2">
-                  <div className="h-6 w-6 rounded-full bg-[#ECEBF3] dark:bg-[#2D3145]" />
+                <div key={dayIdx} className="p-2.5 space-y-2">
+                  <div className="h-6 w-6 rounded-full bg-slate-200/80 dark:bg-slate-700/70" />
                   {(weekIdx + dayIdx) % 3 === 0 && (
-                    <div className="h-5 w-full rounded-md bg-[#E6F7F1] dark:bg-[#00B074]/15" />
+                    <div className="h-5 w-full rounded-md bg-[#00B074]/15 dark:bg-[#00B074]/20" />
                   )}
                   {(weekIdx + dayIdx) % 4 === 1 && (
-                    <div className="h-5 w-4/5 rounded-md bg-[#E5F2FB] dark:bg-[#2D9CDB]/15" />
+                    <div className="h-5 w-4/5 rounded-md bg-[#2D9CDB]/15 dark:bg-[#2D9CDB]/20" />
                   )}
                 </div>
               ))}
@@ -35,17 +39,20 @@ export function CalendarSkeleton() {
         </div>
       </div>
 
-      {/* Mobile (375px) skeleton */}
+      {/* Mobil ko'rinish (375px) */}
       <div className="md:hidden p-4 space-y-4">
         <div className="grid grid-cols-7 gap-2">
+          {Array.from({ length: 7 }).map((_, idx) => (
+            <div key={idx} className="h-3 rounded bg-slate-200 dark:bg-slate-700" />
+          ))}
           {Array.from({ length: 35 }).map((_, idx) => (
-            <div key={idx} className="h-9 rounded-xl bg-[#ECEBF3] dark:bg-[#2D3145]" />
+            <div key={idx} className="h-10 rounded-xl bg-slate-100 dark:bg-slate-700/60" />
           ))}
         </div>
-        <div className="pt-2 space-y-3 border-t border-[#EBEAF2] dark:border-[#2C3042]">
-          <div className="h-4 w-40 rounded bg-[#E6E5EE] dark:bg-[#2F3347]" />
-          <div className="h-16 w-full rounded-xl bg-[#F3F2F7] dark:bg-[#25293A]" />
-          <div className="h-16 w-full rounded-xl bg-[#F3F2F7] dark:bg-[#25293A]" />
+        <div className="space-y-2.5 pt-2 border-t border-slate-200 dark:border-slate-700">
+          <div className="h-4 w-36 rounded bg-slate-200 dark:bg-slate-700" />
+          <div className="h-16 rounded-xl bg-slate-100 dark:bg-slate-700/60" />
+          <div className="h-16 rounded-xl bg-slate-100 dark:bg-slate-700/60" />
         </div>
       </div>
     </Card>

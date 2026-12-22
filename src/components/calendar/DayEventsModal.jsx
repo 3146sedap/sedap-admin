@@ -1,11 +1,12 @@
 import { useEffect } from 'react'
 import { Clock, Plus, X } from 'lucide-react'
-import { Button } from '../ui/Button'
+import { Button } from '../ui'
 import {
+  formatEventDateRange,
   formatEventTime,
   formatFullDate,
-  getCategoryLabel,
   getColorMeta,
+  isMultiDayEvent,
 } from '../../lib/calendarUtils'
 
 export function DayEventsModal({
@@ -29,55 +30,60 @@ export function DayEventsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1F2130]/50 backdrop-blur-[2px]"
-      onClick={onClose}
       role="dialog"
       aria-modal="true"
+      aria-labelledby="day-events-title"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]"
+      onClick={onClose}
     >
       <div
-        className="w-full max-w-md bg-white dark:bg-[#1E2130] border border-[#EBEAF2] dark:border-[#2C3042] rounded-2xl shadow-2xl overflow-hidden"
+        className="w-full max-w-md rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#EBEAF2] dark:border-[#2C3042]">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-700">
           <div>
-            <h3 className="text-base font-bold text-[#464255] dark:text-white">
+            <h2 id="day-events-title" className="text-base font-bold text-[#464255] dark:text-slate-100">
               {formatFullDate(dateKey)}
-            </h3>
-            <p className="text-xs text-[#8E8C9E] dark:text-[#9CA0B5]">
-              {events.length} ta tadbir
+            </h2>
+            <p className="text-xs text-[#A3A3A3] dark:text-slate-400">
+              Jami {events.length} ta tadbir
             </p>
           </div>
-          <Button variant="ghost" size="icon" onClick={onClose} aria-label="Yopish">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Yopish"
+            className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+          >
             <X className="w-4 h-4" />
-          </Button>
+          </button>
         </div>
 
         <div className="p-4 max-h-[60vh] overflow-y-auto space-y-2.5">
           {events.map((ev) => {
-            const color = getColorMeta(ev.color)
+            const colorMeta = getColorMeta(ev.color)
+            const multiDay = isMultiDayEvent(ev)
             return (
               <button
                 key={ev.id}
                 type="button"
                 onClick={() => onSelectEvent(ev)}
-                className="w-full text-left p-3.5 rounded-xl border border-[#EBEAF2] dark:border-[#2C3042] hover:border-[#00B074]/50 hover:bg-[#FAF9FC] dark:hover:bg-[#25293A] transition-colors cursor-pointer flex items-start gap-3"
+                className="w-full text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-[#00B074]/50 bg-[#F3F2F7]/50 dark:bg-slate-900/50 transition-colors cursor-pointer flex gap-3"
               >
                 <span
-                  className="w-1 self-stretch rounded-full shrink-0"
-                  style={{ backgroundColor: color.hex }}
+                  className={`w-1 rounded-full shrink-0 ${colorMeta.dotClass}`}
+                  style={!colorMeta.isPreset ? { backgroundColor: colorMeta.value } : undefined}
                 />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-sm text-[#464255] dark:text-white truncate">
-                      {ev.title}
-                    </span>
-                    <span className="text-[11px] font-semibold text-[#8E8C9E] shrink-0">
-                      {getCategoryLabel(ev.category)}
-                    </span>
-                  </div>
-                  <p className="mt-1 inline-flex items-center gap-1 text-xs text-[#8E8C9E] dark:text-[#9CA0B5]">
-                    <Clock className="w-3 h-3" />
-                    {formatEventTime(ev)}
+                <div className="min-w-0 flex-1 space-y-1">
+                  <span className={`inline-block px-2 py-0.5 rounded-md text-[10px] font-bold ${colorMeta.badgeClass}`}>
+                    {colorMeta.label}
+                  </span>
+                  <p className="text-sm font-semibold text-[#464255] dark:text-slate-100 truncate">
+                    {ev.title}
+                  </p>
+                  <p className="text-xs text-[#A3A3A3] dark:text-slate-400 inline-flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 shrink-0" />
+                    <span>{multiDay ? formatEventDateRange(ev) : formatEventTime(ev)}</span>
                   </p>
                 </div>
               </button>
@@ -86,10 +92,10 @@ export function DayEventsModal({
         </div>
 
         {canWrite && (
-          <div className="px-4 py-3 border-t border-[#EBEAF2] dark:border-[#2C3042] flex justify-end">
+          <div className="px-4 py-3 border-t border-slate-100 dark:border-slate-700 flex justify-end">
             <Button variant="primary" size="sm" onClick={() => onAddEvent(dateKey)}>
-              <Plus className="w-3.5 h-3.5" />
-              <span>Shu kunga qo‘shish</span>
+              <Plus className="w-4 h-4" />
+              <span>Shu kunga tadbir qo‘shish</span>
             </Button>
           </div>
         )}

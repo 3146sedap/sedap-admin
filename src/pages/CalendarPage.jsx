@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react'
-import { AlertTriangle, CalendarOff, Plus, RotateCcw } from 'lucide-react'
+import { Plus } from 'lucide-react'
+import { PERMISSIONS } from '../config/permissions'
+import { useAuth } from '../context/AuthContext'
 import { useApi } from '../hooks/useApi'
 import {
   createCalendarEvent,
   deleteCalendarEvent,
-  fetchCalendarEvents,
+  getCalendarEvents,
   updateCalendarEvent,
 } from '../lib/calendarApi'
 import {
@@ -12,32 +14,34 @@ import {
   formatMonthTitle,
   getEventsForDay,
   getEventsForMonth,
+  getMonthQueryRange,
   getMonthStats,
   getTodayKey,
+  normalizeEvent,
 } from '../lib/calendarUtils'
-import { Card } from '../components/ui/Card'
-import { Button } from '../components/ui/Button'
+import { Button, Card, EmptyState, ErrorState } from '../components/ui'
 import { CalendarToolbar } from '../components/calendar/CalendarToolbar'
 import { CalendarSkeleton } from '../components/calendar/CalendarSkeleton'
 import { MonthGrid } from '../components/calendar/MonthGrid'
-import { MobileAgenda } from '../components/calendar/MobileAgenda'
+import { MobileCalendar } from '../components/calendar/MobileCalendar'
 import { EventDetailModal } from '../components/calendar/EventDetailModal'
 import { EventFormModal } from '../components/calendar/EventFormModal'
 import { DayEventsModal } from '../components/calendar/DayEventsModal'
 
 /**
  * Calendar sahifasi (/calendar)
- * Ruxsat: calendar.read
- *
- * AuthContext tayyor bo'lgach `canWrite` prop'ini quyidagicha ulang:
- *   const { can } = useAuth()
- *   const canWrite = can('calendar.write')
+ * Ruxsat: calendar.read (ko'rish), calendar.write (qo'shish/tahrirlash/o'chirish)
+ * API: sedap-backend /api/events ({ items, total, page, limit })
  */
-export default function Calendar({ canWrite = true }) {
-  const today = useMemo(() => new Date(), [])
-  const [viewYear, setViewYear] = useState(today.getFullYear())
-  const [viewMonth, setViewMonth] = useState(today.getMonth())
+export default function CalendarPage() {
+  const { can } = useAuth()
+  const canWrite = can(PERMISSIONS.CALENDAR_WRITE)
+
+  const now = useMemo(() => new Date(), [])
+  const [viewYear, setViewYear] = useState(now.getFullYear())
+  const [viewMonth, setViewMonth] = useState(now.getMonth())
   const [selectedDateKey, setSelectedDateKey] = useState(getTodayKey())
+  const [activeColor, setActiveColor] = useState('all')
 
   const [activeEvent, setActiveEvent] = useState(null)
   const [formOpen, setFormOpen] = useState(false)
@@ -47,28 +51,59 @@ export default function Calendar({ canWrite = true }) {
 
   const [saving, setSaving] = useState(false)
   const [deleting, setDeleting] = useState(false)
-  const [actionError, setActionError] = useState(null)
+  const [actionError, setActionError] = useState('')
 
-  const { data, setData, loading, error, retry } = useApi(
-    () => fetchCalendarEvents({ year: viewYear, month: viewMonth + 1 }),
+  const queryRange = useMemo(
+    () => getMonthQueryRange(viewYear, viewMonth),
     [viewYear, viewMonth]
   )
 
-  const events = useMemo(() => (Array.isArray(data) ? data : []), [data])
-  const weeks = useMemo(() => buildMonthWeeks(viewYear, viewMonth), [viewYear, viewMonth])
-  const monthEvents = useMemo(
-    () => getEventsForMonth(events, viewYear, viewMonth),
-    [events, viewYear, viewMonth]
-  )
-  const stats = useMemo(
-    () => (loading || error ? null : getMonthStats(events, viewYear, viewMonth)),
-    [events, viewYear, viewMonth, loading, error]
+  const { data, setData, loading, error, refetch } = useApi(
+    () => getCalendarEvents({ from: queryRange.from, to: queryRange.to, limit: 200 }),
+    [queryRange.from, queryRange.to]
   )
 
-  const overflowEvents = useMemo(
-    () => (overflowDateKey ? getEventsForDay(events, overflowDateKey) : []),
-    [events, overflowDateKey]
+  const allEvents = useMemo(() => {
+    const rawItems = Array.isArray(data) ? data : data?.items
+    return Array.isArray(rawItems) ? rawItems.map(normalizeEvent) : []
+  }, [data])
+
+  const filteredEvents = useMemo(() => {
+    if (activeColor === 'all') return allEvents
+    return allEvents.filter((ev) => ev.color === activeColor)
+  }, [allEvents, activeColor])
+
+  const weeks = useMemo(() => buildMonthWeeks(viewYear, viewMonth), [viewYear, viewMonth])
+
+  const visibleMonthEvents = useMemo(
+    () => getEventsForMonth(filteredEvents, viewYear, viewMonth),
+    [filteredEvents, viewYear, viewMonth]
   )
+
+  const stats = useMemo(() => {
+    if (loading || error) return null
+    return getMonthStats(filteredEvents, viewYear, viewMonth)
+  }, [filteredEvents, viewYear, viewMonth, loading, error])
+
+  const overflowEvents = useMemo(() => {
+    if (!overflowDateKey) return []
+    return getEventsForDay(filteredEvents, overflowDateKey)
+  }, [filteredEvents, overflowDateKey])
+
+  function updateItems(updater) {
+    setData((prev) => {
+      if (Array.isArray(prev)) {
+        return updater(prev)
+      }
+      const prevItems = Array.isArray(prev?.items) ? prev.items : []
+      const nextItems = updater(prevItems)
+      return {
+        ...(prev || { page: 1, limit: 200 }),
+        items: nextItems,
+        total: nextItems.length,
+      }
+    })
+  }
 
   function handlePrevMonth() {
     if (viewMonth === 0) {
@@ -89,14 +124,14 @@ export default function Calendar({ canWrite = true }) {
   }
 
   function handleToday() {
-    const now = new Date()
-    setViewYear(now.getFullYear())
-    setViewMonth(now.getMonth())
+    const today = new Date()
+    setViewYear(today.getFullYear())
+    setViewMonth(today.getMonth())
     setSelectedDateKey(getTodayKey())
   }
 
   function openNewEventModal(dateKey) {
-    setActionError(null)
+    setActionError('')
     setOverflowDateKey(null)
     setActiveEvent(null)
     setEditingEvent(null)
@@ -105,7 +140,7 @@ export default function Calendar({ canWrite = true }) {
   }
 
   function openEditEventModal(event) {
-    setActionError(null)
+    setActionError('')
     setActiveEvent(null)
     setEditingEvent(event)
     setFormDefaultDate(event.startDate)
@@ -114,16 +149,16 @@ export default function Calendar({ canWrite = true }) {
 
   async function handleSaveEvent(payload) {
     setSaving(true)
-    setActionError(null)
+    setActionError('')
     try {
       if (editingEvent?.id) {
         const updated = await updateCalendarEvent(editingEvent.id, payload)
-        setData((prev) =>
-          (Array.isArray(prev) ? prev : []).map((ev) => (ev.id === updated.id ? updated : ev))
+        updateItems((prev) =>
+          prev.map((ev) => (String(ev.id) === String(updated.id) ? updated : ev))
         )
       } else {
         const created = await createCalendarEvent(payload)
-        setData((prev) => [...(Array.isArray(prev) ? prev : []), created])
+        updateItems((prev) => [...prev, created])
       }
       setFormOpen(false)
       setEditingEvent(null)
@@ -136,10 +171,10 @@ export default function Calendar({ canWrite = true }) {
 
   async function handleDeleteEvent(id) {
     setDeleting(true)
-    setActionError(null)
+    setActionError('')
     try {
       await deleteCalendarEvent(id)
-      setData((prev) => (Array.isArray(prev) ? prev : []).filter((ev) => ev.id !== id))
+      updateItems((prev) => prev.filter((ev) => String(ev.id) !== String(id)))
       setActiveEvent(null)
     } catch (err) {
       setActionError(err instanceof Error ? err.message : "Tadbirni o'chirib bo'lmadi.")
@@ -149,27 +184,29 @@ export default function Calendar({ canWrite = true }) {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 sm:space-y-5 font-['Barlow',sans-serif] text-[#464255] dark:text-slate-100">
       <CalendarToolbar
         year={viewYear}
         monthIndex={viewMonth}
         stats={stats}
+        activeColor={activeColor}
         canWrite={canWrite}
         onPrevMonth={handlePrevMonth}
         onNextMonth={handleNextMonth}
         onToday={handleToday}
+        onSelectColor={setActiveColor}
         onNewEvent={() => openNewEventModal(selectedDateKey)}
       />
 
       {actionError && (
         <div
           role="alert"
-          className="px-4 py-3 rounded-xl bg-[#FF5B5B]/12 border border-[#FF5B5B]/30 text-sm font-medium text-[#c73232] dark:text-[#ff9292] flex items-center justify-between gap-3"
+          className="px-4 py-3 rounded-xl bg-[#FF5B5B]/12 border border-[#FF5B5B]/30 text-sm font-medium text-[#b42929] dark:text-[#fca5a5] flex items-center justify-between gap-3"
         >
           <span>{actionError}</span>
           <button
             type="button"
-            onClick={() => setActionError(null)}
+            onClick={() => setActionError('')}
             className="text-xs font-bold underline cursor-pointer shrink-0"
           >
             Yopish
@@ -182,58 +219,61 @@ export default function Calendar({ canWrite = true }) {
 
       {/* 2. Xato va qayta urinish */}
       {!loading && error && (
-        <Card className="p-8 sm:p-12 text-center">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#FF5B5B]/12 flex items-center justify-center">
-            <AlertTriangle className="w-7 h-7 text-[#FF5B5B]" />
-          </div>
-          <h2 className="mt-4 text-lg font-bold text-[#464255] dark:text-white">
-            Ma’lumotlarni yuklab bo‘lmadi
-          </h2>
-          <p className="mt-1.5 max-w-md mx-auto text-sm text-[#8E8C9E] dark:text-[#9CA0B5]">
-            {typeof error === 'string' ? error : error?.message || "Noma'lum xatolik yuz berdi."}
-          </p>
-          <Button variant="primary" className="mt-5" onClick={retry}>
-            <RotateCcw className="w-4 h-4" />
-            <span>Qayta urinish</span>
-          </Button>
+        <Card>
+          <ErrorState
+            title="Ma’lumotlarni yuklab bo‘lmadi"
+            message={error}
+            onRetry={refetch}
+          />
         </Card>
       )}
 
       {/* 3. Bo'sh va 4. Ma'lumot bor */}
       {!loading && !error && (
         <>
-          {monthEvents.length === 0 && (
-            <Card className="px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-dashed border-[#D8D6E4] dark:border-[#3A3E52]">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-[#F3F2F7] dark:bg-[#272B3C] flex items-center justify-center shrink-0">
-                  <CalendarOff className="w-4 h-4 text-[#8E8C9E]" />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-[#464255] dark:text-white">
-                    {formatMonthTitle(viewYear, viewMonth)} oyida tadbirlar yo‘q
-                  </p>
-                  <p className="text-xs text-[#8E8C9E] dark:text-[#9CA0B5]">
-                    Boshqa oyga o‘ting yoki yangi tadbir qo‘shing.
-                  </p>
-                </div>
-              </div>
-              {canWrite && (
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => openNewEventModal(selectedDateKey)}
-                  className="self-start sm:self-center shrink-0"
-                >
-                  <Plus className="w-3.5 h-3.5 text-[#00B074]" />
-                  <span>Tadbir qo‘shish</span>
-                </Button>
-              )}
+          {visibleMonthEvents.length === 0 && (
+            <Card className="!p-0">
+              <EmptyState
+                title={
+                  activeColor === 'all'
+                    ? `${formatMonthTitle(viewYear, viewMonth)} oyida tadbirlar yo‘q`
+                    : `${formatMonthTitle(viewYear, viewMonth)} oyida tanlangan rangda tadbirlar yo‘q`
+                }
+                message={
+                  activeColor === 'all'
+                    ? 'Boshqa oyga o‘ting yoki yangi tadbir qo‘shing.'
+                    : 'Filtrni tozalang yoki yangi tadbir qo‘shing.'
+                }
+                action={
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    {activeColor !== 'all' && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setActiveColor('all')}
+                      >
+                        Barchasini ko‘rish
+                      </Button>
+                    )}
+                    {canWrite && (
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        onClick={() => openNewEventModal(selectedDateKey)}
+                      >
+                        <Plus className="w-4 h-4" />
+                        <span>Tadbir qo‘shish</span>
+                      </Button>
+                    )}
+                  </div>
+                }
+              />
             </Card>
           )}
 
           <MonthGrid
             weeks={weeks}
-            events={events}
+            events={filteredEvents}
             canWrite={canWrite}
             onSelectEvent={setActiveEvent}
             onSelectDay={(dateKey) => {
@@ -243,9 +283,9 @@ export default function Calendar({ canWrite = true }) {
             onShowMoreDay={setOverflowDateKey}
           />
 
-          <MobileAgenda
+          <MobileCalendar
             weeks={weeks}
-            events={events}
+            events={filteredEvents}
             selectedDateKey={selectedDateKey}
             canWrite={canWrite}
             onSelectDate={setSelectedDateKey}

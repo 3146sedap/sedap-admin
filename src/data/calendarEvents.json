@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "title": "Qishki menyu taqdimoti",
+    "description": "Yangi qishki taomlar va ichimliklarni mehmonlar hamda jamoa uchun uch kunlik taqdimot.",
+    "color": "#00B074",
+    "startAt": "2026-12-03T10:00:00.000Z",
+    "endAt": "2026-12-05T18:00:00.000Z",
+    "createdBy": { "id": 1, "name": "Husan", "avatarUrl": null }
+  },
+  {
+    "id": 2,
+    "title": "Oshxona jihozlarini texnik ko'rikdan o'tkazish",
+    "description": "Pechlar, muzlatkichlar va ventilyatsiya tizimini rejalashtirilgan tekshiruv.",
+    "color": "#FF5B5B",
+    "startAt": "2026-12-07T08:00:00.000Z",
+    "endAt": "2026-12-08T14:00:00.000Z",
+    "createdBy": { "id": 1, "name": "Husan", "avatarUrl": null }
+  },
+  {
+    "id": 3,
+    "title": "Haftalik menejerlar yig'ilishi",
+    "description": "Buyurtmalar statistikasi, xodimlar smenasi va yetkazib berish ko'rsatkichlari muhokamasi.",
+    "color": "#F7C604",
+    "startAt": "2026-12-10T09:30:00.000Z",
+    "endAt": "2026-12-10T11:00:00.000Z",
+    "createdBy": { "id": 1, "name": "Husan", "avatarUrl": null }
+  },
+  {
+    "id": 4,
+    "title": "Yangi yil mahsulotlari yetkazib berish",
+    "description": "Bayram mavsumi uchun asosiy mahsulotlar va qadoqlash materiallari partiyasi.",
+    "color": "#2D9CDB",
+    "startAt": "2026-12-14T07:00:00.000Z",
+    "endAt": "2026-12-17T12:00:00.000Z",
+    "createdBy": { "id": 2, "name": "Madina", "avatarUrl": null }
+  },
+  {
+    "id": 5,
+    "title": "VIP korporativ banket",
+    "description": "80 nafar mehmon uchun maxsus menyu bilan kechki tadbir.",
+    "color": "#00B074",
+    "startAt": "2026-12-16T19:00:00.000Z",
+    "endAt": "2026-12-16T23:00:00.000Z",
+    "createdBy": { "id": 2, "name": "Madina", "avatarUrl": null }
+  },
+  {
+    "id": 6,
+    "title": "Kuryerlar bilan xavfsizlik instruktaji",
+    "description": "Qishki ob-havo sharoitida tezkor va xavfsiz yetkazib berish qoidalari.",
+    "color": "#F7C604",
+    "startAt": "2026-12-16T14:00:00.000Z",
+    "endAt": "2026-12-16T15:30:00.000Z",
+    "createdBy": { "id": 1, "name": "Husan", "avatarUrl": null }
+  },
+  {
+    "id": 7,
+    "title": "Sanitariya va inventarizatsiya kunlari",
+    "description": "Oylik inventarizatsiya va oshxona sanitariya tekshiruvi.",
+    "color": "#FF5B5B",
+    "startAt": "2026-12-16T08:00:00.000Z",
+    "endAt": "2026-12-18T16:00:00.000Z",
+    "createdBy": { "id": 1, "name": "Husan", "avatarUrl": null }
+  },
+  {
+    "id": 8,
+    "title": "Yangi yil dekoratsiyasini o'rnatish",
+    "description": "Bayram bezaklari va yoritish chiroqlarini o'rnatish.",
+    "color": "#00B074",
+    "startAt": "2026-12-21T10:00:00.000Z",
+    "endAt": "2026-12-22T17:00:00.000Z",
+    "createdBy": { "id": 2, "name": "Madina", "avatarUrl": null }
+  },
+  {
+    "id": 9,
+    "title": "Yetkazib beruvchi bilan shartnoma yangilash",
+    "description": "2027-yil birinchi choragi uchun narxlar va jadvalni kelishish.",
+    "color": "#2D9CDB",
+    "startAt": "2026-12-22T15:00:00.000Z",
+    "endAt": null,
+    "createdBy": { "id": 2, "name": "Madina", "avatarUrl": null }
+  },
+  {
+    "id": 10,
+    "title": "Bayram haftaligi va maxsus aksiya",
+    "description": "Yil yakuni va yangi yil kunlarida bayram menyusi hamda oilaviy chegirmalar.",
+    "color": "#00B074",
+    "startAt": "2026-12-28T09:00:00.000Z",
+    "endAt": "2027-01-03T23:00:00.000Z",
+    "createdBy": { "id": 1, "name": "Husan", "avatarUrl": null }
+  },
+  {
+    "id": 11,
+    "title": "Noyabr oyi moliyaviy yakuni",
+    "description": "Oylik tushum, xarajatlar va yetkazib berish hisoboti.",
+    "color": "#F7C604",
+    "startAt": "2026-11-28T09:00:00.000Z",
+    "endAt": "2026-11-30T18:00:00.000Z",
+    "createdBy": { "id": 1, "name": "Husan", "avatarUrl": null }
+  },
+  {
+    "id": 12,
+    "title": "Sabzavot yetkazib beruvchini almashtirish sinovi",
+    "description": "Yangi hamkorning mahsulot sifati va yetkazish tezligini tekshirish.",
+    "color": "#2D9CDB",
+    "startAt": "2026-11-18T07:30:00.000Z",
+    "endAt": "2026-11-20T11:00:00.000Z",
+    "createdBy": { "id": 2, "name": "Madina", "avatarUrl": null }
+  }
+]

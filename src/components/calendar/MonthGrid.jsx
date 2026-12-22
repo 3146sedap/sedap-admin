@@ -1,12 +1,12 @@
-import { Plus } from 'lucide-react'
-import { Card } from '../ui/Card'
+import { ChevronLeft, ChevronRight, Plus } from 'lucide-react'
+import { Card } from '../ui'
 import {
-  WEEKDAYS_SHORT,
-  buildWeekSegments,
+  WEEKDAY_NAMES,
+  buildWeekLayout,
+  getBarStyle,
   getColorMeta,
+  isMultiDayEvent,
 } from '../../lib/calendarUtils'
-
-const MAX_VISIBLE_LANES = 3
 
 export function MonthGrid({
   weeks,
@@ -17,151 +17,152 @@ export function MonthGrid({
   onShowMoreDay,
 }) {
   return (
-    <Card className="overflow-hidden hidden md:block">
-      {/* Hafta kunlari: Dushanba -> Yakshanba */}
-      <div className="grid grid-cols-7 border-b border-[#EBEAF2] dark:border-[#2C3042] bg-[#FAF9FC] dark:bg-[#191C29]">
-        {WEEKDAYS_SHORT.map((label, idx) => (
+    <Card className="hidden md:block !p-0 overflow-hidden">
+      {/* Hafta kunlari sarlavhasi */}
+      <div className="grid grid-cols-7 border-b border-slate-200 dark:border-slate-700 bg-[#F3F2F7]/80 dark:bg-slate-900/50">
+        {WEEKDAY_NAMES.map((dayName, idx) => (
           <div
-            key={label}
-            className={`px-3 py-3 text-center text-xs font-bold uppercase tracking-wider ${
+            key={dayName}
+            className={`py-3 text-center text-xs font-bold uppercase tracking-wider ${
               idx >= 5
-                ? 'text-[#FF5B5B]/80 dark:text-[#ff8f8f]/85'
-                : 'text-[#8E8C9E] dark:text-[#9CA0B5]'
+                ? 'text-[#FF5B5B]'
+                : 'text-[#464255] dark:text-slate-300'
             }`}
           >
-            {label}
+            {dayName}
           </div>
         ))}
       </div>
 
-      {/* Oy haftalari */}
-      <div className="divide-y divide-[#EBEAF2] dark:divide-[#2C3042]">
-        {weeks.map((weekDays) => {
-          const weekKey = weekDays[0].dateKey
-          const { visibleSegments, hiddenCounts } = buildWeekSegments(
-            weekDays,
-            events,
-            MAX_VISIBLE_LANES
+      {/* Oy hafta qatorlari */}
+      <div className="divide-y divide-slate-200 dark:divide-slate-700">
+        {weeks.map((week) => {
+          const layout = buildWeekLayout(week, events)
+          const lanes = Array.from({ length: layout.laneCount }, (_, laneIdx) =>
+            layout.visibleSegments.filter((seg) => seg.lane === laneIdx)
           )
-          const hasAnyHidden = hiddenCounts.some((count) => count > 0)
 
           return (
-            <div
-              key={weekKey}
-              className="relative"
-              style={{ minHeight: hasAnyHidden ? '148px' : '132px' }}
-            >
-              {/* Kun kataklari */}
-              <div className="grid grid-cols-7 divide-x divide-[#EBEAF2] dark:divide-[#2C3042] h-full absolute inset-0">
-                {weekDays.map((day, colIdx) => {
-                  const hiddenCount = hiddenCounts[colIdx]
-                  return (
-                    <div
-                      key={day.dateKey}
-                      onClick={() => canWrite && onSelectDay(day.dateKey)}
-                      className={`group flex flex-col justify-between p-2 transition-colors ${
-                        day.inCurrentMonth
-                          ? 'bg-white dark:bg-[#1E2130]'
-                          : 'bg-[#F8F8FB] dark:bg-[#181B27]'
-                      } ${
-                        canWrite
-                          ? 'cursor-pointer hover:bg-[#00B074]/[0.03] dark:hover:bg-[#00B074]/[0.06]'
-                          : ''
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span
-                          className={`inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold transition-colors ${
-                            day.isToday
-                              ? 'bg-[#00B074] text-white shadow-sm shadow-[#00B074]/30'
-                              : day.inCurrentMonth
-                                ? day.isWeekend
-                                  ? 'text-[#FF5B5B] dark:text-[#ff8f8f]'
-                                  : 'text-[#464255] dark:text-[#E6E7EE]'
-                                : 'text-[#B5B4C2] dark:text-[#5B6075]'
-                          }`}
-                        >
-                          {day.dayNumber}
-                        </span>
+            <div key={week[0].key} className="relative min-h-[126px]">
+              {/* Orqa fon kun katakchalari */}
+              <div className="grid grid-cols-7 h-full min-h-[126px] divide-x divide-slate-200 dark:divide-slate-700">
+                {week.map((day) => (
+                  <div
+                    key={day.key}
+                    onClick={() => {
+                      if (canWrite) onSelectDay(day.key)
+                    }}
+                    className={`group flex flex-col justify-between p-2 transition-colors ${
+                      day.isCurrentMonth
+                        ? 'bg-white dark:bg-slate-800/95'
+                        : 'bg-[#F3F2F7]/65 dark:bg-slate-900/60'
+                    } ${canWrite ? 'cursor-pointer hover:bg-[#F3F2F7]/50 dark:hover:bg-slate-700/40' : ''}`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span
+                        className={`inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold ${
+                          day.isToday
+                            ? 'bg-[#00B074] text-white shadow-sm'
+                            : day.isCurrentMonth
+                              ? day.isWeekend
+                                ? 'text-[#FF5B5B]'
+                                : 'text-[#464255] dark:text-slate-200'
+                              : 'text-slate-400 dark:text-slate-500'
+                        }`}
+                      >
+                        {day.day}
+                      </span>
 
-                        {canWrite && (
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation()
-                              onSelectDay(day.dateKey)
-                            }}
-                            aria-label={`${day.dateKey} kuniga tadbir qo'shish`}
-                            className="opacity-0 group-hover:opacity-100 focus:opacity-100 w-6 h-6 rounded-lg flex items-center justify-center text-[#00B074] hover:bg-[#00B074]/12 transition-all cursor-pointer"
-                          >
-                            <Plus className="w-3.5 h-3.5" />
-                          </button>
-                        )}
-                      </div>
-
-                      {hiddenCount > 0 ? (
+                      {canWrite && (
                         <button
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation()
-                            onShowMoreDay(day.dateKey)
+                            onSelectDay(day.key)
                           }}
-                          className="mt-auto w-fit px-1.5 py-0.5 rounded-md text-[11px] font-bold text-[#00B074] hover:bg-[#00B074]/12 transition-colors cursor-pointer"
+                          aria-label={`${day.key} kuniga tadbir qo'shish`}
+                          className="w-6 h-6 rounded-md inline-flex items-center justify-center opacity-0 group-hover:opacity-100 focus:opacity-100 text-[#00B074] hover:bg-[#00B074]/12 transition-all cursor-pointer"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Bir necha kunlik va bir kunlik tadbirlar qatlami */}
+              <div className="pointer-events-none absolute inset-x-0 top-10 px-0.5 space-y-1">
+                {lanes.map((laneSegments, laneIdx) => (
+                  <div key={laneIdx} className="grid grid-cols-7 gap-x-0">
+                    {laneSegments.map((seg) => {
+                      const colorMeta = getColorMeta(seg.event.color)
+                      const multiDay = isMultiDayEvent(seg.event)
+                      const roundLeft = seg.continuesLeft
+                        ? 'rounded-l-none border-l-0'
+                        : 'rounded-l-md ml-1'
+                      const roundRight = seg.continuesRight
+                        ? 'rounded-r-none border-r-0'
+                        : 'rounded-r-md mr-1'
+
+                      return (
+                        <button
+                          key={`${seg.event.id}-${week[0].key}`}
+                          type="button"
+                          style={getBarStyle(colorMeta, {
+                            gridColumn: `${seg.startCol + 1} / span ${seg.span}`,
+                          })}
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            onSelectEvent(seg.event)
+                          }}
+                          title={`${seg.event.title} (${seg.event.startDate}${multiDay ? ` – ${seg.event.endDate}` : ''})`}
+                          className={`pointer-events-auto h-6 px-2 border text-left text-[11px] font-semibold leading-none flex items-center gap-1 min-w-0 truncate transition-colors cursor-pointer ${colorMeta.barClass} ${roundLeft} ${roundRight}`}
+                        >
+                          {seg.continuesLeft && (
+                            <ChevronLeft className="w-3 h-3 shrink-0 opacity-70" />
+                          )}
+                          {!seg.continuesLeft && (
+                            <span
+                              className={`w-1.5 h-1.5 rounded-full shrink-0 ${colorMeta.dotClass}`}
+                              style={!colorMeta.isPreset ? { backgroundColor: colorMeta.value } : undefined}
+                            />
+                          )}
+                          {!seg.continuesLeft && !multiDay && seg.event.startTime && (
+                            <span className="shrink-0 opacity-75 font-medium">
+                              {seg.event.startTime}
+                            </span>
+                          )}
+                          <span className="truncate">{seg.event.title}</span>
+                          {seg.continuesRight && (
+                            <ChevronRight className="w-3 h-3 shrink-0 ml-auto opacity-70" />
+                          )}
+                        </button>
+                      )
+                    })}
+                  </div>
+                ))}
+              </div>
+
+              {/* Sig'magan tadbirlar uchun "+N yana" tugmalari */}
+              <div className="pointer-events-none absolute inset-x-0 bottom-1 grid grid-cols-7">
+                {layout.hiddenByCol.map((hiddenCount, colIdx) => {
+                  const day = week[colIdx]
+                  return (
+                    <div key={day.key} className="px-2">
+                      {hiddenCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            onShowMoreDay(day.key)
+                          }}
+                          className="pointer-events-auto text-[11px] font-semibold text-[#2D9CDB] hover:underline cursor-pointer"
                         >
                           +{hiddenCount} yana
                         </button>
-                      ) : (
-                        <span className="h-4" />
                       )}
                     </div>
-                  )
-                })}
-              </div>
-
-              {/* Bir kunlik va bir necha kunlik tadbir chiziqlari */}
-              <div
-                className="relative z-10 pt-10 pb-6 grid grid-cols-7 gap-y-1 pointer-events-none"
-                style={{
-                  gridTemplateRows: `repeat(${MAX_VISIBLE_LANES}, minmax(24px, auto))`,
-                }}
-              >
-                {visibleSegments.map((seg) => {
-                  const color = getColorMeta(seg.event.color)
-                  const isContinuation = seg.startsBeforeWeek
-                  const continuesNext = seg.endsAfterWeek
-                  const roundedClass =
-                    isContinuation && continuesNext
-                      ? 'rounded-none'
-                      : isContinuation
-                        ? 'rounded-r-md rounded-l-none'
-                        : continuesNext
-                          ? 'rounded-l-md rounded-r-none'
-                          : 'rounded-md'
-                  const marginClass = `${isContinuation ? 'ml-0' : 'ml-1.5'} ${continuesNext ? 'mr-0' : 'mr-1.5'}`
-                  const borderClass = isContinuation ? 'border-l-0' : 'border-l-[3px]'
-
-                  return (
-                    <button
-                      key={`${seg.event.id}-${weekKey}`}
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        onSelectEvent(seg.event)
-                      }}
-                      style={{
-                        gridColumn: `${seg.startCol + 1} / span ${seg.span}`,
-                        gridRow: seg.laneIndex + 1,
-                      }}
-                      title={seg.event.title}
-                      className={`pointer-events-auto h-6 px-2 flex items-center gap-1.5 text-left text-[11px] sm:text-xs font-semibold truncate transition-all hover:brightness-95 dark:hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00B074]/50 cursor-pointer ${color.bar} ${roundedClass} ${marginClass} ${borderClass}`}
-                    >
-                      {!isContinuation && seg.event.startTime && (
-                        <span className="opacity-75 font-medium shrink-0 hidden xl:inline">
-                          {seg.event.startTime}
-                        </span>
-                      )}
-                      <span className="truncate">{seg.event.title}</span>
-                    </button>
                   )
                 })}
               </div>
