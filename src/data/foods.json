@@ -1,0 +1,250 @@
+{
+  "categories": [
+    {
+      "id": "cat-1",
+      "name": "Milliy taomlar",
+      "group": "food"
+    },
+    {
+      "id": "cat-2",
+      "name": "Fast food",
+      "group": "food"
+    },
+    {
+      "id": "cat-3",
+      "name": "Shashlik va gril",
+      "group": "food"
+    }
+  ],
+  "foods": [
+    {
+      "id": "1",
+      "name": "Toshkentcha Osh",
+      "description": "Mol go'shti, devzira guruch, sariq sabzi, no'xat va mayiz bilan an'anaviy qozonda dimlab tayyorlangan osh.",
+      "categoryId": "cat-1",
+      "category": {
+        "id": "cat-1",
+        "name": "Milliy taomlar",
+        "group": "food"
+      },
+      "price": 45000,
+      "imageUrl": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=600&q=80",
+      "servings": 1,
+      "cookMinutes": 35,
+      "isAvailable": true,
+      "ingredients": [
+        "Devzira guruch (150 g)",
+        "Mol go'shti (120 g)",
+        "Sariq sabzi (100 g)",
+        "Piyoz (50 g)",
+        "No'xat (30 g)",
+        "Paxta yog'i (40 ml)",
+        "Zira, tuz, sarimsoq"
+      ],
+      "nutrition": {
+        "calories": 620,
+        "protein": 28,
+        "carbs": 74,
+        "fat": 22,
+        "fiber": 5,
+        "sugar": 4
+      },
+      "revenueStats": {
+        "totalOrders": 1248,
+        "totalRevenue": 56160000,
+        "avgRating": 4.7,
+        "weekly": [
+          { "day": "Du", "orders": 32, "revenue": 1440000 },
+          { "day": "Se", "orders": 28, "revenue": 1260000 },
+          { "day": "Ch", "orders": 41, "revenue": 1845000 },
+          { "day": "Pa", "orders": 45, "revenue": 2025000 },
+          { "day": "Ju", "orders": 68, "revenue": 3060000 },
+          { "day": "Sh", "orders": 74, "revenue": 3330000 },
+          { "day": "Ya", "orders": 59, "revenue": 2655000 }
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "name": "Margarita Pitsa",
+      "description": "Yupqa qarsildoq xamir, yangi pomidor sousi, motsarella pishlog'i va rayhon barglari bilan tosh pechda pishirilgan klassik pitsa.",
+      "categoryId": "cat-2",
+      "category": {
+        "id": "cat-2",
+        "name": "Fast food",
+        "group": "food"
+      },
+      "price": 68000,
+      "imageUrl": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=80",
+      "servings": 2,
+      "cookMinutes": 15,
+      "isAvailable": true,
+      "ingredients": [
+        "Bug'doy uni xamiri (220 g)",
+        "Pomidor sousi (80 g)",
+        "Motsarella pishlog'i (150 g)",
+        "Yangi rayhon barglari (10 g)",
+        "Zaytun yog'i (15 ml)",
+        "Dengiz tuzi va oregano"
+      ],
+      "nutrition": {
+        "calories": 540,
+        "protein": 21,
+        "carbs": 62,
+        "fat": 23,
+        "fiber": 3,
+        "sugar": 6
+      },
+      "revenueStats": {
+        "totalOrders": 912,
+        "totalRevenue": 62016000,
+        "avgRating": 4.5,
+        "weekly": [
+          { "day": "Du", "orders": 18, "revenue": 1224000 },
+          { "day": "Se", "orders": 22, "revenue": 1496000 },
+          { "day": "Ch", "orders": 25, "revenue": 1700000 },
+          { "day": "Pa", "orders": 30, "revenue": 2040000 },
+          { "day": "Ju", "orders": 42, "revenue": 2856000 },
+          { "day": "Sh", "orders": 51, "revenue": 3468000 },
+          { "day": "Ya", "orders": 39, "revenue": 2652000 }
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "name": "Tovuq Shashlik",
+      "description": "Ziravorlar va limon sharbatida marinadlangan yumshoq tovuq filesi, ko'mirda pishirilgan, piyoz va lavash bilan tortiladi.",
+      "categoryId": "cat-3",
+      "category": {
+        "id": "cat-3",
+        "name": "Shashlik va gril",
+        "group": "food"
+      },
+      "price": 32000,
+      "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80",
+      "servings": 1,
+      "cookMinutes": 20,
+      "isAvailable": true,
+      "ingredients": [
+        "Tovuq filesi (180 g)",
+        "Qizil va oq piyoz (40 g)",
+        "Limon sharbati (10 ml)",
+        "Paprika va qora murch",
+        "Koriander va tuz",
+        "Lavash va ko'katlar"
+      ],
+      "nutrition": {
+        "calories": 380,
+        "protein": 36,
+        "carbs": 18,
+        "fat": 17,
+        "fiber": 2,
+        "sugar": 3
+      },
+      "revenueStats": {
+        "totalOrders": 785,
+        "totalRevenue": 25120000,
+        "avgRating": 4.3,
+        "weekly": [
+          { "day": "Du", "orders": 15, "revenue": 480000 },
+          { "day": "Se", "orders": 19, "revenue": 608000 },
+          { "day": "Ch", "orders": 24, "revenue": 768000 },
+          { "day": "Pa", "orders": 27, "revenue": 864000 },
+          { "day": "Ju", "orders": 38, "revenue": 1216000 },
+          { "day": "Sh", "orders": 44, "revenue": 1408000 },
+          { "day": "Ya", "orders": 31, "revenue": 992000 }
+        ]
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-1",
+      "userId": "usr-101",
+      "userName": "Jasur Karimov",
+      "foodId": "1",
+      "orderId": "ord-501",
+      "rating": 5,
+      "text": "Guruchi dona-dona, go'shti juda yumshoq ekan. Issiq holda tez yetkazib berishdi!",
+      "reply": "Rahmat, Jasur aka! Yana buyurtma berishingizdan xursand bo'lamiz.",
+      "createdAt": "2026-12-12T12:30:00Z"
+    },
+    {
+      "id": "rev-2",
+      "userId": "usr-102",
+      "userName": "Dilnoza Rahimova",
+      "foodId": "1",
+      "orderId": "ord-509",
+      "rating": 5,
+      "text": "Toshkentdagi eng mazali oshlardan biri, zira ta'mi ajoyib.",
+      "reply": null,
+      "createdAt": "2026-12-14T13:15:00Z"
+    },
+    {
+      "id": "rev-3",
+      "userId": "usr-103",
+      "userName": "Bekzod Tursunov",
+      "foodId": "1",
+      "orderId": "ord-517",
+      "rating": 4,
+      "text": "Ta'mi zo'r, faqat sal yog'liroq tuyuldi. Shunga qaramay yana olaman.",
+      "reply": "Fikringiz uchun rahmat, oshpazlarimizga albatta yetkazamiz!",
+      "createdAt": "2026-12-16T18:40:00Z"
+    },
+    {
+      "id": "rev-4",
+      "userId": "usr-104",
+      "userName": "Madina Alimova",
+      "foodId": "2",
+      "orderId": "ord-522",
+      "rating": 5,
+      "text": "Xamiri yupqa va qarsildoq, pishloqi ko'p. Bolalarim ham juda yaxshi ko'rdi.",
+      "reply": "Yoqimli ishtaha, Madina opa!",
+      "createdAt": "2026-12-13T19:05:00Z"
+    },
+    {
+      "id": "rev-5",
+      "userId": "usr-105",
+      "userName": "Sardor Qodirov",
+      "foodId": "2",
+      "orderId": "ord-530",
+      "rating": 4,
+      "text": "Sifatiga gap yo'q, rayhon hidi juda yoqdi.",
+      "reply": null,
+      "createdAt": "2026-12-17T20:10:00Z"
+    },
+    {
+      "id": "rev-6",
+      "userId": "usr-106",
+      "userName": "Nilufar Usmonova",
+      "foodId": "3",
+      "orderId": "ord-541",
+      "rating": 5,
+      "text": "Quruq emas, juda suvli pishirilgan. Piyoz va lavash bilan ajoyib!",
+      "reply": "Katta rahmat, Nilufar opa!",
+      "createdAt": "2026-12-15T17:20:00Z"
+    },
+    {
+      "id": "rev-7",
+      "userId": "usr-107",
+      "userName": "Otabek Nazarov",
+      "foodId": "3",
+      "orderId": "ord-549",
+      "rating": 4,
+      "text": "Narxiga nisbatan juda yaxshi, portsiyasi to'yimli.",
+      "reply": null,
+      "createdAt": "2026-12-16T14:55:00Z"
+    },
+    {
+      "id": "rev-8",
+      "userId": "usr-108",
+      "userName": "Shahnoza Xolmatova",
+      "foodId": "3",
+      "orderId": "ord-554",
+      "rating": 4,
+      "text": "Ziravorlari o'rtacha, yoqimli ta'mli. Faqat sous ham qo'shilsa yanada zo'r bo'lardi.",
+      "reply": "Taklifingiz uchun rahmat, ko'rib chiqamiz.",
+      "createdAt": "2026-12-18T11:25:00Z"
+    }
+  ]
+}
