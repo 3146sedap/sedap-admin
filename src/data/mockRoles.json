@@ -1,0 +1,205 @@
+{
+  "permissions": [
+    {
+      "key": "admin.access",
+      "label": "Admin panelga kirish",
+      "group": "Umumiy"
+    },
+    {
+      "key": "analytics.read",
+      "label": "Statistika va dashboardni ko'rish",
+      "group": "Umumiy"
+    },
+    {
+      "key": "orders.read",
+      "label": "Barcha buyurtmalarni ko'rish",
+      "group": "Buyurtmalar"
+    },
+    {
+      "key": "orders.accept",
+      "label": "Buyurtmani qabul qilish",
+      "group": "Buyurtmalar"
+    },
+    {
+      "key": "orders.cook",
+      "label": "Tayyorlashni boshlash",
+      "group": "Buyurtmalar"
+    },
+    {
+      "key": "orders.deliver",
+      "label": "Yetkazib berish",
+      "group": "Buyurtmalar"
+    },
+    {
+      "key": "orders.cancel",
+      "label": "Buyurtmani bekor qilish",
+      "group": "Buyurtmalar"
+    },
+    {
+      "key": "foods.write",
+      "label": "Taomlar va turkumlarni boshqarish",
+      "group": "Menyu"
+    },
+    {
+      "key": "customers.read",
+      "label": "Mijozlarni ko'rish",
+      "group": "Mijozlar va Aloqa"
+    },
+    {
+      "key": "customers.write",
+      "label": "Mijozni tahrirlash va bloklash",
+      "group": "Mijozlar va Aloqa"
+    },
+    {
+      "key": "reviews.reply",
+      "label": "Sharhlarni ko'rish va javob berish",
+      "group": "Mijozlar va Aloqa"
+    },
+    {
+      "key": "chat.reply",
+      "label": "Mijozlar bilan chatda yozishish",
+      "group": "Mijozlar va Aloqa"
+    },
+    {
+      "key": "calendar.read",
+      "label": "Kalendarni ko'rish",
+      "group": "Jadval va Moliya"
+    },
+    {
+      "key": "calendar.write",
+      "label": "Tadbir qo'shish va tahrirlash",
+      "group": "Jadval va Moliya"
+    },
+    {
+      "key": "wallet.read",
+      "label": "Hamyon va to'lovlarni ko'rish",
+      "group": "Jadval va Moliya"
+    },
+    {
+      "key": "wallet.write",
+      "label": "Kirim va chiqim yozish",
+      "group": "Jadval va Moliya"
+    },
+    {
+      "key": "staff.read",
+      "label": "Xodimlarni ko'rish",
+      "group": "Xodimlar va Rollar"
+    },
+    {
+      "key": "staff.write",
+      "label": "Xodim qo'shish va rol berish",
+      "group": "Xodimlar va Rollar"
+    },
+    {
+      "key": "roles.manage",
+      "label": "Rollarni boshqarish",
+      "group": "Xodimlar va Rollar"
+    }
+  ],
+  "roles": [
+    {
+      "id": 1,
+      "key": "owner",
+      "name": "Egasi",
+      "isSystem": true,
+      "usersCount": 1,
+      "permissions": [
+        "admin.access",
+        "analytics.read",
+        "orders.read",
+        "orders.accept",
+        "orders.cook",
+        "orders.deliver",
+        "orders.cancel",
+        "foods.write",
+        "customers.read",
+        "customers.write",
+        "reviews.reply",
+        "chat.reply",
+        "calendar.read",
+        "calendar.write",
+        "wallet.read",
+        "wallet.write",
+        "staff.read",
+        "staff.write",
+        "roles.manage"
+      ]
+    },
+    {
+      "id": 2,
+      "key": "manager",
+      "name": "Menejer",
+      "isSystem": false,
+      "usersCount": 1,
+      "permissions": [
+        "admin.access",
+        "analytics.read",
+        "orders.read",
+        "orders.accept",
+        "orders.cook",
+        "orders.deliver",
+        "orders.cancel",
+        "foods.write",
+        "customers.read",
+        "customers.write",
+        "reviews.reply",
+        "chat.reply",
+        "calendar.read",
+        "calendar.write",
+        "wallet.read",
+        "wallet.write",
+        "staff.read",
+        "staff.write"
+      ]
+    },
+    {
+      "id": 3,
+      "key": "operator",
+      "name": "Operator",
+      "isSystem": false,
+      "usersCount": 1,
+      "permissions": [
+        "admin.access",
+        "orders.read",
+        "orders.accept",
+        "orders.cancel",
+        "customers.read",
+        "reviews.reply",
+        "chat.reply"
+      ]
+    },
+    {
+      "id": 4,
+      "key": "chef",
+      "name": "Oshpaz",
+      "isSystem": false,
+      "usersCount": 1,
+      "permissions": [
+        "admin.access",
+        "orders.read",
+        "orders.cook",
+        "foods.write"
+      ]
+    },
+    {
+      "id": 5,
+      "key": "courier",
+      "name": "Kuryer",
+      "isSystem": false,
+      "usersCount": 1,
+      "permissions": [
+        "admin.access",
+        "orders.read",
+        "orders.deliver"
+      ]
+    },
+    {
+      "id": 6,
+      "key": "customer",
+      "name": "Mijoz",
+      "isSystem": true,
+      "usersCount": 12,
+      "permissions": []
+    }
+  ]
+}
