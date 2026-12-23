@@ -1,0 +1,115 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Husan Alimov",
+      "email": "owner@sedap.uz",
+      "password": "password123",
+      "phone": "+998 90 123 45 01",
+      "avatarUrl": "",
+      "isActive": true,
+      "role": {
+        "id": 1,
+        "key": "owner",
+        "name": "Egasi"
+      },
+      "permissions": ["*"]
+    },
+    {
+      "id": 2,
+      "name": "Raxmonov Abdulloh",
+      "email": "manager@sedap.uz",
+      "password": "t7959579",
+      "phone": "+998 90 123 45 02",
+      "avatarUrl": "",
+      "isActive": true,
+      "role": {
+        "id": 2,
+        "key": "manager",
+        "name": "Menejer"
+      },
+      "permissions": [
+        "admin.access",
+        "analytics.read",
+        "orders.read",
+        "orders.accept",
+        "orders.cook",
+        "orders.deliver",
+        "orders.cancel",
+        "foods.write",
+        "customers.read",
+        "customers.write",
+        "reviews.reply",
+        "calendar.read",
+        "calendar.write",
+        "chat.reply",
+        "wallet.read",
+        "wallet.write",
+        "staff.read",
+        "staff.write"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Madina Tursunova",
+      "email": "operator@sedap.uz",
+      "password": "password123",
+      "phone": "+998 90 123 45 03",
+      "avatarUrl": "",
+      "isActive": true,
+      "role": {
+        "id": 3,
+        "key": "operator",
+        "name": "Operator"
+      },
+      "permissions": [
+        "admin.access",
+        "orders.read",
+        "orders.accept",
+        "orders.cancel",
+        "customers.read",
+        "reviews.reply",
+        "chat.reply"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Muhammadamin Azizov",
+      "email": "chef@sedap.uz",
+      "password": "password123",
+      "phone": "+998 90 123 45 04",
+      "avatarUrl": "",
+      "isActive": true,
+      "role": {
+        "id": 4,
+        "key": "chef",
+        "name": "Oshpaz"
+      },
+      "permissions": [
+        "admin.access",
+        "orders.read",
+        "orders.cook",
+        "foods.write"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Sarvar Bekmurodov",
+      "email": "courier@sedap.uz",
+      "password": "password123",
+      "phone": "+998 90 123 45 05",
+      "avatarUrl": "",
+      "isActive": true,
+      "role": {
+        "id": 5,
+        "key": "courier",
+        "name": "Kuryer"
+      },
+      "permissions": [
+        "admin.access",
+        "orders.read",
+        "orders.deliver"
+      ]
+    }
+  ]
+}
