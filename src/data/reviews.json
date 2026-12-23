@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "userId": 6,
+    "foodId": 1,
+    "orderId": 101,
+    "rating": 5,
+    "text": "Ingredientlari juda yangi, achchiq sousi ham zo'r mos tushgan. Yetkazib berish vaqtidan ertaroq keldi.",
+    "reply": "Rahmat, Jons! Oshxonamiz har kuni yangi mahsulotlardan tayyorlaydi.",
+    "createdAt": "2026-12-20T11:30:00.000Z",
+    "user": {
+      "id": 6,
+      "name": "Jons Sena",
+      "avatarUrl": null
+    },
+    "food": {
+      "id": 1,
+      "name": "Spicy Tuna Salad",
+      "category": { "id": 1, "name": "Salads", "group": "food" }
+    }
+  },
+  {
+    "id": 2,
+    "userId": 7,
+    "foodId": 3,
+    "orderId": 102,
+    "rating": 4,
+    "text": "Juda tetiklashtiruvchi va tabiiy ta'm, shakari ortiqcha emas. Katta idish varianti ham bo'lsa yaxshi bo'lardi.",
+    "reply": null,
+    "createdAt": "2026-12-19T16:15:00.000Z",
+    "user": {
+      "id": 7,
+      "name": "Sofia",
+      "avatarUrl": null
+    },
+    "food": {
+      "id": 3,
+      "name": "Watermelon Juice with Ice",
+      "category": { "id": 3, "name": "Fresh Drinks", "group": "drink" }
+    }
+  },
+  {
+    "id": 3,
+    "userId": 8,
+    "foodId": 2,
+    "orderId": 103,
+    "rating": 5,
+    "text": "Xushbo'y hidli, yumshoq tovuq va porsiyasi ham katta. Shu oyda buyurtma bergan eng mazali taomimiz bo'ldi.",
+    "reply": "Taomimiz yoqqanidan juda xursandmiz! Yana kutib qolamiz.",
+    "createdAt": "2026-12-18T14:20:00.000Z",
+    "user": {
+      "id": 8,
+      "name": "Anandreansyah",
+      "avatarUrl": null
+    },
+    "food": {
+      "id": 2,
+      "name": "Chicken Curry Special",
+      "category": { "id": 2, "name": "Main Course", "group": "food" }
+    }
+  },
+  {
+    "id": 4,
+    "userId": 9,
+    "foodId": 4,
+    "orderId": 104,
+    "rating": 3,
+    "text": "Burger kotleti mazali edi, lekin kuryer yetib kelgunicha kartoshka fri biroz sovib qolibdi.",
+    "reply": null,
+    "createdAt": "2026-12-17T19:40:00.000Z",
+    "user": {
+      "id": 9,
+      "name": "Rahul Mehta",
+      "avatarUrl": null
+    },
+    "food": {
+      "id": 4,
+      "name": "Beef Burger Deluxe",
+      "category": { "id": 4, "name": "Burgers", "group": "food" }
+    }
+  },
+  {
+    "id": 5,
+    "userId": 10,
+    "foodId": 5,
+    "orderId": 105,
+    "rating": 5,
+    "text": "Losos qarsildoq pishirilgan, teriyaki sousi ajoyib. Qadoqlanishi ham juda chiroyli ekan.",
+    "reply": "Iliq fikringiz uchun katta rahmat, Malika!",
+    "createdAt": "2026-12-16T18:05:00.000Z",
+    "user": {
+      "id": 10,
+      "name": "Malika Karimova",
+      "avatarUrl": null
+    },
+    "food": {
+      "id": 5,
+      "name": "Grilled Salmon Teriyaki",
+      "category": { "id": 2, "name": "Main Course", "group": "food" }
+    }
+  },
+  {
+    "id": 6,
+    "userId": 11,
+    "foodId": 6,
+    "orderId": 106,
+    "rating": 2,
+    "text": "Sous menga biroz sho'r tuyuldi, shuningdek paketda sarimsoqli non chiqmadi.",
+    "reply": null,
+    "createdAt": "2026-12-15T12:50:00.000Z",
+    "user": {
+      "id": 11,
+      "name": "David Chen",
+      "avatarUrl": null
+    },
+    "food": {
+      "id": 6,
+      "name": "Creamy Mushroom Pasta",
+      "category": { "id": 5, "name": "Pasta", "group": "food" }
+    }
+  },
+  {
+    "id": 7,
+    "userId": 12,
+    "foodId": 7,
+    "orderId": 107,
+    "rating": 5,
+    "text": "Dam olish kuni nonushtasi uchun juda zo'r tanlov! Tuxum ham, non ham yangi pishgan ekan.",
+    "reply": null,
+    "createdAt": "2026-12-14T10:15:00.000Z",
+    "user": {
+      "id": 12,
+      "name": "Laylo Azimova",
+      "avatarUrl": null
+    },
+    "food": {
+      "id": 7,
+      "name": "Avocado Toast & Poached Egg",
+      "category": { "id": 6, "name": "Breakfast", "group": "food" }
+    }
+  },
+  {
+    "id": 8,
+    "userId": 13,
+    "foodId": 8,
+    "orderId": 108,
+    "rating": 4,
+    "text": "Yupqa xamir, yangi rayhon va motsarella juda mos. Yoniga achchiq moy ham qo'shilsa 5/5 bo'lardi.",
+    "reply": "Taklifingiz uchun rahmat, Omar! Qo'shimcha souslar bo'limiga qo'shamiz.",
+    "createdAt": "2026-12-13T20:10:00.000Z",
+    "user": {
+      "id": 13,
+      "name": "Omar Farooq",
+      "avatarUrl": null
+    },
+    "food": {
+      "id": 8,
+      "name": "Margherita Wood-Fired Pizza",
+      "category": { "id": 7, "name": "Pizza", "group": "food" }
+    }
+  }
+]
