@@ -1,5 +1,5 @@
 {
-  "daily": {
+  "week": {
     "ordersDelta": 12.4,
     "revenueDelta": 15.8,
     "avgCheckDelta": 3.1,
@@ -24,7 +24,7 @@
       { "id": 9, "name": "Asal torti (Medovik)", "category": "Shirinliklar", "orders": 96, "revenue": 2880000, "rating": 4.9, "growth": 19.7, "isTrending": true, "isFavorite": true }
     ]
   },
-  "weekly": {
+  "month": {
     "ordersDelta": 9.2,
     "revenueDelta": 13.6,
     "avgCheckDelta": 4.0,
@@ -50,7 +50,7 @@
       { "id": 9, "name": "Asal torti (Medovik)", "category": "Shirinliklar", "orders": 742, "revenue": 22260000, "rating": 4.9, "growth": 17.4, "isTrending": true, "isFavorite": true }
     ]
   },
-  "monthly": {
+  "year": {
     "ordersDelta": 24.5,
     "revenueDelta": 31.2,
     "avgCheckDelta": 5.4,

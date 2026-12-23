@@ -24,9 +24,10 @@ const SORT_OPTIONS = [
 ]
 
 export default function TopDishesSection({ dishes = [] }) {
-  const [activeTab, setActiveTab] = useState('all')
+  const [activeTab, setActiveTab] = useState('best')
   const [category, setCategory] = useState('Hammasi')
   const [sortBy, setSortBy] = useState('orders')
+  const [showAll, setShowAll] = useState(false)
 
   const categories = useMemo(() => {
     const unique = new Set(dishes.map((d) => d.category).filter(Boolean))
@@ -46,18 +47,19 @@ export default function TopDishesSection({ dishes = [] }) {
       list = list.filter((d) => d.category === category)
     }
 
-    if (activeTab === 'best') {
-      list.sort((a, b) => b.orders - a.orders)
-    } else {
-      list.sort((a, b) => (Number(b[sortBy]) || 0) - (Number(a[sortBy]) || 0))
-    }
+    list.sort((a, b) => (Number(b[sortBy]) || 0) - (Number(a[sortBy]) || 0))
 
     return list
   }, [dishes, activeTab, category, sortBy])
 
+  const displayedDishes = useMemo(
+    () => (showAll ? filteredDishes : filteredDishes.slice(0, 5)),
+    [filteredDishes, showAll]
+  )
+
   const maxOrders = useMemo(
-    () => Math.max(...filteredDishes.map((d) => Number(d.orders) || 0), 1),
-    [filteredDishes]
+    () => Math.max(...displayedDishes.map((d) => Number(d.orders) || 0), 1),
+    [displayedDishes]
   )
 
   const columns = [
@@ -175,7 +177,9 @@ export default function TopDishesSection({ dishes = [] }) {
     <Card className="h-full">
       <CardHeader>
         <div>
-          <CardTitle>Sevimli va ko'p sotilgan taomlar</CardTitle>
+          <CardTitle>
+            {showAll ? "Sevimli va ko'p sotilgan taomlar" : "Eng ko'p sotilgan 5 ta taom"}
+          </CardTitle>
           <CardDescription>
             Ko'p sotilgan, trenddagi va mijozlar yoqtirgan taomlar reytingi
           </CardDescription>
@@ -208,7 +212,10 @@ export default function TopDishesSection({ dishes = [] }) {
               <button
                 key={tab.key}
                 type="button"
-                onClick={() => setActiveTab(tab.key)}
+                onClick={() => {
+                  setActiveTab(tab.key)
+                  if (tab.key === 'best') setSortBy('orders')
+                }}
                 className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${
                   active
                     ? 'bg-[#00B074] text-white shadow-sm shadow-[#00B074]/20'
@@ -241,11 +248,23 @@ export default function TopDishesSection({ dishes = [] }) {
 
         <Table
           columns={columns}
-          data={filteredDishes}
+          data={displayedDishes}
           rowKey="id"
           emptyTitle="Taomlar topilmadi"
           emptyMessage="Tanlangan filtr bo'yicha hech qanday taom chiqmadi."
         />
+
+        {filteredDishes.length > 5 && (
+          <div className="mt-4 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="cursor-pointer rounded-xl border border-slate-200 px-4 py-1.5 text-xs font-semibold text-[#464255] transition-colors hover:bg-[#F3F2F7] dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-700"
+            >
+              {showAll ? 'Faqat Top 5' : `Barchasini ko'rish (${filteredDishes.length})`}
+            </button>
+          </div>
+        )}
       </CardContent>
     </Card>
   )

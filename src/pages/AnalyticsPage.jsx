@@ -26,9 +26,9 @@ import { ApiError, api } from '../lib/api'
 import { formatCurrency } from '../lib/format'
 
 const PERIOD_OPTIONS = [
-  { key: 'daily', label: '7 kun', description: 'Oxirgi 7 kun' },
-  { key: 'weekly', label: '8 hafta', description: 'Oxirgi 8 hafta' },
-  { key: 'monthly', label: '12 oy', description: 'Oxirgi 12 oy' },
+  { key: 'week', label: 'Hafta', description: 'Oxirgi 7 kun' },
+  { key: 'month', label: 'Oy', description: 'Oxirgi 8 hafta' },
+  { key: 'year', label: 'Yil', description: 'Oxirgi 12 oy' },
 ]
 
 function formatCompactMoney(amount) {
@@ -57,7 +57,7 @@ function DeltaBadge({ value }) {
 }
 
 export default function AnalyticsPage() {
-  const [period, setPeriod] = useState('daily')
+  const [period, setPeriod] = useState('week')
 
   const { data, loading, error, refetch } = useApi(async () => {
     try {
