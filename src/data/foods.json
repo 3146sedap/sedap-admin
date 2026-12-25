@@ -1,0 +1,531 @@
+{
+  "categories": [
+    {
+      "id": "cat-1",
+      "name": "Milliy taomlar",
+      "group": "food"
+    },
+    {
+      "id": "cat-2",
+      "name": "Fast food",
+      "group": "food"
+    },
+    {
+      "id": "cat-3",
+      "name": "Shashlik va gril",
+      "group": "food"
+    },
+    {
+      "id": "cat-4",
+      "name": "Salatlar",
+      "group": "food"
+    },
+    {
+      "id": "cat-5",
+      "name": "Ichimliklar",
+      "group": "drink"
+    }
+  ],
+  "foods": [
+    {
+      "id": "1",
+      "name": "Toshkentcha Osh",
+      "description": "Mol go'shti, devzira guruch, sariq sabzi, no'xat va mayiz bilan an'anaviy qozonda dimlab tayyorlangan osh.",
+      "categoryId": "cat-1",
+      "category": {
+        "id": "cat-1",
+        "name": "Milliy taomlar",
+        "group": "food"
+      },
+      "price": 45000,
+      "imageUrl": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=600&q=80",
+      "servings": 1,
+      "cookMinutes": 35,
+      "isAvailable": true,
+      "ingredients": [
+        "Devzira guruch (150 g)",
+        "Mol go'shti (120 g)",
+        "Sariq sabzi (100 g)",
+        "Piyoz (50 g)",
+        "No'xat (30 g)",
+        "Paxta yog'i (40 ml)",
+        "Zira, tuz, sarimsoq"
+      ],
+      "nutrition": {
+        "calories": 620,
+        "protein": 28,
+        "carbs": 74,
+        "fat": 22,
+        "fiber": 5,
+        "sugar": 4
+      },
+      "revenueStats": {
+        "totalOrders": 1248,
+        "totalRevenue": 56160000,
+        "avgRating": 4.7,
+        "weekly": [
+          { "day": "Du", "orders": 32, "revenue": 1440000 },
+          { "day": "Se", "orders": 28, "revenue": 1260000 },
+          { "day": "Ch", "orders": 41, "revenue": 1845000 },
+          { "day": "Pa", "orders": 45, "revenue": 2025000 },
+          { "day": "Ju", "orders": 68, "revenue": 3060000 },
+          { "day": "Sh", "orders": 74, "revenue": 3330000 },
+          { "day": "Ya", "orders": 59, "revenue": 2655000 }
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "name": "Margarita Pitsa",
+      "description": "Yupqa qarsildoq xamir, yangi pomidor sousi, motsarella pishlog'i va rayhon barglari bilan tosh pechda pishirilgan klassik pitsa.",
+      "categoryId": "cat-2",
+      "category": {
+        "id": "cat-2",
+        "name": "Fast food",
+        "group": "food"
+      },
+      "price": 68000,
+      "imageUrl": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=80",
+      "servings": 2,
+      "cookMinutes": 15,
+      "isAvailable": true,
+      "ingredients": [
+        "Bug'doy uni xamiri (220 g)",
+        "Pomidor sousi (80 g)",
+        "Motsarella pishlog'i (150 g)",
+        "Yangi rayhon barglari (10 g)",
+        "Zaytun yog'i (15 ml)",
+        "Dengiz tuzi va oregano"
+      ],
+      "nutrition": {
+        "calories": 540,
+        "protein": 21,
+        "carbs": 62,
+        "fat": 23,
+        "fiber": 3,
+        "sugar": 6
+      },
+      "revenueStats": {
+        "totalOrders": 912,
+        "totalRevenue": 62016000,
+        "avgRating": 4.5,
+        "weekly": [
+          { "day": "Du", "orders": 18, "revenue": 1224000 },
+          { "day": "Se", "orders": 22, "revenue": 1496000 },
+          { "day": "Ch", "orders": 25, "revenue": 1700000 },
+          { "day": "Pa", "orders": 30, "revenue": 2040000 },
+          { "day": "Ju", "orders": 42, "revenue": 2856000 },
+          { "day": "Sh", "orders": 51, "revenue": 3468000 },
+          { "day": "Ya", "orders": 39, "revenue": 2652000 }
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "name": "Tovuq Shashlik",
+      "description": "Ziravorlar va limon sharbatida marinadlangan yumshoq tovuq filesi, ko'mirda pishirilgan, piyoz va lavash bilan tortiladi.",
+      "categoryId": "cat-3",
+      "category": {
+        "id": "cat-3",
+        "name": "Shashlik va gril",
+        "group": "food"
+      },
+      "price": 32000,
+      "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80",
+      "servings": 1,
+      "cookMinutes": 20,
+      "isAvailable": true,
+      "ingredients": [
+        "Tovuq filesi (180 g)",
+        "Qizil va oq piyoz (40 g)",
+        "Limon sharbati (10 ml)",
+        "Paprika va qora murch",
+        "Koriander va tuz",
+        "Lavash va ko'katlar"
+      ],
+      "nutrition": {
+        "calories": 380,
+        "protein": 36,
+        "carbs": 18,
+        "fat": 17,
+        "fiber": 2,
+        "sugar": 3
+      },
+      "revenueStats": {
+        "totalOrders": 785,
+        "totalRevenue": 25120000,
+        "avgRating": 4.3,
+        "weekly": [
+          { "day": "Du", "orders": 15, "revenue": 480000 },
+          { "day": "Se", "orders": 19, "revenue": 608000 },
+          { "day": "Ch", "orders": 24, "revenue": 768000 },
+          { "day": "Pa", "orders": 27, "revenue": 864000 },
+          { "day": "Ju", "orders": 38, "revenue": 1216000 },
+          { "day": "Sh", "orders": 44, "revenue": 1408000 },
+          { "day": "Ya", "orders": 31, "revenue": 992000 }
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "name": "Qozon Kabob",
+      "description": "Qarsildoq kartoshka va qo'y go'shtidan qozonda qovurib dimlangan to'yimli milliy taom.",
+      "categoryId": "cat-1",
+      "category": {
+        "id": "cat-1",
+        "name": "Milliy taomlar",
+        "group": "food"
+      },
+      "price": 58000,
+      "imageUrl": "https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80",
+      "servings": 1,
+      "cookMinutes": 40,
+      "isAvailable": true,
+      "ingredients": [
+        "Qo'y go'shti (200 g)",
+        "Kartoshka (180 g)",
+        "Piyoz (60 g)",
+        "O'simlik yog'i (50 ml)",
+        "Zira va qora murch"
+      ],
+      "nutrition": {
+        "calories": 690,
+        "protein": 31,
+        "carbs": 42,
+        "fat": 44,
+        "fiber": 4,
+        "sugar": 3
+      },
+      "revenueStats": {
+        "totalOrders": 642,
+        "totalRevenue": 37236000,
+        "avgRating": 4.8,
+        "weekly": [
+          { "day": "Du", "orders": 14, "revenue": 812000 },
+          { "day": "Se", "orders": 16, "revenue": 928000 },
+          { "day": "Ch", "orders": 20, "revenue": 1160000 },
+          { "day": "Pa", "orders": 24, "revenue": 1392000 },
+          { "day": "Ju", "orders": 35, "revenue": 2030000 },
+          { "day": "Sh", "orders": 41, "revenue": 2378000 },
+          { "day": "Ya", "orders": 30, "revenue": 1740000 }
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "name": "Sezar Salati",
+      "description": "Grilda pishirilgan tovuq filesi, aysberg salati, kruton, parmezan pishlog'i va maxsus Sezar sousi.",
+      "categoryId": "cat-4",
+      "category": {
+        "id": "cat-4",
+        "name": "Salatlar",
+        "group": "food"
+      },
+      "price": 38000,
+      "imageUrl": "https://images.unsplash.com/photo-1550304943-4f24f54ddde9?w=600&q=80",
+      "servings": 1,
+      "cookMinutes": 10,
+      "isAvailable": true,
+      "ingredients": [
+        "Aysberg salati (120 g)",
+        "Tovuq filesi (90 g)",
+        "Parmezan (25 g)",
+        "Suxari (30 g)",
+        "Cherri pomidor (40 g)",
+        "Sezar sousi (35 g)"
+      ],
+      "nutrition": {
+        "calories": 320,
+        "protein": 24,
+        "carbs": 16,
+        "fat": 18,
+        "fiber": 3,
+        "sugar": 3
+      },
+      "revenueStats": {
+        "totalOrders": 530,
+        "totalRevenue": 20140000,
+        "avgRating": 4.6,
+        "weekly": [
+          { "day": "Du", "orders": 12, "revenue": 456000 },
+          { "day": "Se", "orders": 15, "revenue": 570000 },
+          { "day": "Ch", "orders": 18, "revenue": 684000 },
+          { "day": "Pa", "orders": 17, "revenue": 646000 },
+          { "day": "Ju", "orders": 22, "revenue": 836000 },
+          { "day": "Sh", "orders": 25, "revenue": 950000 },
+          { "day": "Ya", "orders": 20, "revenue": 760000 }
+        ]
+      }
+    },
+    {
+      "id": "6",
+      "name": "Double Burger",
+      "description": "Ikki qavatli suvli mol go'shti kotleti, chedder pishlog'i, karamellangan piyoz va firma sousi bilan yumshoq bulochkada.",
+      "categoryId": "cat-2",
+      "category": {
+        "id": "cat-2",
+        "name": "Fast food",
+        "group": "food"
+      },
+      "price": 52000,
+      "imageUrl": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80",
+      "servings": 1,
+      "cookMinutes": 14,
+      "isAvailable": false,
+      "ingredients": [
+        "Mol go'shti kotleti (2x100 g)",
+        "Chedder pishlog'i (2 dona)",
+        "Briosh bulochka",
+        "Tuzlangan bodring",
+        "Karamellangan piyoz",
+        "Firma sousi"
+      ],
+      "nutrition": {
+        "calories": 740,
+        "protein": 38,
+        "carbs": 48,
+        "fat": 44,
+        "fiber": 3,
+        "sugar": 8
+      },
+      "revenueStats": {
+        "totalOrders": 824,
+        "totalRevenue": 42848000,
+        "avgRating": 4.4,
+        "weekly": [
+          { "day": "Du", "orders": 21, "revenue": 1092000 },
+          { "day": "Se", "orders": 19, "revenue": 988000 },
+          { "day": "Ch", "orders": 26, "revenue": 1352000 },
+          { "day": "Pa", "orders": 29, "revenue": 1508000 },
+          { "day": "Ju", "orders": 44, "revenue": 2288000 },
+          { "day": "Sh", "orders": 48, "revenue": 2496000 },
+          { "day": "Ya", "orders": 37, "revenue": 1924000 }
+        ]
+      }
+    },
+    {
+      "id": "7",
+      "name": "Mol go'shtli Steyk",
+      "description": "O'rtacha pishirilgan ribay steyk, rozmarinli sariyog', gril sabzavotlar va qora murch sousi bilan.",
+      "categoryId": "cat-3",
+      "category": {
+        "id": "cat-3",
+        "name": "Shashlik va gril",
+        "group": "food"
+      },
+      "price": 115000,
+      "imageUrl": "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&q=80",
+      "servings": 1,
+      "cookMinutes": 25,
+      "isAvailable": true,
+      "ingredients": [
+        "Ribay mol go'shti (250 g)",
+        "Sariyog' (20 g)",
+        "Rozmarin va sarimsoq",
+        "Gril sabzavotlar (120 g)",
+        "Dengiz tuzi va qora murch"
+      ],
+      "nutrition": {
+        "calories": 580,
+        "protein": 48,
+        "carbs": 12,
+        "fat": 38,
+        "fiber": 2,
+        "sugar": 2
+      },
+      "revenueStats": {
+        "totalOrders": 318,
+        "totalRevenue": 36570000,
+        "avgRating": 4.9,
+        "weekly": [
+          { "day": "Du", "orders": 6, "revenue": 690000 },
+          { "day": "Se", "orders": 8, "revenue": 920000 },
+          { "day": "Ch", "orders": 9, "revenue": 1035000 },
+          { "day": "Pa", "orders": 11, "revenue": 1265000 },
+          { "day": "Ju", "orders": 18, "revenue": 2070000 },
+          { "day": "Sh", "orders": 21, "revenue": 2415000 },
+          { "day": "Ya", "orders": 14, "revenue": 1610000 }
+        ]
+      }
+    },
+    {
+      "id": "8",
+      "name": "Moxito Limonad",
+      "description": "Yangi yalpiz barglari, laym bo'laklari, muz va gazlangan suvdan tayyorlangan salqin ichimlik.",
+      "categoryId": "cat-5",
+      "category": {
+        "id": "cat-5",
+        "name": "Ichimliklar",
+        "group": "drink"
+      },
+      "price": 18000,
+      "imageUrl": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600&q=80",
+      "servings": 1,
+      "cookMinutes": 5,
+      "isAvailable": true,
+      "ingredients": [
+        "Yangi yalpiz (15 g)",
+        "Laym (1 dona)",
+        "Shakar siropi (20 ml)",
+        "Gazlangan suv (250 ml)",
+        "Muz bo'laklari"
+      ],
+      "nutrition": {
+        "calories": 95,
+        "protein": 0,
+        "carbs": 24,
+        "fat": 0,
+        "fiber": 1,
+        "sugar": 21
+      },
+      "revenueStats": {
+        "totalOrders": 1085,
+        "totalRevenue": 19530000,
+        "avgRating": 4.6,
+        "weekly": [
+          { "day": "Du", "orders": 24, "revenue": 432000 },
+          { "day": "Se", "orders": 29, "revenue": 522000 },
+          { "day": "Ch", "orders": 33, "revenue": 594000 },
+          { "day": "Pa", "orders": 38, "revenue": 684000 },
+          { "day": "Ju", "orders": 55, "revenue": 990000 },
+          { "day": "Sh", "orders": 63, "revenue": 1134000 },
+          { "day": "Ya", "orders": 48, "revenue": 864000 }
+        ]
+      }
+    },
+    {
+      "id": "9",
+      "name": "Achichuk Salati",
+      "description": "Pishgan pomidor, yupqa to'g'ralgan piyoz, achchiq qalampir va rayhon bilan osh uchun klassik salat.",
+      "categoryId": "cat-4",
+      "category": {
+        "id": "cat-4",
+        "name": "Salatlar",
+        "group": "food"
+      },
+      "price": 16000,
+      "imageUrl": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&q=80",
+      "servings": 1,
+      "cookMinutes": 5,
+      "isAvailable": true,
+      "ingredients": [
+        "Qizil pomidor (180 g)",
+        "Oq piyoz (50 g)",
+        "Achchiq qalampir (5 g)",
+        "Rayhon va tuz"
+      ],
+      "nutrition": {
+        "calories": 65,
+        "protein": 2,
+        "carbs": 12,
+        "fat": 1,
+        "fiber": 3,
+        "sugar": 6
+      },
+      "revenueStats": {
+        "totalOrders": 960,
+        "totalRevenue": 15360000,
+        "avgRating": 4.7,
+        "weekly": [
+          { "day": "Du", "orders": 26, "revenue": 416000 },
+          { "day": "Se", "orders": 24, "revenue": 384000 },
+          { "day": "Ch", "orders": 31, "revenue": 496000 },
+          { "day": "Pa", "orders": 35, "revenue": 560000 },
+          { "day": "Ju", "orders": 52, "revenue": 832000 },
+          { "day": "Sh", "orders": 58, "revenue": 928000 },
+          { "day": "Ya", "orders": 44, "revenue": 704000 }
+        ]
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-1",
+      "userId": "usr-101",
+      "userName": "Jasur Karimov",
+      "foodId": "1",
+      "orderId": "ord-501",
+      "rating": 5,
+      "text": "Guruchi dona-dona, go'shti juda yumshoq ekan. Issiq holda tez yetkazib berishdi!",
+      "reply": "Rahmat, Jasur aka! Yana buyurtma berishingizdan xursand bo'lamiz.",
+      "createdAt": "2026-12-12T12:30:00Z"
+    },
+    {
+      "id": "rev-2",
+      "userId": "usr-102",
+      "userName": "Dilnoza Rahimova",
+      "foodId": "1",
+      "orderId": "ord-509",
+      "rating": 5,
+      "text": "Toshkentdagi eng mazali oshlardan biri, zira ta'mi ajoyib.",
+      "reply": null,
+      "createdAt": "2026-12-14T13:15:00Z"
+    },
+    {
+      "id": "rev-3",
+      "userId": "usr-103",
+      "userName": "Bekzod Tursunov",
+      "foodId": "1",
+      "orderId": "ord-517",
+      "rating": 4,
+      "text": "Ta'mi zo'r, faqat sal yog'liroq tuyuldi. Shunga qaramay yana olaman.",
+      "reply": "Fikringiz uchun rahmat, oshpazlarimizga albatta yetkazamiz!",
+      "createdAt": "2026-12-16T18:40:00Z"
+    },
+    {
+      "id": "rev-4",
+      "userId": "usr-104",
+      "userName": "Madina Alimova",
+      "foodId": "2",
+      "orderId": "ord-522",
+      "rating": 5,
+      "text": "Xamiri yupqa va qarsildoq, pishloqi ko'p. Bolalarim ham juda yaxshi ko'rdi.",
+      "reply": "Yoqimli ishtaha, Madina opa!",
+      "createdAt": "2026-12-13T19:05:00Z"
+    },
+    {
+      "id": "rev-5",
+      "userId": "usr-105",
+      "userName": "Sardor Qodirov",
+      "foodId": "2",
+      "orderId": "ord-530",
+      "rating": 4,
+      "text": "Sifatiga gap yo'q, rayhon hidi juda yoqdi.",
+      "reply": null,
+      "createdAt": "2026-12-17T20:10:00Z"
+    },
+    {
+      "id": "rev-6",
+      "userId": "usr-106",
+      "userName": "Nilufar Usmonova",
+      "foodId": "3",
+      "orderId": "ord-541",
+      "rating": 5,
+      "text": "Quruq emas, juda suvli pishirilgan. Piyoz va lavash bilan ajoyib!",
+      "reply": "Katta rahmat, Nilufar opa!",
+      "createdAt": "2026-12-15T17:20:00Z"
+    },
+    {
+      "id": "rev-7",
+      "userId": "usr-107",
+      "userName": "Otabek Nazarov",
+      "foodId": "3",
+      "orderId": "ord-549",
+      "rating": 4,
+      "text": "Narxiga nisbatan juda yaxshi, portsiyasi to'yimli.",
+      "reply": null,
+      "createdAt": "2026-12-16T14:55:00Z"
+    },
+    {
+      "id": "rev-8",
+      "userId": "usr-108",
+      "userName": "Shahnoza Xolmatova",
+      "foodId": "3",
+      "orderId": "ord-554",
+      "rating": 4,
+      "text": "Ziravorlari o'rtacha, yoqimli ta'mli. Faqat sous ham qo'shilsa yanada zo'r bo'lardi.",
+      "reply": "Taklifingiz uchun rahmat, ko'rib chiqamiz.",
+      "createdAt": "2026-12-18T11:25:00Z"
+    }
+  ]
+}
