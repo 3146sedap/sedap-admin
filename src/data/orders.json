@@ -1,0 +1,338 @@
+[
+  {
+    "id": 1024,
+    "status": "NEW",
+    "createdAt": "2026-12-18T15:42:00+05:00",
+    "customer": {
+      "id": 1,
+      "name": "Azizbek Karimov",
+      "phone": "+998 90 123 45 67"
+    },
+    "courier": null,
+    "address": "Chilonzor tumani, 9-kvartal, 14-uy",
+    "note": "Qo'ng'iroq qilib chiqing, domofon ishlamaydi",
+    "paymentMethod": "CASH",
+    "itemsTotal": 114000,
+    "deliveryFee": 12000,
+    "total": 126000,
+    "items": [
+      { "id": 1, "foodId": 10, "name": "Mol go'shtli lavash", "price": 38000, "quantity": 2 },
+      { "id": 2, "foodId": 21, "name": "Pishloqli fri", "price": 22000, "quantity": 1 },
+      { "id": 3, "foodId": 32, "name": "Coca-Cola 1L", "price": 16000, "quantity": 1 }
+    ]
+  },
+  {
+    "id": 1023,
+    "status": "NEW",
+    "createdAt": "2026-12-18T15:18:00+05:00",
+    "customer": {
+      "id": 2,
+      "name": "Dilnoza Rustamova",
+      "phone": "+998 93 456 78 90"
+    },
+    "courier": null,
+    "address": "Yunusobod tumani, 4-mavze, 28-uy, 12-xonadon",
+    "note": "Achchiq sous alohida bo'lsin",
+    "paymentMethod": "CARD",
+    "itemsTotal": 165000,
+    "deliveryFee": 15000,
+    "total": 180000,
+    "items": [
+      { "id": 4, "foodId": 12, "name": "Pepperoni pitsa (katta)", "price": 95000, "quantity": 1 },
+      { "id": 5, "foodId": 15, "name": "Sezar salati", "price": 42000, "quantity": 1 },
+      { "id": 6, "foodId": 34, "name": "Moxito limonnad", "price": 28000, "quantity": 1 }
+    ]
+  },
+  {
+    "id": 1022,
+    "status": "ACCEPTED",
+    "createdAt": "2026-12-18T14:55:00+05:00",
+    "customer": {
+      "id": 3,
+      "name": "Jasur Toshmatov",
+      "phone": "+998 97 771 22 11"
+    },
+    "courier": null,
+    "address": "Mirzo Ulug'bek tumani, Buyuk Ipak Yo'li 45",
+    "note": "",
+    "paymentMethod": "CARD",
+    "itemsTotal": 92000,
+    "deliveryFee": 12000,
+    "total": 104000,
+    "items": [
+      { "id": 7, "foodId": 5, "name": "Double Cheeseburger", "price": 46000, "quantity": 2 }
+    ]
+  },
+  {
+    "id": 1021,
+    "status": "COOKING",
+    "createdAt": "2026-12-18T14:20:00+05:00",
+    "customer": {
+      "id": 4,
+      "name": "Malika Rahimova",
+      "phone": "+998 99 812 34 56"
+    },
+    "courier": null,
+    "address": "Yakkasaroy tumani, Shota Rustaveli 19",
+    "note": "Salfetka ko'proq soling",
+    "paymentMethod": "CASH",
+    "itemsTotal": 148000,
+    "deliveryFee": 12000,
+    "total": 160000,
+    "items": [
+      { "id": 8, "foodId": 2, "name": "Toshkentcha osh (2 porsiya)", "price": 52000, "quantity": 2 },
+      { "id": 9, "foodId": 28, "name": "Achichuk salat", "price": 18000, "quantity": 2 },
+      { "id": 10, "foodId": 35, "name": "Ko'k choy", "price": 8000, "quantity": 1 }
+    ]
+  },
+  {
+    "id": 1020,
+    "status": "ON_DELIVERY",
+    "createdAt": "2026-12-18T13:45:00+05:00",
+    "customer": {
+      "id": 5,
+      "name": "Sardorbek Alimov",
+      "phone": "+998 91 334 55 88"
+    },
+    "courier": { "id": 7, "name": "Bekzod Kuryer" },
+    "address": "Shayxontohur tumani, Labzak 12A",
+    "note": "Ofis binosi, resepshenga qoldiring",
+    "paymentMethod": "CARD",
+    "itemsTotal": 210000,
+    "deliveryFee": 15000,
+    "total": 225000,
+    "items": [
+      { "id": 11, "foodId": 14, "name": "Margarita pitsa", "price": 75000, "quantity": 2 },
+      { "id": 12, "foodId": 22, "name": "Tovuq qanotchalari (8 dona)", "price": 60000, "quantity": 1 }
+    ]
+  },
+  {
+    "id": 1019,
+    "status": "ON_DELIVERY",
+    "createdAt": "2026-12-18T13:10:00+05:00",
+    "customer": {
+      "id": 6,
+      "name": "Kamola Yusupova",
+      "phone": "+998 94 600 11 22"
+    },
+    "courier": { "id": 8, "name": "Otabek Kuryer" },
+    "address": "Mirobod tumani, Oybek ko'chasi 30",
+    "note": "",
+    "paymentMethod": "CASH",
+    "itemsTotal": 84000,
+    "deliveryFee": 12000,
+    "total": 96000,
+    "items": [
+      { "id": 13, "foodId": 9, "name": "Tovuqli shaurma", "price": 32000, "quantity": 2 },
+      { "id": 14, "foodId": 31, "name": "Ayron", "price": 10000, "quantity": 2 }
+    ]
+  },
+  {
+    "id": 1018,
+    "status": "DELIVERED",
+    "createdAt": "2026-12-18T12:05:00+05:00",
+    "customer": {
+      "id": 7,
+      "name": "Bobur Mirzayev",
+      "phone": "+998 90 998 77 66"
+    },
+    "courier": { "id": 7, "name": "Bekzod Kuryer" },
+    "address": "Sergeli tumani, 6-mavze, 3-uy",
+    "note": "",
+    "paymentMethod": "CARD",
+    "itemsTotal": 135000,
+    "deliveryFee": 15000,
+    "total": 150000,
+    "items": [
+      { "id": 15, "foodId": 1, "name": "Qozon kabob", "price": 68000, "quantity": 1 },
+      { "id": 16, "foodId": 6, "name": "Tovuq sho'rva", "price": 35000, "quantity": 1 },
+      { "id": 17, "foodId": 32, "name": "Fanta 1L", "price": 16000, "quantity": 2 }
+    ]
+  },
+  {
+    "id": 1017,
+    "status": "DELIVERED",
+    "createdAt": "2026-12-18T11:25:00+05:00",
+    "customer": {
+      "id": 8,
+      "name": "Shahlo Qodirova",
+      "phone": "+998 95 112 23 34"
+    },
+    "courier": { "id": 8, "name": "Otabek Kuryer" },
+    "address": "Olmazor tumani, Beruniy 15",
+    "note": "Tezroq yetkazing iltimos",
+    "paymentMethod": "CASH",
+    "itemsTotal": 76000,
+    "deliveryFee": 12000,
+    "total": 88000,
+    "items": [
+      { "id": 18, "foodId": 10, "name": "Mol go'shtli lavash", "price": 38000, "quantity": 2 }
+    ]
+  },
+  {
+    "id": 1016,
+    "status": "CANCELED",
+    "createdAt": "2026-12-17T20:40:00+05:00",
+    "customer": {
+      "id": 9,
+      "name": "Umidjon Xolmatov",
+      "phone": "+998 93 210 98 76"
+    },
+    "courier": null,
+    "address": "Uchtepa tumani, 12-kvartal, 7-uy",
+    "note": "Mijoz manzilni o'zgartirgani uchun bekor qilindi",
+    "paymentMethod": "CASH",
+    "itemsTotal": 58000,
+    "deliveryFee": 12000,
+    "total": 70000,
+    "items": [
+      { "id": 19, "foodId": 7, "name": "Klub sendvich", "price": 36000, "quantity": 1 },
+      { "id": 20, "foodId": 21, "name": "Pishloqli fri", "price": 22000, "quantity": 1 }
+    ]
+  },
+  {
+    "id": 1015,
+    "status": "DELIVERED",
+    "createdAt": "2026-12-17T18:15:00+05:00",
+    "customer": {
+      "id": 10,
+      "name": "Nigora Ergasheva",
+      "phone": "+998 90 555 44 33"
+    },
+    "courier": { "id": 7, "name": "Bekzod Kuryer" },
+    "address": "Chilonzor tumani, Bunyodkor 52",
+    "note": "",
+    "paymentMethod": "CARD",
+    "itemsTotal": 198000,
+    "deliveryFee": 12000,
+    "total": 210000,
+    "items": [
+      { "id": 21, "foodId": 13, "name": "4 fasl pitsa", "price": 98000, "quantity": 1 },
+      { "id": 22, "foodId": 19, "name": "Tovuq naggetslar", "price": 34000, "quantity": 2 },
+      { "id": 23, "foodId": 33, "name": "Apelsin sharbati", "price": 32000, "quantity": 1 }
+    ]
+  },
+  {
+    "id": 1014,
+    "status": "DELIVERED",
+    "createdAt": "2026-12-16T19:30:00+05:00",
+    "customer": {
+      "id": 11,
+      "name": "Farruh Ismoilov",
+      "phone": "+998 97 444 33 22"
+    },
+    "courier": { "id": 8, "name": "Otabek Kuryer" },
+    "address": "Yashnobod tumani, Maxtumquli 78",
+    "note": "",
+    "paymentMethod": "CARD",
+    "itemsTotal": 124000,
+    "deliveryFee": 15000,
+    "total": 139000,
+    "items": [
+      { "id": 24, "foodId": 3, "name": "Manti (6 dona)", "price": 44000, "quantity": 2 },
+      { "id": 25, "foodId": 29, "name": "Chuchvara", "price": 36000, "quantity": 1 }
+    ]
+  },
+  {
+    "id": 1013,
+    "status": "COOKING",
+    "createdAt": "2026-12-16T16:10:00+05:00",
+    "customer": {
+      "id": 12,
+      "name": "Gulnora Saidova",
+      "phone": "+998 99 701 02 03"
+    },
+    "courier": null,
+    "address": "Bektemir tumani, Husayn Boyqaro 10",
+    "note": "Piyozsiz tayyorlang",
+    "paymentMethod": "CASH",
+    "itemsTotal": 86000,
+    "deliveryFee": 15000,
+    "total": 101000,
+    "items": [
+      { "id": 26, "foodId": 8, "name": "Shashlik to'plam", "price": 86000, "quantity": 1 }
+    ]
+  },
+  {
+    "id": 1012,
+    "status": "DELIVERED",
+    "createdAt": "2026-12-15T13:50:00+05:00",
+    "customer": {
+      "id": 1,
+      "name": "Azizbek Karimov",
+      "phone": "+998 90 123 45 67"
+    },
+    "courier": { "id": 7, "name": "Bekzod Kuryer" },
+    "address": "Chilonzor tumani, 9-kvartal, 14-uy",
+    "note": "",
+    "paymentMethod": "CARD",
+    "itemsTotal": 64000,
+    "deliveryFee": 12000,
+    "total": 76000,
+    "items": [
+      { "id": 27, "foodId": 9, "name": "Tovuqli shaurma", "price": 32000, "quantity": 2 }
+    ]
+  },
+  {
+    "id": 1011,
+    "status": "CANCELED",
+    "createdAt": "2026-12-14T21:05:00+05:00",
+    "customer": {
+      "id": 13,
+      "name": "Temur Abdullayev",
+      "phone": "+998 91 808 09 10"
+    },
+    "courier": null,
+    "address": "Yunusobod tumani, 11-mavze, 5-uy",
+    "note": "Kechikish sababli bekor qilindi",
+    "paymentMethod": "CASH",
+    "itemsTotal": 110000,
+    "deliveryFee": 12000,
+    "total": 122000,
+    "items": [
+      { "id": 28, "foodId": 12, "name": "Pepperoni pitsa (katta)", "price": 95000, "quantity": 1 },
+      { "id": 29, "foodId": 30, "name": "Ketchup sous", "price": 5000, "quantity": 3 }
+    ]
+  },
+  {
+    "id": 1010,
+    "status": "DELIVERED",
+    "createdAt": "2026-12-12T12:40:00+05:00",
+    "customer": {
+      "id": 14,
+      "name": "Zarina Tursunova",
+      "phone": "+998 94 321 65 43"
+    },
+    "courier": { "id": 8, "name": "Otabek Kuryer" },
+    "address": "Mirzo Ulug'bek tumani, Parkent 22",
+    "note": "",
+    "paymentMethod": "CARD",
+    "itemsTotal": 152000,
+    "deliveryFee": 12000,
+    "total": 164000,
+    "items": [
+      { "id": 30, "foodId": 16, "name": "Somon baliq steyk", "price": 110000, "quantity": 1 },
+      { "id": 31, "foodId": 15, "name": "Sezar salati", "price": 42000, "quantity": 1 }
+    ]
+  },
+  {
+    "id": 1009,
+    "status": "DELIVERED",
+    "createdAt": "2026-12-10T17:20:00+05:00",
+    "customer": {
+      "id": 15,
+      "name": "Shoxrux Nurmatov",
+      "phone": "+998 90 111 22 33"
+    },
+    "courier": { "id": 7, "name": "Bekzod Kuryer" },
+    "address": "Mirobod tumani, Nukus ko'chasi 88",
+    "note": "",
+    "paymentMethod": "CASH",
+    "itemsTotal": 90000,
+    "deliveryFee": 12000,
+    "total": 102000,
+    "items": [
+      { "id": 32, "foodId": 11, "name": "Hot-dog King", "price": 30000, "quantity": 3 }
+    ]
+  }
+]
