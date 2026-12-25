@@ -1,0 +1,376 @@
+[
+  {
+    "id": "conv-sarah",
+    "name": "Malika Karimova",
+    "role": "VIP",
+    "status": "online",
+    "lastSeen": "Onlayn",
+    "avatarColor": ["#00B074", "#0D9488"],
+    "phone": "+998 90 321 45 67",
+    "email": "malika.karimova@mail.uz",
+    "location": "Amir Temur ko'chasi 45, 12-xonadon",
+    "rating": 4.9,
+    "totalOrders": 42,
+    "pinned": true,
+    "muted": false,
+    "unreadCount": 2,
+    "note": "Sousni alohida idishda so'raydi, plastik qoshiq solmaslik kerak.",
+    "order": {
+      "id": "#ORD-8421",
+      "status": "COOKING",
+      "placedAt": "15:18",
+      "eta": "20 daq",
+      "deliveryFee": 15000,
+      "items": [
+        { "name": "Trüfel Wagyu Burger", "qty": 2, "price": 68000 },
+        { "name": "Qarsildoq Parmezan Fri", "qty": 1, "price": 28000 },
+        { "name": "Muzli Matcha Latte", "qty": 2, "price": 24000 }
+      ]
+    },
+    "messages": [
+      {
+        "id": "m-s-1",
+        "sender": "them",
+        "type": "text",
+        "text": "Assalomu alaykum! Jamoamiz tushligi uchun #ORD-8421 buyurtma berdim.",
+        "minutesAgo": 26,
+        "status": "read",
+        "reactions": {}
+      },
+      {
+        "id": "m-s-2",
+        "sender": "them",
+        "type": "order",
+        "text": "Buyurtma tafsiloti yuborildi",
+        "orderSnapshot": {
+          "id": "#ORD-8421",
+          "summary": "2× Trüfel Wagyu Burger, Fri, 2× Matcha Latte",
+          "total": 227000,
+          "status": "COOKING"
+        },
+        "minutesAgo": 25,
+        "status": "read",
+        "reactions": { "👍": 1 }
+      },
+      {
+        "id": "m-s-3",
+        "sender": "me",
+        "type": "text",
+        "text": "Va alaykum assalom, Malika! Buyurtmangiz uchun rahmat 💚 Oshpazimiz burgerlarni hozir yangi pishirishni boshladi.",
+        "minutesAgo": 21,
+        "status": "read",
+        "reactions": { "❤️": 1 }
+      },
+      {
+        "id": "m-s-4",
+        "sender": "me",
+        "type": "image",
+        "text": "Qadoqlashdan oldin rasmga olib yubordim!",
+        "imageKey": "burger",
+        "imageCaption": "Trüfel Wagyu Burger — Tayyor va qadoqlangan",
+        "minutesAgo": 12,
+        "status": "read",
+        "reactions": { "🔥": 1 }
+      },
+      {
+        "id": "m-s-5",
+        "sender": "them",
+        "type": "text",
+        "text": "Juda mazali ko'rinyapti! Alohida qo'shimcha trüfel mayonez qo'shib bera olasizmi?",
+        "minutesAgo": 4,
+        "status": "delivered",
+        "reactions": {}
+      },
+      {
+        "id": "m-s-6",
+        "sender": "them",
+        "type": "text",
+        "text": "Kuryer eshik oldiga kelganda qo'ng'iroq qilib yuborsin, iltimos.",
+        "minutesAgo": 2,
+        "status": "delivered",
+        "reactions": {}
+      }
+    ]
+  },
+  {
+    "id": "conv-aziz",
+    "name": "Aziz Karimov",
+    "role": "Kuryer",
+    "status": "online",
+    "lastSeen": "Onlayn",
+    "avatarColor": ["#2D9CDB", "#1D4ED8"],
+    "phone": "+998 93 882 14 09",
+    "email": "aziz.k@sedap-fleet.uz",
+    "location": "Yo'lda · Shayxontohur",
+    "rating": 4.8,
+    "totalOrders": 318,
+    "pinned": true,
+    "muted": false,
+    "unreadCount": 1,
+    "note": "Kechki smena yetakchi kuryeri. Elektr skuter #SC-14.",
+    "order": {
+      "id": "#ORD-8419",
+      "status": "ON_DELIVERY",
+      "placedAt": "14:52",
+      "eta": "6 daq",
+      "deliveryFee": 15000,
+      "items": [
+        { "name": "Achchiq Miso Ramen", "qty": 2, "price": 56000 },
+        { "name": "Tovuqli Gyoza (6 dona)", "qty": 1, "price": 34000 },
+        { "name": "Yuzu Gazli Ichimlik", "qty": 2, "price": 18000 }
+      ]
+    },
+    "messages": [
+      {
+        "id": "m-a-1",
+        "sender": "them",
+        "type": "text",
+        "text": "#ORD-8419 buyurtmani oshxonadan oldim. Hamma idishlar mahkam yopilgan.",
+        "minutesAgo": 38,
+        "status": "read",
+        "reactions": {}
+      },
+      {
+        "id": "m-a-2",
+        "sender": "them",
+        "type": "image",
+        "text": "Ramen qopqoqlarini termosumkaga solishdan oldin yana bir tekshirdim.",
+        "imageKey": "ramen",
+        "imageCaption": "Achchiq Miso Ramen — Termosumkada",
+        "minutesAgo": 34,
+        "status": "read",
+        "reactions": { "👍": 1 }
+      },
+      {
+        "id": "m-a-3",
+        "sender": "me",
+        "type": "text",
+        "text": "Zo'r ish, Aziz! Mijoz qo'ng'iroqchalimaslikni so'ragan — pastga tushganda telefon qiling.",
+        "minutesAgo": 29,
+        "status": "read",
+        "reactions": {}
+      },
+      {
+        "id": "m-a-4",
+        "sender": "them",
+        "type": "voice",
+        "text": "Ovozli xabar",
+        "duration": "0:18",
+        "minutesAgo": 7,
+        "status": "delivered",
+        "reactions": {}
+      }
+    ]
+  },
+  {
+    "id": "conv-madina",
+    "name": "Madina Rahimova",
+    "role": "Mijoz",
+    "status": "away",
+    "lastSeen": "14 daq oldin faol",
+    "avatarColor": ["#F59E0B", "#EA580C"],
+    "phone": "+998 99 540 22 76",
+    "email": "madina.r@mail.uz",
+    "location": "Tashkent City blvd, 404-uy",
+    "rating": 5.0,
+    "totalOrders": 15,
+    "pinned": false,
+    "muted": false,
+    "unreadCount": 0,
+    "note": "Yeryong'oqqa allergiyasi bor — Osiyo taomlarida oshxonaga eslatma berish shart.",
+    "order": {
+      "id": "#ORD-8412",
+      "status": "DELIVERED",
+      "placedAt": "13:40",
+      "eta": "Yetkazildi",
+      "deliveryFee": 10000,
+      "items": [
+        { "name": "Lososli Poke Bowl", "qty": 1, "price": 72000 },
+        { "name": "Avokado Tost Duo", "qty": 1, "price": 42000 }
+      ]
+    },
+    "messages": [
+      {
+        "id": "m-m-1",
+        "sender": "them",
+        "type": "text",
+        "text": "Salom! Poke bowl tarkibida yeryong'oq yo'qligini aniqlab bera olasizmi?",
+        "minutesAgo": 120,
+        "status": "read",
+        "reactions": {}
+      },
+      {
+        "id": "m-m-2",
+        "sender": "me",
+        "type": "text",
+        "text": "Ha Madina, 100% yeryong'oqsiz! Siz uchun alohida toza stolda tayyorlandi.",
+        "minutesAgo": 114,
+        "status": "read",
+        "reactions": { "🙏": 1 }
+      },
+      {
+        "id": "m-m-3",
+        "sender": "them",
+        "type": "image",
+        "text": "Hozir yetib keldi! Juda barra ekan, jamoaga rahmat!",
+        "imageKey": "salad",
+        "imageCaption": "Lososli Poke Bowl",
+        "minutesAgo": 72,
+        "status": "read",
+        "reactions": { "💚": 1 }
+      }
+    ]
+  },
+  {
+    "id": "conv-jasur",
+    "name": "Jasur Bekmurodov",
+    "role": "Kuryer",
+    "status": "online",
+    "lastSeen": "Onlayn",
+    "avatarColor": ["#EC4899", "#DB2777"],
+    "phone": "+998 91 204 77 33",
+    "email": "jasur.b@sedap-fleet.uz",
+    "location": "Mirzo Ulug'bek filiali",
+    "rating": 4.9,
+    "totalOrders": 512,
+    "pinned": false,
+    "muted": false,
+    "unreadCount": 1,
+    "note": "Tezkor katta buyurtmalar uchun asosiy zaxira kuryer.",
+    "order": {
+      "id": "#ORD-8405",
+      "status": "DELIVERED",
+      "placedAt": "12:15",
+      "eta": "Yetkazildi",
+      "deliveryFee": 12000,
+      "items": [
+        { "name": "Qarsildoq Tovuqli Lavash", "qty": 4, "price": 32000 },
+        { "name": "Batat Fri", "qty": 2, "price": 22000 }
+      ]
+    },
+    "messages": [
+      {
+        "id": "m-j-1",
+        "sender": "them",
+        "type": "image",
+        "text": "Mijoz so'raganidek resepshn stoliga topshirdim.",
+        "imageKey": "receipt",
+        "imageCaption": "Yetkazish tasdig'i — #ORD-8405",
+        "minutesAgo": 180,
+        "status": "read",
+        "reactions": { "✅": 1 }
+      },
+      {
+        "id": "m-j-2",
+        "sender": "them",
+        "type": "text",
+        "text": "Restoranga qaytyapman. Shoshilinch buyurtmalar bormi?",
+        "minutesAgo": 15,
+        "status": "delivered",
+        "reactions": {}
+      }
+    ]
+  },
+  {
+    "id": "conv-david",
+    "name": "Davron Toshmatov",
+    "role": "Mijoz",
+    "status": "offline",
+    "lastSeen": "3 soat oldin faol",
+    "avatarColor": ["#7C3AED", "#6366F1"],
+    "phone": "+998 97 445 01 48",
+    "email": "davron.t@pixelcraft.uz",
+    "location": "Yakkasaroy ko'chasi 28, 3B-ofis",
+    "rating": 4.6,
+    "totalOrders": 9,
+    "pinned": false,
+    "muted": true,
+    "unreadCount": 0,
+    "note": "Har juma ofis uchun 6+ kishilik buyurtma beradi.",
+    "order": {
+      "id": "#ORD-8398",
+      "status": "DELIVERED",
+      "placedAt": "Kecha",
+      "eta": "Yetkazildi",
+      "deliveryFee": 0,
+      "items": [
+        { "name": "Margarita Pitsa", "qty": 3, "price": 62000 },
+        { "name": "Sarimsoqli Bulochka", "qty": 2, "price": 26000 }
+      ]
+    },
+    "messages": [
+      {
+        "id": "m-d-1",
+        "sender": "them",
+        "type": "text",
+        "text": "Savolim bor edi — oylik korporativ tushliklar uchun hisob-faktura berasizmi?",
+        "minutesAgo": 1620,
+        "status": "read",
+        "reactions": {}
+      },
+      {
+        "id": "m-d-2",
+        "sender": "me",
+        "type": "text",
+        "text": "Albatta! Kompaniya rekvizitlarini yuborsangiz, har juma PDF hisob-faktura jo'natamiz.",
+        "minutesAgo": 1602,
+        "status": "read",
+        "reactions": { "🎉": 1 }
+      },
+      {
+        "id": "m-d-3",
+        "sender": "them",
+        "type": "text",
+        "text": "Ajoyib, ertaga ertalab yuboraman. Rahmat!",
+        "minutesAgo": 1584,
+        "status": "read",
+        "reactions": {}
+      }
+    ]
+  },
+  {
+    "id": "conv-elena",
+    "name": "Elena Volkova",
+    "role": "VIP",
+    "status": "offline",
+    "lastSeen": "Kecha faol edi",
+    "avatarColor": ["#06B6D4", "#0284C7"],
+    "phone": "+998 94 611 90 12",
+    "email": "elena.volkova@atelier.uz",
+    "location": "Oybek metro bekati, 8-bino",
+    "rating": 4.7,
+    "totalOrders": 27,
+    "pinned": false,
+    "muted": false,
+    "unreadCount": 0,
+    "note": "Oldingi buyurtmada ichimlik yetishmagan — 25 000 so'm promo-kod berilgan.",
+    "order": {
+      "id": "#ORD-8350",
+      "status": "CANCELED",
+      "placedAt": "21 dek",
+      "eta": "Qaytarilgan",
+      "deliveryFee": 0,
+      "items": [{ "name": "Mevali Chizkeyk", "qty": 2, "price": 38000 }]
+    },
+    "messages": [
+      {
+        "id": "m-e-1",
+        "sender": "them",
+        "type": "text",
+        "text": "Salom, uchrashuv ko'chirilgani sabab #ORD-8350 buyurtmani bekor qilishim kerak.",
+        "minutesAgo": 3120,
+        "status": "read",
+        "reactions": {}
+      },
+      {
+        "id": "m-e-2",
+        "sender": "me",
+        "type": "text",
+        "text": "Muammo yo'q, Elena! Buyurtma bekor qilindi va 76 000 so'm to'lov kartangizga qaytariladi.",
+        "minutesAgo": 3108,
+        "status": "read",
+        "reactions": { "❤️": 1 }
+      }
+    ]
+  }
+]
