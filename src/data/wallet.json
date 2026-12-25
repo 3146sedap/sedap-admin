@@ -1,0 +1,114 @@
+{
+  "summary": {
+    "balance": 2305000,
+    "income": 325000,
+    "expense": 1020000
+  },
+  "transactions": {
+    "items": [
+      {
+        "id": 1,
+        "type": "INCOME",
+        "status": "COMPLETED",
+        "amount": 145000,
+        "title": "Buyurtma #108 to'lovi",
+        "method": "CARD",
+        "orderId": 108,
+        "createdAt": "2026-12-20T18:45:00Z"
+      },
+      {
+        "id": 2,
+        "type": "WITHDRAW",
+        "status": "PENDING",
+        "amount": 1200000,
+        "title": "Bank hisobiga pul yechish",
+        "method": "CARD",
+        "orderId": null,
+        "createdAt": "2026-12-20T14:30:00Z"
+      },
+      {
+        "id": 3,
+        "type": "INCOME",
+        "status": "COMPLETED",
+        "amount": 98000,
+        "title": "Buyurtma #107 to'lovi",
+        "method": "CASH",
+        "orderId": 107,
+        "createdAt": "2026-12-19T19:15:00Z"
+      },
+      {
+        "id": 4,
+        "type": "EXPENSE",
+        "status": "COMPLETED",
+        "amount": 680000,
+        "title": "Oshxona uchun sabzavot va mahsulotlar xaridi",
+        "method": "CASH",
+        "orderId": null,
+        "createdAt": "2026-12-19T10:20:00Z"
+      },
+      {
+        "id": 5,
+        "type": "TOPUP",
+        "status": "COMPLETED",
+        "amount": 2000000,
+        "title": "Kassa hisobini to'ldirish",
+        "method": "CARD",
+        "orderId": null,
+        "createdAt": "2026-12-18T09:00:00Z"
+      },
+      {
+        "id": 6,
+        "type": "INCOME",
+        "status": "PENDING",
+        "amount": 215000,
+        "title": "Buyurtma #106 to'lovi",
+        "method": "CARD",
+        "orderId": 106,
+        "createdAt": "2026-12-17T20:10:00Z"
+      },
+      {
+        "id": 7,
+        "type": "WITHDRAW",
+        "status": "COMPLETED",
+        "amount": 500000,
+        "title": "Kuryerlar ish haqini yechish",
+        "method": "CASH",
+        "orderId": null,
+        "createdAt": "2026-12-16T17:40:00Z"
+      },
+      {
+        "id": 8,
+        "type": "INCOME",
+        "status": "COMPLETED",
+        "amount": 82000,
+        "title": "Buyurtma #105 to'lovi",
+        "method": "CASH",
+        "orderId": 105,
+        "createdAt": "2026-12-15T13:25:00Z"
+      },
+      {
+        "id": 9,
+        "type": "EXPENSE",
+        "status": "COMPLETED",
+        "amount": 340000,
+        "title": "Qadoqlash idishlari va paketlar xaridi",
+        "method": "CARD",
+        "orderId": null,
+        "createdAt": "2026-12-14T11:50:00Z"
+      },
+      {
+        "id": 10,
+        "type": "TOPUP",
+        "status": "COMPLETED",
+        "amount": 1500000,
+        "title": "Boshlang'ich kassa mablag'i",
+        "method": "CASH",
+        "orderId": null,
+        "createdAt": "2026-12-12T08:30:00Z"
+      }
+    ],
+    "total": 10,
+    "page": 1,
+    "limit": 10
+  }
+}
