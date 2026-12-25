@@ -1,0 +1,348 @@
+{
+  "kpiCards": [
+    {
+      "id": "total-orders",
+      "label": "Jami buyurtmalar",
+      "value": 1248,
+      "type": "number",
+      "changePercent": 4.2,
+      "trend": "up",
+      "period": "30 kun ichida"
+    },
+    {
+      "id": "total-delivered",
+      "label": "Yetkazilganlar",
+      "value": 1102,
+      "type": "number",
+      "changePercent": 6.8,
+      "trend": "up",
+      "period": "30 kun ichida"
+    },
+    {
+      "id": "total-canceled",
+      "label": "Bekor qilinganlar",
+      "value": 64,
+      "type": "number",
+      "changePercent": 2.1,
+      "trend": "down",
+      "period": "30 kun ichida"
+    },
+    {
+      "id": "total-revenue",
+      "label": "Jami tushum",
+      "value": 48650000,
+      "type": "currency",
+      "changePercent": 12.4,
+      "trend": "up",
+      "period": "30 kun ichida"
+    }
+  ],
+  "kpiByPeriod": {
+    "week": [
+      {
+        "id": "total-orders",
+        "label": "Jami buyurtmalar",
+        "value": 318,
+        "type": "number",
+        "changePercent": 5.6,
+        "trend": "up",
+        "period": "7 kun ichida"
+      },
+      {
+        "id": "total-delivered",
+        "label": "Yetkazilganlar",
+        "value": 286,
+        "type": "number",
+        "changePercent": 7.1,
+        "trend": "up",
+        "period": "7 kun ichida"
+      },
+      {
+        "id": "total-canceled",
+        "label": "Bekor qilinganlar",
+        "value": 14,
+        "type": "number",
+        "changePercent": 1.8,
+        "trend": "down",
+        "period": "7 kun ichida"
+      },
+      {
+        "id": "total-revenue",
+        "label": "Jami tushum",
+        "value": 12840000,
+        "type": "currency",
+        "changePercent": 9.3,
+        "trend": "up",
+        "period": "7 kun ichida"
+      }
+    ],
+    "month": [
+      {
+        "id": "total-orders",
+        "label": "Jami buyurtmalar",
+        "value": 1248,
+        "type": "number",
+        "changePercent": 4.2,
+        "trend": "up",
+        "period": "30 kun ichida"
+      },
+      {
+        "id": "total-delivered",
+        "label": "Yetkazilganlar",
+        "value": 1102,
+        "type": "number",
+        "changePercent": 6.8,
+        "trend": "up",
+        "period": "30 kun ichida"
+      },
+      {
+        "id": "total-canceled",
+        "label": "Bekor qilinganlar",
+        "value": 64,
+        "type": "number",
+        "changePercent": 2.1,
+        "trend": "down",
+        "period": "30 kun ichida"
+      },
+      {
+        "id": "total-revenue",
+        "label": "Jami tushum",
+        "value": 48650000,
+        "type": "currency",
+        "changePercent": 12.4,
+        "trend": "up",
+        "period": "30 kun ichida"
+      }
+    ],
+    "year": [
+      {
+        "id": "total-orders",
+        "label": "Jami buyurtmalar",
+        "value": 14820,
+        "type": "number",
+        "changePercent": 18.5,
+        "trend": "up",
+        "period": "2026-yil"
+      },
+      {
+        "id": "total-delivered",
+        "label": "Yetkazilganlar",
+        "value": 13540,
+        "type": "number",
+        "changePercent": 21.2,
+        "trend": "up",
+        "period": "2026-yil"
+      },
+      {
+        "id": "total-canceled",
+        "label": "Bekor qilinganlar",
+        "value": 512,
+        "type": "number",
+        "changePercent": 4.6,
+        "trend": "down",
+        "period": "2026-yil"
+      },
+      {
+        "id": "total-revenue",
+        "label": "Jami tushum",
+        "value": 524550000,
+        "type": "currency",
+        "changePercent": 20.7,
+        "trend": "up",
+        "period": "2026-yil"
+      }
+    ]
+  },
+  "pieCharts": [
+    {
+      "id": "order-rate",
+      "title": "Jami buyurtma",
+      "subtitle": "Rejaga nisbatan",
+      "value": 81,
+      "color": "#FF5B5B",
+      "trackColor": "#FFE4E4"
+    },
+    {
+      "id": "customer-growth",
+      "title": "Mijozlar o'sishi",
+      "subtitle": "Yangi mijoz ulushi",
+      "value": 22,
+      "color": "#00B074",
+      "trackColor": "#D9F3EA"
+    },
+    {
+      "id": "revenue-rate",
+      "title": "Jami tushum",
+      "subtitle": "Yillik rejadan",
+      "value": 62,
+      "color": "#2D9CDB",
+      "trackColor": "#DCEEFB"
+    }
+  ],
+  "weeklyOrders": [
+    { "day": "Du", "fullDay": "Dushanba", "orders": 38 },
+    { "day": "Se", "fullDay": "Seshanba", "orders": 42 },
+    { "day": "Ch", "fullDay": "Chorshanba", "orders": 49 },
+    { "day": "Pa", "fullDay": "Payshanba", "orders": 36 },
+    { "day": "Ju", "fullDay": "Juma", "orders": 61 },
+    { "day": "Sh", "fullDay": "Shanba", "orders": 54 },
+    { "day": "Ya", "fullDay": "Yakshanba", "orders": 38 }
+  ],
+  "yearlyRevenue": [
+    { "month": "Yan", "currentYear": 32400000, "previousYear": 24800000 },
+    { "month": "Fev", "currentYear": 36200000, "previousYear": 28100000 },
+    { "month": "Mar", "currentYear": 41500000, "previousYear": 31900000 },
+    { "month": "Apr", "currentYear": 38900000, "previousYear": 33400000 },
+    { "month": "May", "currentYear": 44200000, "previousYear": 36800000 },
+    { "month": "Iyn", "currentYear": 42100000, "previousYear": 34500000 },
+    { "month": "Iyl", "currentYear": 47600000, "previousYear": 39200000 },
+    { "month": "Avg", "currentYear": 45300000, "previousYear": 38100000 },
+    { "month": "Sen", "currentYear": 49800000, "previousYear": 41200000 },
+    { "month": "Okt", "currentYear": 46700000, "previousYear": 39900000 },
+    { "month": "Noy", "currentYear": 51200000, "previousYear": 42600000 },
+    { "month": "Dek", "currentYear": 48650000, "previousYear": 44100000 }
+  ],
+  "customerChart": {
+    "weekly": [
+      { "label": "Du", "newCustomers": 28, "returningCustomers": 54 },
+      { "label": "Se", "newCustomers": 35, "returningCustomers": 62 },
+      { "label": "Ch", "newCustomers": 42, "returningCustomers": 71 },
+      { "label": "Pa", "newCustomers": 31, "returningCustomers": 58 },
+      { "label": "Ju", "newCustomers": 56, "returningCustomers": 84 },
+      { "label": "Sh", "newCustomers": 49, "returningCustomers": 76 },
+      { "label": "Ya", "newCustomers": 38, "returningCustomers": 63 }
+    ],
+    "monthly": [
+      { "label": "1-hafta", "newCustomers": 148, "returningCustomers": 290 },
+      { "label": "2-hafta", "newCustomers": 165, "returningCustomers": 312 },
+      { "label": "3-hafta", "newCustomers": 182, "returningCustomers": 334 },
+      { "label": "4-hafta", "newCustomers": 171, "returningCustomers": 321 }
+    ]
+  },
+  "topFoods": [
+    {
+      "id": 1,
+      "name": "Toshkent oshi",
+      "category": "Asosiy taom",
+      "orders": 312,
+      "revenue": 12480000,
+      "rating": 4.9
+    },
+    {
+      "id": 2,
+      "name": "Uyg'ur lag'mon",
+      "category": "Asosiy taom",
+      "orders": 248,
+      "revenue": 8680000,
+      "rating": 4.7
+    },
+    {
+      "id": 3,
+      "name": "Shashlik assorti",
+      "category": "Kaboblar",
+      "orders": 196,
+      "revenue": 13720000,
+      "rating": 4.8
+    },
+    {
+      "id": 4,
+      "name": "Tandir somsa",
+      "category": "Pishiriqlar",
+      "orders": 184,
+      "revenue": 2944000,
+      "rating": 4.8
+    },
+    {
+      "id": 5,
+      "name": "Manti (go'shtli)",
+      "category": "Asosiy taom",
+      "orders": 142,
+      "revenue": 5680000,
+      "rating": 4.6
+    }
+  ],
+  "recentOrders": [
+    {
+      "id": 1048,
+      "customerName": "Aziza Karimova",
+      "foodName": "Toshkent oshi (2 ta)",
+      "total": 92000,
+      "status": "NEW",
+      "createdAt": "2026-12-22T10:15:00Z"
+    },
+    {
+      "id": 1047,
+      "customerName": "Jasur Rahimov",
+      "foodName": "Shashlik assorti",
+      "total": 145000,
+      "status": "COOKING",
+      "createdAt": "2026-12-22T09:58:00Z"
+    },
+    {
+      "id": 1046,
+      "customerName": "Nilufar Umarova",
+      "foodName": "Tandir somsa (6 ta)",
+      "total": 68000,
+      "status": "ON_DELIVERY",
+      "createdAt": "2026-12-22T09:40:00Z"
+    },
+    {
+      "id": 1045,
+      "customerName": "Bekzod Toshmatov",
+      "foodName": "Uyg'ur lag'mon, Choy",
+      "total": 84000,
+      "status": "DELIVERED",
+      "createdAt": "2026-12-22T09:12:00Z"
+    },
+    {
+      "id": 1044,
+      "customerName": "Malika Yusupova",
+      "foodName": "Manti (go'shtli)",
+      "total": 76000,
+      "status": "CANCELED",
+      "createdAt": "2026-12-22T08:45:00Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1,
+      "customerName": "Aziza Karimova",
+      "foodName": "Toshkent oshi",
+      "rating": 5,
+      "text": "Osh juda mazali va issiq yetib keldi! Buyurtma 25 daqiqada eshik oldida bo'ldi, albatta yana buyurtma beraman.",
+      "createdAt": "2026-12-21T12:30:00Z"
+    },
+    {
+      "id": 2,
+      "customerName": "Jasur Rahimov",
+      "foodName": "Uyg'ur lag'mon",
+      "rating": 4,
+      "text": "Lag'monning ta'mi ajoyib, porsiyasi ham katta. Faqat sousi biroz ko'proq bo'lsa yanada zo'r bo'lardi.",
+      "createdAt": "2026-12-20T18:15:00Z"
+    },
+    {
+      "id": 3,
+      "customerName": "Nilufar Umarova",
+      "foodName": "Tandir somsa",
+      "rating": 5,
+      "text": "Somsalar qarsildoq va yangi pishirilgan edi. Kuryer juda xushmuomala, rahmat Sedap jamoasiga!",
+      "createdAt": "2026-12-19T14:45:00Z"
+    },
+    {
+      "id": 4,
+      "customerName": "Bekzod Toshmatov",
+      "foodName": "Shashlik assorti",
+      "rating": 5,
+      "text": "Oilaviy kechki ovqat uchun buyurtma qildik. Go'shti yumshoq va yaxshi pishgan, hammaga yoqdi.",
+      "createdAt": "2026-12-18T19:20:00Z"
+    },
+    {
+      "id": 5,
+      "customerName": "Malika Yusupova",
+      "foodName": "Manti (go'shtli)",
+      "rating": 4,
+      "text": "Juda mazali va toza qadoqlangan. Yetkazib berish vaqti ham o'z vaqtida bo'ldi.",
+      "createdAt": "2026-12-17T13:10:00Z"
+    }
+  ]
+}
