@@ -9,6 +9,7 @@ import {
   Plus,
   Search,
   ShoppingBag,
+  Users,
   VolumeX,
 } from 'lucide-react'
 import { getInitials } from '../../lib/format'
@@ -17,14 +18,15 @@ import { formatListTime, getRoleBadgeClass } from './chatUtils'
 
 const FILTERS = [
   { key: 'all', label: 'Barchasi' },
-  { key: 'unread', label: "O'qilmagan" },
-  { key: 'customers', label: 'Mijozlar' },
-  { key: 'drivers', label: 'Kuryerlar' },
+  { key: 'staff', label: 'Xodimlar' },
+  { key: 'group', label: 'Guruh' },
+  { key: 'customer', label: 'Mijozlar' },
   { key: 'pinned', label: 'Muhim' },
 ]
 
 export function ConversationAvatar({ conversation, size = 44 }) {
   const [c1, c2] = conversation.avatarColor || ['#00B074', '#0D9488']
+  const isGroup = conversation.type === 'group'
   const dotColor =
     conversation.status === 'online'
       ? 'bg-[#00B074]'
@@ -42,16 +44,22 @@ export function ConversationAvatar({ conversation, size = 44 }) {
         background: `linear-gradient(135deg, ${c1}, ${c2})`,
       }}
     >
-      <span>{getInitials(conversation.name)}</span>
-      <span
-        className={`absolute right-0 bottom-0 h-3 w-3 rounded-full border-2 border-white dark:border-slate-800 ${dotColor}`}
-        title={conversation.status}
-      />
+      {isGroup ? (
+        <Users style={{ width: Math.round(size * 0.48), height: Math.round(size * 0.48) }} />
+      ) : (
+        <span>{getInitials(conversation.name)}</span>
+      )}
+      {!isGroup && (
+        <span
+          className={`absolute right-0 bottom-0 h-3 w-3 rounded-full border-2 border-white dark:border-slate-800 ${dotColor}`}
+          title={conversation.status}
+        />
+      )}
     </div>
   )
 }
 
-function LastMessagePreview({ conversation, isTyping }) {
+function LastMessagePreview({ conversation, isTyping, currentSenderId }) {
   if (isTyping) {
     return <span className="font-semibold text-[#00B074]">Yozmoqda...</span>
   }
@@ -61,12 +69,23 @@ function LastMessagePreview({ conversation, isTyping }) {
     return <span className="italic text-[#A3A3A3]">Hali xabarlar yo'q</span>
   }
 
-  const prefix = last.sender === 'me' ? 'Siz: ' : ''
+  const isMine = last.senderId
+    ? last.senderId === currentSenderId
+    : last.sender === 'me'
+  const prefix = isMine
+    ? 'Siz: '
+    : conversation.type === 'group' && last.senderName
+      ? `${last.senderName.split(' ')[0]}: `
+      : ''
+
   if (last.type === 'image') {
     return (
       <span className="inline-flex items-center gap-1 truncate">
         <ImageIcon className="h-3.5 w-3.5 shrink-0" />
-        <span className="truncate">{prefix}{last.imageCaption || 'Rasm'}</span>
+        <span className="truncate">
+          {prefix}
+          {last.imageCaption || 'Rasm'}
+        </span>
       </span>
     )
   }
@@ -84,7 +103,9 @@ function LastMessagePreview({ conversation, isTyping }) {
     return (
       <span className="inline-flex items-center gap-1 truncate">
         <ShoppingBag className="h-3.5 w-3.5 shrink-0" />
-        <span className="truncate">{prefix}Buyurtma {last.orderSnapshot?.id}</span>
+        <span className="truncate">
+          {prefix}Buyurtma {last.orderSnapshot?.id}
+        </span>
       </span>
     )
   }
@@ -92,17 +113,28 @@ function LastMessagePreview({ conversation, isTyping }) {
     return (
       <span className="inline-flex items-center gap-1 truncate">
         <Paperclip className="h-3.5 w-3.5 shrink-0" />
-        <span className="truncate">{prefix}{last.fileName || 'Fayl'}</span>
+        <span className="truncate">
+          {prefix}
+          {last.fileName || 'Fayl'}
+        </span>
       </span>
     )
   }
-  return <span className="truncate">{prefix}{last.text}</span>
+  return (
+    <span className="truncate">
+      {prefix}
+      {last.text}
+    </span>
+  )
 }
 
 export default function ConversationList({
   conversations,
+  staffDirectory,
+  currentSenderId,
   activeId,
   onSelect,
+  onOpenStaffChat,
   searchQuery,
   onSearchChange,
   filter,
@@ -112,6 +144,8 @@ export default function ConversationList({
   totalUnread,
   canReply,
 }) {
+  const colleagues = staffDirectory.filter((s) => s.id !== currentSenderId)
+
   return (
     <aside
       className="flex h-full min-h-0 flex-col border-r border-slate-100 bg-white dark:border-slate-700/80 dark:bg-slate-800/95"
@@ -133,8 +167,8 @@ export default function ConversationList({
           <button
             type="button"
             onClick={onOpenNewChat}
-            title="Yangi suhbat boshlash"
-            aria-label="Yangi suhbat boshlash"
+            title="Yangi xodim suhbati yoki guruh yaratish"
+            aria-label="Yangi suhbat yoki guruh"
             className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#00B074] text-white shadow-sm shadow-[#00B074]/25 transition hover:bg-[#009662] cursor-pointer"
           >
             <Plus className="h-4 w-4" strokeWidth={2.5} />
@@ -147,13 +181,64 @@ export default function ConversationList({
           icon={Search}
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Ism, xabar yoki #ORD..."
+          placeholder="Xodim, guruh, mijoz..."
           aria-label="Suhbatlarni qidirish"
         />
       </div>
 
+      {/* Xodimlar quick horizontal strip */}
+      <div className="border-b border-slate-100 px-3 pb-3 dark:border-slate-700/80">
+        <div className="mb-2 flex items-center justify-between px-1">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#A3A3A3]">
+            Xodimlar
+          </span>
+          <span className="text-[11px] font-semibold text-[#00B074]">
+            {colleagues.filter((s) => s.status === 'online').length} onlayn
+          </span>
+        </div>
+        <div className="flex gap-2 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {colleagues.map((staff) => {
+            const [c1, c2] = staff.avatarColor
+            return (
+              <button
+                key={staff.id}
+                type="button"
+                onClick={() => onOpenStaffChat(staff)}
+                title={`${staff.name} (${staff.role}) bilan yozishish`}
+                className="group flex w-14 shrink-0 flex-col items-center gap-1 rounded-xl p-1 text-center transition hover:bg-slate-50 cursor-pointer dark:hover:bg-slate-700/50"
+              >
+                <div
+                  className="relative flex h-10 w-10 items-center justify-center rounded-full text-xs font-bold text-white shadow-xs transition group-hover:scale-105"
+                  style={{
+                    background: `linear-gradient(135deg, ${c1}, ${c2})`,
+                  }}
+                >
+                  {getInitials(staff.name)}
+                  <span
+                    className={`absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full border-2 border-white dark:border-slate-800 ${
+                      staff.status === 'online'
+                        ? 'bg-[#00B074]'
+                        : staff.status === 'away'
+                          ? 'bg-[#F7C604]'
+                          : 'bg-slate-400'
+                    }`}
+                  />
+                </div>
+                <span className="w-full truncate text-[10.5px] font-semibold text-[#464255] dark:text-slate-200">
+                  {staff.name.split(' ')[0]}
+                </span>
+                <span className="w-full truncate text-[9.5px] leading-none text-[#A3A3A3]">
+                  {staff.role}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      {/* Filter tabs */}
       <div
-        className="flex items-center gap-1 overflow-x-auto border-b border-slate-100 px-3 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden dark:border-slate-700/80"
+        className="flex items-center justify-between gap-0.5 overflow-x-auto border-b border-slate-100 px-2.5 py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden dark:border-slate-700/80"
         role="tablist"
         aria-label="Suhbat filtrlari"
       >
@@ -166,7 +251,7 @@ export default function ConversationList({
               role="tab"
               aria-selected={isActive}
               onClick={() => onFilterChange(tab.key)}
-              className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold transition cursor-pointer ${
+              className={`shrink-0 rounded-full px-2.5 py-1 text-[11.5px] font-semibold transition cursor-pointer ${
                 isActive
                   ? 'bg-[#00B074]/12 text-[#00B074] dark:bg-[#00B074]/20'
                   : 'text-slate-500 hover:bg-slate-100 hover:text-[#464255] dark:text-slate-400 dark:hover:bg-slate-700/60 dark:hover:text-slate-200'
@@ -178,6 +263,7 @@ export default function ConversationList({
         })}
       </div>
 
+      {/* Conversations */}
       <div className="flex-1 space-y-1 overflow-y-auto p-2">
         {conversations.length === 0 ? (
           <EmptyState
@@ -202,6 +288,11 @@ export default function ConversationList({
             const lastMsg = conv.messages[conv.messages.length - 1]
             const isActive = conv.id === activeId
             const isTyping = Boolean(typingMap[conv.id])
+            const lastIsMine = lastMsg
+              ? lastMsg.senderId
+                ? lastMsg.senderId === currentSenderId
+                : lastMsg.sender === 'me'
+              : false
 
             return (
               <button
@@ -242,15 +333,21 @@ export default function ConversationList({
                     >
                       {conv.role}
                     </span>
-                    {conv.order?.id && (
+                    {conv.type === 'group' ? (
+                      <span className="text-[11px] font-medium text-[#A3A3A3] dark:text-slate-400">
+                        {conv.memberIds?.length || 0} a'zo
+                      </span>
+                    ) : conv.order?.id ? (
                       <span className="text-[11px] font-semibold text-[#A3A3A3] dark:text-slate-400">
                         {conv.order.id}
                       </span>
-                    )}
+                    ) : conv.department ? (
+                      <span className="truncate text-[11px] font-medium text-[#A3A3A3] dark:text-slate-400">
+                        {conv.department}
+                      </span>
+                    ) : null}
                     <div className="ml-auto flex items-center gap-1">
-                      {conv.pinned && (
-                        <Pin className="h-3 w-3 text-[#00B074]" />
-                      )}
+                      {conv.pinned && <Pin className="h-3 w-3 text-[#00B074]" />}
                       {conv.muted && (
                         <VolumeX className="h-3 w-3 text-[#A3A3A3]" />
                       )}
@@ -268,6 +365,7 @@ export default function ConversationList({
                       <LastMessagePreview
                         conversation={conv}
                         isTyping={isTyping}
+                        currentSenderId={currentSenderId}
                       />
                     </span>
 
@@ -275,7 +373,7 @@ export default function ConversationList({
                       <span className="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#00B074] px-1.5 text-[10px] font-bold text-white">
                         {conv.unreadCount}
                       </span>
-                    ) : lastMsg?.sender === 'me' ? (
+                    ) : lastIsMine ? (
                       <span
                         className={`shrink-0 ${
                           lastMsg.status === 'read'

@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Check, MessageSquare, RotateCcw, X } from 'lucide-react'
+import { Check, MessageSquare, RotateCcw, Users, X } from 'lucide-react'
 import ChatWindow from '../components/chat/ChatWindow'
 import {
+  STAFF_DIRECTORY,
   STORAGE_KEY,
   generateSmartReply,
+  getStaffById,
   hydrateConversations,
 } from '../components/chat/chatUtils'
 import ConversationList from '../components/chat/ConversationList'
@@ -38,10 +40,11 @@ function loadCachedChats() {
 }
 
 export default function ChatPage() {
-  const { can } = useAuth()
+  const { user, can } = useAuth()
   const canReply = can(PERMISSIONS.CHAT_REPLY)
 
   const [activeId, setActiveId] = useState(null)
+  const [selectedSenderId, setSelectedSenderId] = useState(null)
   const [drafts, setDrafts] = useState({})
   const [searchQuery, setSearchQuery] = useState('')
   const [filter, setFilter] = useState('all')
@@ -62,6 +65,24 @@ export default function ChatPage() {
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current)
     toastTimerRef.current = window.setTimeout(() => setToast(null), 2600)
   }, [])
+
+  const currentSender = useMemo(() => {
+    if (selectedSenderId) {
+      const picked = getStaffById(selectedSenderId)
+      if (picked) return picked
+    }
+    if (user?.id) {
+      const matched = getStaffById(user.id)
+      if (matched) return matched
+      return {
+        id: user.id,
+        name: user.name || 'Admin',
+        role: user.role?.name || 'Xodim',
+        avatarColor: ['#00B074', '#0D9488'],
+      }
+    }
+    return STAFF_DIRECTORY[1] || STAFF_DIRECTORY[0]
+  }, [selectedSenderId, user])
 
   const { data, loading, error, refetch, setData } = useApi(async () => {
     try {
@@ -91,7 +112,6 @@ export default function ChatPage() {
   }, [])
 
   const conversations = useMemo(() => data?.items || [], [data])
-
   const cachedActiveId = data?.cachedActiveId
   const cachedDrafts = data?.cachedDrafts
 
@@ -113,7 +133,6 @@ export default function ChatPage() {
     [cachedDrafts, drafts]
   )
 
-  // Save demo chat state to localStorage when backend isn't connected
   useEffect(() => {
     if (!data?.isFallback || conversations.length === 0) return
     try {
@@ -130,7 +149,6 @@ export default function ChatPage() {
     }
   }, [data?.isFallback, conversations, effectiveActiveId, effectiveDrafts])
 
-  // Clear pending timers on unmount
   useEffect(() => {
     const timers = replyTimersRef.current
     return () => {
@@ -139,7 +157,6 @@ export default function ChatPage() {
     }
   }, [])
 
-  // Close overlays with Escape
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape') {
@@ -166,24 +183,30 @@ export default function ChatPage() {
     [conversations]
   )
 
+  const onlineStaffCount = useMemo(
+    () => STAFF_DIRECTORY.filter((s) => s.status === 'online').length,
+    []
+  )
+
   const filteredConversations = useMemo(() => {
     const query = searchQuery.trim().toLowerCase()
     const list = conversations.filter((conv) => {
-      if (filter === 'unread' && conv.unreadCount <= 0) return false
-      if (filter === 'customers' && conv.role !== 'Mijoz' && conv.role !== 'VIP') {
-        return false
-      }
-      if (filter === 'drivers' && conv.role !== 'Kuryer') return false
+      if (filter === 'staff' && conv.category !== 'staff') return false
+      if (filter === 'group' && conv.category !== 'group') return false
+      if (filter === 'customer' && conv.category !== 'customer') return false
       if (filter === 'pinned' && !conv.pinned) return false
 
       if (!query) return true
       const inName = conv.name.toLowerCase().includes(query)
+      const inRole = (conv.role || '').toLowerCase().includes(query)
+      const inDept = (conv.department || '').toLowerCase().includes(query)
       const inOrder = conv.order?.id?.toLowerCase().includes(query)
-      const inRole = conv.role.toLowerCase().includes(query)
-      const inMsgs = conv.messages.some((m) =>
-        (m.text || '').toLowerCase().includes(query)
+      const inMsgs = conv.messages.some(
+        (m) =>
+          (m.text || '').toLowerCase().includes(query) ||
+          (m.senderName || '').toLowerCase().includes(query)
       )
-      return inName || inOrder || inRole || inMsgs
+      return inName || inRole || inDept || inOrder || inMsgs
     })
 
     return [...list].sort((a, b) => {
@@ -212,8 +235,51 @@ export default function ChatPage() {
     [updateConversations]
   )
 
+  const handleOpenStaffChat = useCallback(
+    (staff) => {
+      if (!staff) return
+      const existing = conversations.find(
+        (c) => c.category === 'staff' && c.staffId === staff.id
+      )
+      if (existing) {
+        handleSelectConversation(existing.id)
+        return
+      }
+
+      const id = `staff-${staff.id}`
+      const newConv = {
+        id,
+        type: 'direct',
+        category: 'staff',
+        isStaff: true,
+        staffId: staff.id,
+        name: staff.name,
+        role: staff.role,
+        department: staff.department,
+        shift: staff.shift,
+        status: staff.status,
+        lastSeen: staff.lastSeen,
+        avatarColor: staff.avatarColor,
+        phone: staff.phone,
+        email: staff.email,
+        location: staff.location,
+        pinned: false,
+        muted: false,
+        unreadCount: 0,
+        note: '',
+        messages: [],
+      }
+
+      updateConversations((items) => [newConv, ...items])
+      setActiveId(id)
+      setMobileView('chat')
+      showToast(`${staff.name} (${staff.role}) bilan chat ochildi`)
+    },
+    [conversations, handleSelectConversation, showToast, updateConversations]
+  )
+
   const scheduleAutoReply = useCallback(
-    (convSnapshot, sentText, sentMsgId) => {
+    (convSnapshot, sentText, sentMsgId, senderId) => {
       const tDelivered = window.setTimeout(() => {
         updateConversations((items) =>
           items.map((c) =>
@@ -230,7 +296,9 @@ export default function ChatPage() {
       }, 500)
       replyTimersRef.current.push(tDelivered)
 
-      if (convSnapshot.status !== 'online') return
+      if (convSnapshot.type !== 'group' && convSnapshot.status !== 'online') {
+        return
+      }
 
       const tTyping = window.setTimeout(() => {
         setTypingMap((prev) => ({ ...prev, [convSnapshot.id]: true }))
@@ -251,11 +319,16 @@ export default function ChatPage() {
 
       const tReply = window.setTimeout(() => {
         setTypingMap((prev) => ({ ...prev, [convSnapshot.id]: false }))
+        const reply = generateSmartReply(convSnapshot, sentText, senderId)
         const replyMsg = {
           id: `m-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
           sender: 'them',
+          senderId: reply.senderId,
+          senderName: reply.senderName,
+          senderRole: reply.senderRole,
+          senderColor: reply.senderColor,
           type: 'text',
-          text: generateSmartReply(convSnapshot, sentText),
+          text: reply.text,
           timestamp: Date.now(),
           status: 'read',
           reactions: {},
@@ -280,6 +353,10 @@ export default function ChatPage() {
       const newMsg = {
         id: `m-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         sender: 'me',
+        senderId: currentSender.id,
+        senderName: currentSender.name,
+        senderRole: currentSender.role,
+        senderColor: currentSender.avatarColor,
         timestamp: Date.now(),
         status: 'sent',
         reactions: {},
@@ -319,9 +396,22 @@ export default function ChatPage() {
             : c
         )
       )
-      scheduleAutoReply(activeConversation, payload.text || '', newMsg.id)
+      scheduleAutoReply(
+        activeConversation,
+        payload.text || '',
+        newMsg.id,
+        currentSender.id
+      )
     },
-    [activeConversation, canReply, data?.isFallback, scheduleAutoReply, showToast, updateConversations]
+    [
+      activeConversation,
+      canReply,
+      currentSender,
+      data?.isFallback,
+      scheduleAutoReply,
+      showToast,
+      updateConversations,
+    ]
   )
 
   const handleToggleReaction = useCallback(
@@ -423,6 +513,10 @@ export default function ChatPage() {
       const statusMsg = {
         id: `m-${Date.now()}-status`,
         sender: 'me',
+        senderId: currentSender.id,
+        senderName: currentSender.name,
+        senderRole: currentSender.role,
+        senderColor: currentSender.avatarColor,
         type: 'order',
         text: `${target.order.id} buyurtma holati yangilandi`,
         orderSnapshot: {
@@ -456,7 +550,7 @@ export default function ChatPage() {
 
       showToast(`${target.order.id} holati yangilandi`)
     },
-    [conversations, showToast, updateConversations]
+    [conversations, currentSender, showToast, updateConversations]
   )
 
   const handleUpdateNote = useCallback(
@@ -468,40 +562,40 @@ export default function ChatPage() {
     [updateConversations]
   )
 
-  const handleCreateConversation = useCallback(
-    (payload) => {
-      const id = `conv-${Date.now()}`
-      const newConv = {
+  const handleCreateGroup = useCallback(
+    ({ name, description, memberIds, firstMessage }) => {
+      const id = `group-${Date.now()}`
+      const onlineCount = memberIds.filter(
+        (mId) => getStaffById(mId)?.status === 'online'
+      ).length
+
+      const newGroup = {
         id,
-        name: payload.name,
-        role: payload.role,
+        type: 'group',
+        category: 'group',
+        isStaff: true,
+        name,
+        description,
+        role: 'Guruh',
         status: 'online',
-        lastSeen: 'Onlayn',
-        avatarColor: payload.avatarColor,
-        phone: payload.phone,
-        email: payload.email,
-        location: payload.location,
-        rating: 5.0,
-        totalOrders: 1,
+        lastSeen: `${memberIds.length} ta xodim · ${onlineCount} onlayn`,
+        avatarColor: ['#00B074', '#2D9CDB'],
+        memberIds,
         pinned: false,
         muted: false,
         unreadCount: 0,
         note: '',
-        order: {
-          id: payload.orderId,
-          status: 'COOKING',
-          placedAt: 'Hozir',
-          eta: '25 daq',
-          deliveryFee: 15000,
-          items: [{ name: 'Oshpaz maxsus kombo', qty: 1, price: 85000 }],
-        },
-        messages: payload.firstMessage
+        messages: firstMessage
           ? [
               {
                 id: `m-${Date.now()}`,
                 sender: 'me',
+                senderId: currentSender.id,
+                senderName: currentSender.name,
+                senderRole: currentSender.role,
+                senderColor: currentSender.avatarColor,
                 type: 'text',
-                text: payload.firstMessage,
+                text: firstMessage,
                 timestamp: Date.now(),
                 status: 'delivered',
                 reactions: {},
@@ -510,13 +604,14 @@ export default function ChatPage() {
           : [],
       }
 
-      updateConversations((items) => [newConv, ...items])
+      updateConversations((items) => [newGroup, ...items])
       setActiveId(id)
+      setFilter('all')
       setMobileView('chat')
       setNewChatOpen(false)
-      showToast(`${payload.name} bilan suhbat ochildi`)
+      showToast(`"${name}" guruhi yaratildi`)
     },
-    [showToast, updateConversations]
+    [currentSender, showToast, updateConversations]
   )
 
   const handleResetDemo = () => {
@@ -525,10 +620,11 @@ export default function ChatPage() {
     setData({ items: fresh, isFallback: true })
     setDrafts({})
     setTypingMap({})
+    setSelectedSenderId(null)
     setActiveId(fresh[0].id)
     setFilter('all')
     setSearchQuery('')
-    showToast("Demo suhbatlar tiklandi")
+    showToast('Demo suhbatlar tiklandi')
   }
 
   return (
@@ -539,11 +635,16 @@ export default function ChatPage() {
             Chat
           </h1>
           <p className="mt-0.5 text-sm text-[#A3A3A3] dark:text-slate-400">
-            Mijozlar va kuryerlar bilan jonli xabar almashish
+            Xodimlar o'zaro muloqoti, guruhlar va mijozlar bilan chat
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-xl bg-[#00B074]/12 px-3 py-1.5 text-xs font-bold text-[#00B074]">
+            <Users className="h-3.5 w-3.5" />
+            {STAFF_DIRECTORY.length} ta xodim · {onlineStaffCount} onlayn
+          </span>
+
           {data?.isFallback && (
             <>
               <StatusBadge tone="warning" label="Demo ma'lumot (JSON)" />
@@ -577,7 +678,7 @@ export default function ChatPage() {
           <EmptyState
             icon={MessageSquare}
             title="Hozircha suhbatlar yo'q"
-            message="Mijozlar yoki kuryerlar bilan birinchi suhbatni boshlang."
+            message="Xodimlar bilan birinchi suhbat yoki guruhni yarating."
             action={
               canReply ? (
                 <Button
@@ -595,10 +696,10 @@ export default function ChatPage() {
 
       {!loading && !error && conversations.length > 0 && (
         <div
-          className={`relative grid h-[calc(100vh-195px)] min-h-[540px] overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_20px_rgba(0,0,0,0.03)] dark:border-slate-700/80 dark:bg-slate-800/95 ${
+          className={`relative grid h-[calc(100vh-195px)] min-h-[560px] overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_20px_rgba(0,0,0,0.03)] dark:border-slate-700/80 dark:bg-slate-800/95 ${
             showInfoPanel
-              ? 'grid-cols-1 lg:grid-cols-[310px_minmax(0,1fr)] xl:grid-cols-[310px_minmax(0,1fr)_305px]'
-              : 'grid-cols-1 lg:grid-cols-[310px_minmax(0,1fr)]'
+              ? 'grid-cols-1 lg:grid-cols-[320px_minmax(0,1fr)] xl:grid-cols-[320px_minmax(0,1fr)_305px]'
+              : 'grid-cols-1 lg:grid-cols-[320px_minmax(0,1fr)]'
           }`}
         >
           {/* Left column */}
@@ -609,8 +710,11 @@ export default function ChatPage() {
           >
             <ConversationList
               conversations={filteredConversations}
+              staffDirectory={STAFF_DIRECTORY}
+              currentSenderId={currentSender.id}
               activeId={effectiveActiveId}
               onSelect={handleSelectConversation}
+              onOpenStaffChat={handleOpenStaffChat}
               searchQuery={searchQuery}
               onSearchChange={setSearchQuery}
               filter={filter}
@@ -631,6 +735,14 @@ export default function ChatPage() {
             <ChatWindow
               key={activeConversation?.id || 'none'}
               conversation={activeConversation}
+              staffDirectory={STAFF_DIRECTORY}
+              currentSender={currentSender}
+              onChangeSender={(id) => {
+                setSelectedSenderId(id)
+                const next = getStaffById(id)
+                if (next) showToast(`Endi ${next.name} (${next.role}) nomidan yozmoqdasiz`)
+              }}
+              allowSenderSwitch={Boolean(data?.isFallback)}
               draft={
                 activeConversation
                   ? effectiveDrafts[activeConversation.id] || ''
@@ -655,7 +767,7 @@ export default function ChatPage() {
             />
           </div>
 
-          {/* Right column / slide-over drawer */}
+          {/* Right column */}
           {showInfoPanel && activeConversation && (
             <>
               <div
@@ -663,9 +775,12 @@ export default function ChatPage() {
                 className="absolute inset-0 z-20 bg-slate-900/35 xl:hidden"
                 aria-hidden="true"
               />
-              <div className="absolute inset-y-0 right-0 z-30 w-[min(315px,92%)] shadow-2xl xl:static xl:z-auto xl:w-auto xl:shadow-none min-h-0">
+              <div className="min-h-0 absolute inset-y-0 right-0 z-30 w-[min(315px,92%)] shadow-2xl xl:static xl:z-auto xl:w-auto xl:shadow-none">
                 <CustomerInfoPanel
                   conversation={activeConversation}
+                  staffDirectory={STAFF_DIRECTORY}
+                  currentSenderId={currentSender.id}
+                  onOpenStaffChat={handleOpenStaffChat}
                   onClose={() => setShowInfoPanel(false)}
                   onTogglePin={handleTogglePin}
                   onToggleMute={handleToggleMute}
@@ -684,8 +799,11 @@ export default function ChatPage() {
 
       {newChatOpen && (
         <NewChatModal
+          staffDirectory={STAFF_DIRECTORY}
+          currentSenderId={currentSender.id}
           onClose={() => setNewChatOpen(false)}
-          onCreate={handleCreateConversation}
+          onOpenStaffChat={handleOpenStaffChat}
+          onCreateGroup={handleCreateGroup}
         />
       )}
 

@@ -21,16 +21,18 @@ import {
   Smile,
   Square,
   Trash2,
+  UserCheck,
   Video,
   X,
   Zap,
 } from 'lucide-react'
-import { formatCurrency } from '../../lib/format'
+import { formatCurrency, getInitials } from '../../lib/format'
 import { StatusBadge } from '../ui'
 import {
   EMOJI_GROUPS,
   QUICK_REPLIES,
   REACTION_CHOICES,
+  STAFF_QUICK_REPLIES,
   formatDateDivider,
   formatTime,
   getRoleBadgeClass,
@@ -47,15 +49,30 @@ function highlightMatch(text, query) {
   const parts = text.split(new RegExp(`(${escaped})`, 'gi'))
   return parts.map((part, idx) =>
     part.toLowerCase() === query.toLowerCase() ? (
-      <mark
-        key={idx}
-        className="rounded bg-[#F7C604]/45 px-0.5 text-inherit"
-      >
+      <mark key={idx} className="rounded bg-[#F7C604]/45 px-0.5 text-inherit">
         {part}
       </mark>
     ) : (
       part
     )
+  )
+}
+
+function SenderAvatar({ name, color, size = 30 }) {
+  const [c1, c2] = color || ['#00B074', '#0D9488']
+  return (
+    <div
+      className="flex shrink-0 items-center justify-center rounded-full font-bold text-white shadow-xs select-none"
+      style={{
+        width: size,
+        height: size,
+        fontSize: Math.round(size * 0.36),
+        background: `linear-gradient(135deg, ${c1}, ${c2})`,
+      }}
+      title={name}
+    >
+      {getInitials(name)}
+    </div>
   )
 }
 
@@ -133,6 +150,10 @@ function VoiceNotePlayer({ message, isMine, isPlaying, onToggle }) {
 
 export default function ChatWindow({
   conversation,
+  staffDirectory,
+  currentSender,
+  onChangeSender,
+  allowSenderSwitch,
   draft,
   onDraftChange,
   onSendMessage,
@@ -230,12 +251,15 @@ export default function ChatWindow({
             Suhbatni tanlang
           </h3>
           <p className="mt-1 text-sm text-[#A3A3A3] dark:text-slate-400">
-            Xabar almashish uchun chap ro'yxatdan mijoz yoki kuryerni tanlang.
+            Xodimlar guruhi, hamkasb yoki mijozni tanlab xabar almashing.
           </p>
         </div>
       </section>
     )
   }
+
+  const isGroup = conversation.type === 'group'
+  const quickReplies = conversation.isStaff ? STAFF_QUICK_REPLIES : QUICK_REPLIES
 
   const handleSubmit = (e) => {
     if (e) e.preventDefault()
@@ -245,6 +269,7 @@ export default function ChatWindow({
       ? {
           id: replyTo.id,
           sender: replyTo.sender,
+          senderName: replyTo.senderName || conversation.name,
           text: replyTo.text || replyTo.imageCaption || 'Biriktirma',
         }
       : null
@@ -333,6 +358,7 @@ export default function ChatWindow({
         ? {
             id: replyTo.id,
             sender: replyTo.sender,
+            senderName: replyTo.senderName || conversation.name,
             text: replyTo.text || 'Biriktirma',
           }
         : null,
@@ -372,7 +398,15 @@ export default function ChatWindow({
       )
     }
 
-    const isMine = msg.sender === 'me'
+    const isMine = msg.senderId
+      ? msg.senderId === currentSender?.id
+      : msg.sender === 'me'
+    const displaySenderName =
+      msg.senderName || (isMine ? currentSender?.name : conversation.name)
+    const displaySenderRole = msg.senderRole || (isMine ? currentSender?.role : conversation.role)
+    const displaySenderColor =
+      msg.senderColor || (isMine ? currentSender?.avatarColor : conversation.avatarColor)
+
     const reactionEntries = Object.entries(msg.reactions || {}).filter(
       ([, count]) => count > 0
     )
@@ -388,7 +422,13 @@ export default function ChatWindow({
         }}
         className={`flex items-end gap-2 ${isMine ? 'justify-end' : 'justify-start'}`}
       >
-        {!isMine && <ConversationAvatar conversation={conversation} size={30} />}
+        {!isMine && (
+          <SenderAvatar
+            name={displaySenderName}
+            color={displaySenderColor}
+            size={30}
+          />
+        )}
 
         <div
           className={`flex max-w-[82%] flex-col sm:max-w-[72%] ${
@@ -407,6 +447,30 @@ export default function ChatWindow({
                   : 'rounded-bl-sm border border-slate-200/80 bg-white text-[#464255] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100'
               } ${isActiveMatch ? 'ring-2 ring-[#F7C604]' : ''}`}
             >
+              {/* Show employee name + role inside group chats and staff threads */}
+              {(isGroup || (!isMine && conversation.isStaff)) && displaySenderName && (
+                <div className="mb-1 flex flex-wrap items-center gap-1.5">
+                  <span
+                    className={`text-[11.5px] font-bold ${
+                      isMine ? 'text-white/95' : 'text-[#464255] dark:text-white'
+                    }`}
+                  >
+                    {isMine ? `${displaySenderName} (Siz)` : displaySenderName}
+                  </span>
+                  {displaySenderRole && (
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold leading-none ${
+                        isMine
+                          ? 'bg-white/20 text-white'
+                          : getRoleBadgeClass(displaySenderRole)
+                      }`}
+                    >
+                      {displaySenderRole}
+                    </span>
+                  )}
+                </div>
+              )}
+
               {msg.replyTo && (
                 <div
                   className={`mb-1.5 rounded-lg border-l-[3px] px-2.5 py-1 text-xs ${
@@ -416,7 +480,8 @@ export default function ChatWindow({
                   }`}
                 >
                   <p className="font-bold">
-                    {msg.replyTo.sender === 'me' ? 'Siz' : conversation.name}
+                    {msg.replyTo.senderName ||
+                      (msg.replyTo.sender === 'me' ? 'Siz' : conversation.name)}
                   </p>
                   <p className="max-w-[260px] truncate opacity-85">
                     {msg.replyTo.text}
@@ -523,7 +588,7 @@ export default function ChatWindow({
               </div>
             </div>
 
-            {/* Hover action buttons */}
+            {/* Hover actions */}
             <div className="flex items-center gap-1 opacity-0 transition group-hover:opacity-100 focus-within:opacity-100">
               <button
                 type="button"
@@ -655,9 +720,15 @@ export default function ChatWindow({
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs text-[#A3A3A3] dark:text-slate-400">
               {isTyping ? (
-                <span className="font-semibold text-[#00B074]">Yozmoqda...</span>
+                <span className="font-semibold text-[#00B074]">
+                  {isGroup ? 'Xodim javob yozmoqda...' : 'Yozmoqda...'}
+                </span>
               ) : (
-                <span>{conversation.lastSeen}</span>
+                <span>
+                  {conversation.department
+                    ? `${conversation.department} · ${conversation.shift || conversation.lastSeen}`
+                    : conversation.lastSeen}
+                </span>
               )}
               {conversation.order?.id && (
                 <span className="hidden items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-600 sm:inline-flex dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-300">
@@ -670,6 +741,27 @@ export default function ChatWindow({
         </div>
 
         <div className="flex shrink-0 items-center gap-1">
+          {allowSenderSwitch && currentSender && (
+            <label
+              title="Demo: qaysi xodim nomidan yozishni tanlang"
+              className="mr-1 hidden items-center gap-1.5 rounded-xl border border-slate-200 bg-[#F7F8FB] px-2 py-1 text-[11px] font-semibold text-slate-600 xl:flex dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-300"
+            >
+              <UserCheck className="h-3.5 w-3.5 text-[#00B074]" />
+              <select
+                value={currentSender.id}
+                onChange={(e) => onChangeSender(Number(e.target.value))}
+                aria-label="Qaysi xodim nomidan yozish"
+                className="bg-transparent text-[11.5px] font-bold text-[#464255] outline-none cursor-pointer dark:text-white"
+              >
+                {staffDirectory.map((s) => (
+                  <option key={s.id} value={s.id} className="text-slate-900">
+                    {s.name.split(' ')[0]} ({s.role})
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+
           <button
             type="button"
             title="Ovozli qo'ng'iroq"
@@ -683,7 +775,9 @@ export default function ChatWindow({
             type="button"
             title="Video qo'ng'iroq"
             aria-label="Video qo'ng'iroq"
-            onClick={() => onNotify(`${conversation.name} bilan video aloqa boshlanmoqda...`)}
+            onClick={() =>
+              onNotify(`${conversation.name} bilan video aloqa boshlanmoqda...`)
+            }
             className="hidden h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-[#464255] sm:flex cursor-pointer dark:text-slate-300 dark:hover:bg-slate-700"
           >
             <Video className="h-4 w-4" />
@@ -706,8 +800,8 @@ export default function ChatWindow({
           </button>
           <button
             type="button"
-            title="Mijoz tafsilotlari"
-            aria-label="Mijoz tafsilotlari"
+            title="Tafsilotlar va xodimlar"
+            aria-label="Tafsilotlar paneli"
             onClick={onToggleInfoPanel}
             className={`flex h-9 w-9 items-center justify-center rounded-xl transition cursor-pointer ${
               showInfoPanel
@@ -802,7 +896,7 @@ export default function ChatWindow({
             Tez
           </span>
           <div className="flex flex-1 gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {QUICK_REPLIES.map((qr) => (
+            {quickReplies.map((qr) => (
               <button
                 key={qr}
                 type="button"
@@ -833,7 +927,7 @@ export default function ChatWindow({
           <span className="h-8 w-1 rounded-full bg-[#00B074]" />
           <div className="min-w-0 flex-1 text-xs">
             <p className="font-bold text-[#464255] dark:text-white">
-              {replyTo.sender === 'me' ? "O'zingizga" : conversation.name} javob
+              {replyTo.senderName || conversation.name}ga javob
             </p>
             <p className="truncate text-slate-500 dark:text-slate-400">
               {replyTo.text || replyTo.imageCaption || 'Biriktirma'}
@@ -868,7 +962,9 @@ export default function ChatWindow({
             <p className="truncate font-bold text-[#464255] dark:text-white">
               {pendingAttachment.name}
             </p>
-            <p className="text-slate-500">{pendingAttachment.size} · Yuborishga tayyor</p>
+            <p className="text-slate-500">
+              {pendingAttachment.size} · Yuborishga tayyor
+            </p>
           </div>
           <button
             type="button"
@@ -983,7 +1079,11 @@ export default function ChatWindow({
               value={draft}
               onChange={(e) => onDraftChange(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder={`${conversation.name.split(' ')[0]}ga xabar yozing...`}
+              placeholder={
+                isGroup
+                  ? `${conversation.name} guruhiga xabar yozing...`
+                  : `${conversation.name.split(' ')[0]}ga xabar yozing...`
+              }
               className="max-h-32 min-h-[40px] flex-1 resize-none rounded-xl border border-slate-200 bg-[#F7F8FB] px-3.5 py-2.5 text-sm text-[#464255] transition focus:border-[#00B074] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00B074]/20 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100"
             />
           )}
@@ -992,7 +1092,7 @@ export default function ChatWindow({
             <button
               type="button"
               onClick={handleVoiceToggle}
-              aria-label={isRecording ? "Ovozli xabarni yuborish" : "Ovozli xabar yozish"}
+              aria-label={isRecording ? 'Ovozli xabarni yuborish' : 'Ovozli xabar yozish'}
               className={`flex h-9 w-9 items-center justify-center rounded-xl transition cursor-pointer ${
                 isRecording
                   ? 'bg-[#FF5B5B]/15 text-[#FF5B5B]'

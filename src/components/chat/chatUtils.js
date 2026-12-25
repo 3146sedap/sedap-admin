@@ -1,4 +1,71 @@
 import fallbackChats from '../../data/chats.json'
+import mockAuth from '../../data/mockAuth.json'
+
+const STAFF_META = {
+  1: {
+    department: 'Rahbariyat',
+    shift: 'Erkin grafik',
+    status: 'away',
+    lastSeen: '12 daq oldin faol',
+    location: 'Bosh ofis · 3-qavat',
+    avatarColor: ['#00B074', '#0D9488'],
+  },
+  2: {
+    department: 'Boshqaruv',
+    shift: '09:00 – 18:00',
+    status: 'online',
+    lastSeen: 'Onlayn',
+    location: 'Asosiy filial · Boshqaruv xonasi',
+    avatarColor: ['#2D9CDB', '#1D4ED8'],
+  },
+  3: {
+    department: "Mijozlar bo'limi",
+    shift: '09:00 – 18:00',
+    status: 'online',
+    lastSeen: 'Onlayn',
+    location: 'Call-markaz · 2-stol',
+    avatarColor: ['#EC4899', '#DB2777'],
+  },
+  4: {
+    department: 'Oshxona',
+    shift: '09:00 – 18:00',
+    status: 'online',
+    lastSeen: 'Onlayn',
+    location: 'Asosiy oshxona · Issiq sex',
+    avatarColor: ['#F59E0B', '#EA580C'],
+  },
+  5: {
+    department: 'Yetkazish xizmati',
+    shift: '11:00 – 21:00',
+    status: 'online',
+    lastSeen: 'Onlayn',
+    location: "Yo'lda · Shayxontohur",
+    avatarColor: ['#7C3AED', '#6366F1'],
+  },
+}
+
+// Xodimlar ro'yxati mockAuth.json bilan sinxron (parolsiz)
+export const STAFF_DIRECTORY = (mockAuth.users || []).map((u) => {
+  const meta = STAFF_META[u.id] || {}
+  return {
+    id: u.id,
+    name: u.name,
+    email: u.email,
+    phone: u.phone,
+    roleKey: u.role?.key || 'staff',
+    role: u.role?.name || 'Xodim',
+    department: meta.department || 'Umumiy',
+    shift: meta.shift || '09:00 – 18:00',
+    status: meta.status || (u.isActive ? 'online' : 'offline'),
+    lastSeen: meta.lastSeen || (u.isActive ? 'Onlayn' : 'Oflayn'),
+    location: meta.location || 'Toshkent filiali',
+    avatarColor: meta.avatarColor || ['#00B074', '#0D9488'],
+  }
+})
+
+export function getStaffById(id) {
+  return STAFF_DIRECTORY.find((s) => s.id === id) || null
+}
 
 const svgToDataUrl = (svg) =>
   `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
@@ -63,6 +130,15 @@ export const DISH_IMAGES = {
   ),
 }
 
+export const STAFF_QUICK_REPLIES = [
+  'Qabul qildim! Hozir bajaramiz. ✅',
+  'Oshxonada tayyor, olib ketish mumkin! 👨‍🍳',
+  "5 daqiqada yetib boraman. 🛵",
+  "Smena topshirishga hammasi tayyor.",
+  'Rahmat, juda tez hal qildingiz! 🙌',
+  'Yaxshi, bu haqda rahbariyatga xabar beraman.',
+]
+
 export const QUICK_REPLIES = [
   "Buyurtmangiz hozir tayyorlanmoqda! 👨‍🍳",
   "Kuryer yo'lda — taxminan 10 daqiqada yetib boradi. 🛵",
@@ -78,12 +154,12 @@ export const EMOJI_GROUPS = [
     emojis: ['👍', '❤️', '😂', '😮', '😢', '🎉', '💚', '🙏', '🔥', '✅', '👌', '😊'],
   },
   {
-    label: 'Taom va yetkazish',
-    emojis: ['🍔', '🍕', '🍜', '🍣', '🥗', '🍟', '🥤', '🍰', '👨‍🍳', '🛵', '📦', '⭐'],
+    label: 'Ish va oshxona',
+    emojis: ['👨‍🍳', '🛵', '📦', '🍔', '🍜', '🥗', '⏰', '📋', '📍', '⭐', '🚀', '💬'],
   },
   {
-    label: "Qo'llab-quvvatlash",
-    emojis: ['👋', '🙌', '💯', '⏰', '📍', '💳', '🧾', '📞', '✨', '🚀', '💬', '🤝'],
+    label: 'Jamoa',
+    emojis: ['👋', '🙌', '💯', '🤝', '✨', '📞', '🧾', '💳', '🏆', '☕', '👏', '💪'],
   },
 ]
 
@@ -102,42 +178,14 @@ export const ORDER_STEPS = [
   { key: 'DELIVERED', label: 'Yetkazildi' },
 ]
 
-export const STORAGE_KEY = 'sedap_admin_chat_v1'
-
-export const NEW_CONTACT_SUGGESTIONS = [
-  {
-    name: 'Kamila Yusupova',
-    role: 'Mijoz',
-    phone: '+998 90 412 88 21',
-    email: 'kamila.y@mail.uz',
-    location: 'Chilonzor 9, Toshkent',
-    orderId: '#ORD-8432',
-    avatarColor: ['#EC4899', '#F43F5E'],
-  },
-  {
-    name: 'Timur Alimov',
-    role: 'Kuryer',
-    phone: '+998 97 701 44 10',
-    email: 'timur.courier@sedap.uz',
-    location: 'Yunusobod filiali #2',
-    orderId: '#ORD-8430',
-    avatarColor: ['#2D9CDB', '#2563EB'],
-  },
-  {
-    name: 'Nilufar Saidova',
-    role: 'VIP',
-    phone: '+998 91 555 01 94',
-    email: 'nilufar.s@studio.uz',
-    location: 'Mirobod tumani, 14-bino',
-    orderId: '#ORD-8429',
-    avatarColor: ['#7C3AED', '#4F46E5'],
-  },
-]
+export const STORAGE_KEY = 'sedap_admin_chat_v2'
 
 export function hydrateConversations(rawList = fallbackChats) {
   const now = Date.now()
   return rawList.map((conv) => ({
     ...conv,
+    type: conv.type || (conv.category === 'group' ? 'group' : 'direct'),
+    category: conv.category || (conv.isStaff ? 'staff' : 'customer'),
     messages: (conv.messages || []).map((msg) => ({
       ...msg,
       timestamp:
@@ -199,45 +247,112 @@ export function getOrderTotal(order) {
 }
 
 export function getRoleBadgeClass(role) {
-  if (role === 'Kuryer') {
-    return 'bg-[#2D9CDB]/12 text-[#2D9CDB] dark:bg-[#2D9CDB]/20'
+  switch (role) {
+    case 'Egasi':
+      return 'bg-[#00B074]/15 text-[#009662] dark:bg-[#00B074]/25 dark:text-emerald-300'
+    case 'Menejer':
+      return 'bg-[#2D9CDB]/15 text-[#1D7BB5] dark:bg-[#2D9CDB]/25 dark:text-sky-300'
+    case 'Operator':
+      return 'bg-pink-500/12 text-pink-600 dark:bg-pink-500/20 dark:text-pink-300'
+    case 'Oshpaz':
+      return 'bg-amber-500/15 text-amber-700 dark:bg-amber-500/25 dark:text-amber-300'
+    case 'Kuryer':
+      return 'bg-violet-500/12 text-violet-600 dark:bg-violet-500/20 dark:text-violet-300'
+    case 'Guruh':
+      return 'bg-teal-500/15 text-teal-700 dark:bg-teal-500/25 dark:text-teal-300'
+    case 'VIP':
+      return 'bg-cyan-500/15 text-cyan-700 dark:bg-cyan-500/25 dark:text-cyan-300'
+    default:
+      return 'bg-[#00B074]/12 text-[#00B074] dark:bg-[#00B074]/20'
   }
-  if (role === 'VIP') {
-    return 'bg-violet-500/12 text-violet-600 dark:bg-violet-500/20 dark:text-violet-300'
-  }
-  return 'bg-[#00B074]/12 text-[#00B074] dark:bg-[#00B074]/20'
 }
 
-export function generateSmartReply(conversation, sentText) {
+export function generateSmartReply(conversation, sentText, activeSenderId) {
   const lower = sentText.toLowerCase()
 
+  if (conversation.type === 'group') {
+    const candidates = (conversation.memberIds || [])
+      .filter((id) => id !== activeSenderId)
+      .map(getStaffById)
+      .filter(Boolean)
+
+    const responder =
+      (lower.includes('oshxona') || lower.includes('burger') || lower.includes('taom')
+        ? candidates.find((s) => s.role === 'Oshpaz')
+        : null) ||
+      (lower.includes('kuryer') || lower.includes("yo'l") || lower.includes('yetkaz')
+        ? candidates.find((s) => s.role === 'Kuryer')
+        : null) ||
+      (lower.includes('mijoz') || lower.includes('promo') || lower.includes('buyurtma')
+        ? candidates.find((s) => s.role === 'Operator')
+        : null) ||
+      candidates[Math.floor(Math.random() * candidates.length)] ||
+      STAFF_DIRECTORY.find((s) => s.id !== activeSenderId) ||
+      STAFF_DIRECTORY[0]
+
+    let text = 'Qabul qildim, rahmat! Hozir shug‘ullanaman. 👍'
+    if (responder.role === 'Oshpaz') {
+      text = "Tushunarli! Oshxonada darhol tayyorlab qo'yamiz. 👨‍🍳"
+    } else if (responder.role === 'Kuryer') {
+      text = "Qabul qildim! Hozir harakatlanyapman. 🛵"
+    } else if (responder.role === 'Operator') {
+      text = "Yaxshi, mijozga ham darhol xabar berib qo'yaman! ✅"
+    } else if (responder.role === 'Egasi') {
+      text = 'Zo‘r ish, jamoa! Shunday davom eting. 💚'
+    } else if (responder.role === 'Menejer') {
+      text = 'Rahmat, nazoratga oldim. Yangilik bo‘lsa yozaman. 👌'
+    }
+
+    return {
+      text,
+      senderId: responder.id,
+      senderName: responder.name,
+      senderRole: responder.role,
+      senderColor: responder.avatarColor,
+    }
+  }
+
+  if (conversation.isStaff) {
+    let text = "Tushunarli! Rahmat, hozir ko'rib chiqaman. 👍"
+    if (conversation.role === 'Oshpaz') {
+      text = "Xo'p bo'ladi! Oshxonada nazoratga oldim. 👨‍🍳"
+    } else if (conversation.role === 'Kuryer') {
+      text = "Qabul qildim! Yetkazib bo'lishim bilan yozaman. 🛵"
+    } else if (conversation.role === 'Operator') {
+      text = "Yaxshi, mijoz bilan bog'lanib xabar beraman. ✅"
+    } else if (conversation.role === 'Egasi') {
+      text = 'Rahmat, zo‘r xabar! Davom eting. 💚'
+    }
+    return {
+      text,
+      senderId: conversation.staffId,
+      senderName: conversation.name,
+      senderRole: conversation.role,
+      senderColor: conversation.avatarColor,
+    }
+  }
+
   if (lower.includes('qaytar') || lower.includes('bekor')) {
-    return "Tushunarli, tezkor yordamingiz uchun katta rahmat! 🙏"
+    return {
+      text: "Tushunarli, tezkor yordamingiz uchun katta rahmat! 🙏",
+      senderName: conversation.name,
+      senderRole: conversation.role,
+      senderColor: conversation.avatarColor,
+    }
   }
-  if (
-    lower.includes("yo'l") ||
-    lower.includes('daqiqa') ||
-    lower.includes('kuryer')
-  ) {
-    return conversation.role === 'Kuryer'
-      ? "Qabul qildim! Hozir kirish eshigi yonidaman, topshirib xabar beraman."
-      : "Ajoyib, xabar berganingiz uchun rahmat! Telefonim yonimda. 😊"
-  }
-  if (lower.includes('sous') || lower.includes('mayonez') || lower.includes('qo')) {
-    return "Siz eng zo'risiz, qo'shib berganingiz uchun rahmat! 💚"
-  }
-  if (lower.includes('rahmat') || lower.includes('ishtaha')) {
-    return "Katta rahmat! Har doim Sedap'dan buyurtma qilishni yaxshi ko'ramiz. ⭐"
+  if (lower.includes("yo'l") || lower.includes('daqiqa') || lower.includes('kuryer')) {
+    return {
+      text: "Ajoyib, xabar berganingiz uchun rahmat! Telefonim yonimda. 😊",
+      senderName: conversation.name,
+      senderRole: conversation.role,
+      senderColor: conversation.avatarColor,
+    }
   }
 
-  if (conversation.role === 'Kuryer') {
-    return "Tushunarli! Hozir yetkazish manziliga harakatlanyapman. 🛵"
+  return {
+    text: "Zo'r, tezkor javob uchun rahmat! 🙌",
+    senderName: conversation.name,
+    senderRole: conversation.role,
+    senderColor: conversation.avatarColor,
   }
-
-  const defaults = [
-    "Zo'r, tezkor javob uchun rahmat! 🙌",
-    "Tushunarli, yangilik uchun minnatdorman!",
-    "Ajoyib — buyurtmamga e'tibor berganingiz uchun rahmat! 😊",
-  ]
-  return defaults[Math.floor(Math.random() * defaults.length)]
 }
