@@ -20,8 +20,8 @@ import {
   ShoppingBag,
   Smile,
   Square,
+  Store,
   Trash2,
-  UserCheck,
   Video,
   X,
   Zap,
@@ -30,9 +30,9 @@ import { formatCurrency, getInitials } from '../../lib/format'
 import { StatusBadge } from '../ui'
 import {
   EMOJI_GROUPS,
-  QUICK_REPLIES,
   REACTION_CHOICES,
   STAFF_QUICK_REPLIES,
+  VENDOR_QUICK_REPLIES,
   formatDateDivider,
   formatTime,
   getRoleBadgeClass,
@@ -49,7 +49,7 @@ function highlightMatch(text, query) {
   const parts = text.split(new RegExp(`(${escaped})`, 'gi'))
   return parts.map((part, idx) =>
     part.toLowerCase() === query.toLowerCase() ? (
-      <mark key={idx} className="rounded bg-[#F7C604]/45 px-0.5 text-inherit">
+      <mark key={idx} className="rounded bg-amber-300/60 px-0.5 text-inherit">
         {part}
       </mark>
     ) : (
@@ -58,11 +58,12 @@ function highlightMatch(text, query) {
   )
 }
 
-function SenderAvatar({ name, color, size = 30 }) {
+function SenderAvatar({ name, role, color, size = 32 }) {
   const [c1, c2] = color || ['#00B074', '#0D9488']
+  const isVendor = role === 'Sotuvchi'
   return (
     <div
-      className="flex shrink-0 items-center justify-center rounded-full font-bold text-white shadow-xs select-none"
+      className="flex shrink-0 items-center justify-center rounded-xl font-bold text-white shadow-xs select-none"
       style={{
         width: size,
         height: size,
@@ -71,7 +72,7 @@ function SenderAvatar({ name, color, size = 30 }) {
       }}
       title={name}
     >
-      {getInitials(name)}
+      {isVendor ? <Store className="h-4 w-4" /> : getInitials(name)}
     </div>
   )
 }
@@ -98,14 +99,16 @@ function VoiceNotePlayer({ message, isMine, isPlaying, onToggle }) {
   const displayProgress = isPlaying ? progress : 0
 
   return (
-    <div className="flex min-w-[210px] items-center gap-2.5 pt-0.5">
+    <div className="flex min-w-[210px] items-center gap-2.5 py-0.5">
       <button
         type="button"
         onClick={() => {
           setProgress(0)
           onToggle(message.id)
         }}
-        aria-label={isPlaying ? "Ovozli xabarni to'xtatish" : 'Ovozli xabarni tinglash'}
+        aria-label={
+          isPlaying ? "Ovozli xabarni to'xtatish" : 'Ovozli xabarni tinglash'
+        }
         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition cursor-pointer ${
           isMine
             ? 'bg-white/25 text-white hover:bg-white/35'
@@ -150,16 +153,14 @@ function VoiceNotePlayer({ message, isMine, isPlaying, onToggle }) {
 
 export default function ChatWindow({
   conversation,
-  staffDirectory,
   currentSender,
-  onChangeSender,
-  allowSenderSwitch,
   draft,
   onDraftChange,
   onSendMessage,
   onToggleReaction,
   onDeleteMessage,
   isTyping,
+  typingLabel,
   onBackMobile,
   showInfoPanel,
   onToggleInfoPanel,
@@ -180,22 +181,32 @@ export default function ChatWindow({
   const [playingVoiceId, setPlayingVoiceId] = useState(null)
 
   const threadEndRef = useRef(null)
+  const threadScrollRef = useRef(null)
+  const hasScrolledRef = useRef(false)
   const textareaRef = useRef(null)
   const fileInputRef = useRef(null)
   const emojiRef = useRef(null)
   const msgRefs = useRef({})
 
   useEffect(() => {
-    if (!inChatQuery) {
-      threadEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
+    if (inChatQuery) return
+    const container = threadScrollRef.current
+    if (!container) return
+    if (!hasScrolledRef.current) {
+      container.scrollTop = container.scrollHeight
+      hasScrolledRef.current = true
+      return
     }
+    threadEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
   }, [conversation?.messages.length, isTyping, inChatQuery])
 
   useEffect(() => {
     const el = textareaRef.current
     if (!el) return
     el.style.height = 'auto'
-    el.style.height = `${Math.min(el.scrollHeight, 128)}px`
+    const nextHeight = Math.min(el.scrollHeight, 120)
+    el.style.height = `${nextHeight}px`
+    el.style.overflowY = el.scrollHeight > 120 ? 'auto' : 'hidden'
   }, [draft])
 
   useEffect(() => {
@@ -242,7 +253,7 @@ export default function ChatWindow({
 
   if (!conversation) {
     return (
-      <section className="flex flex-1 items-center justify-center bg-[#F7F8FB] p-8 dark:bg-slate-900/50">
+      <section className="flex flex-1 items-center justify-center bg-[#F4F6FA] p-8 dark:bg-slate-900/60">
         <div className="max-w-xs text-center">
           <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#00B074]/12 text-[#00B074]">
             <MessageSquare className="h-8 w-8" />
@@ -251,7 +262,7 @@ export default function ChatWindow({
             Suhbatni tanlang
           </h3>
           <p className="mt-1 text-sm text-[#A3A3A3] dark:text-slate-400">
-            Xodimlar guruhi, hamkasb yoki mijozni tanlab xabar almashing.
+            Xodim, sotuvchi yoki guruhni tanlab muloqotni boshlang.
           </p>
         </div>
       </section>
@@ -259,7 +270,10 @@ export default function ChatWindow({
   }
 
   const isGroup = conversation.type === 'group'
-  const quickReplies = conversation.isStaff ? STAFF_QUICK_REPLIES : QUICK_REPLIES
+  const quickReplies =
+    conversation.isVendor || conversation.hasVendors
+      ? VENDOR_QUICK_REPLIES
+      : STAFF_QUICK_REPLIES
 
   const handleSubmit = (e) => {
     if (e) e.preventDefault()
@@ -381,17 +395,20 @@ export default function ChatWindow({
 
   const messageNodes = []
   let lastDateLabel = ''
+  let prevSenderKey = null
 
   conversation.messages.forEach((msg, index) => {
     const label = formatDateDivider(msg.timestamp)
-    if (label !== lastDateLabel) {
+    const newDay = label !== lastDateLabel
+    if (newDay) {
       lastDateLabel = label
+      prevSenderKey = null
       messageNodes.push(
         <div
           key={`date-${label}-${index}`}
-          className="my-1.5 flex justify-center"
+          className="my-2 flex justify-center"
         >
-          <span className="rounded-full border border-slate-200/80 bg-white px-3 py-0.5 text-[11px] font-semibold text-slate-500 shadow-xs dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+          <span className="rounded-full border border-slate-200/80 bg-white/90 px-3 py-0.5 text-[11px] font-semibold text-slate-500 shadow-xs backdrop-blur-xs dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-400">
             {label}
           </span>
         </div>
@@ -401,11 +418,17 @@ export default function ChatWindow({
     const isMine = msg.senderId
       ? msg.senderId === currentSender?.id
       : msg.sender === 'me'
+    const senderKey = msg.senderId ? `u-${msg.senderId}` : msg.sender
+    const isGroupedWithPrev = !newDay && prevSenderKey === senderKey
+    prevSenderKey = senderKey
+
     const displaySenderName =
       msg.senderName || (isMine ? currentSender?.name : conversation.name)
-    const displaySenderRole = msg.senderRole || (isMine ? currentSender?.role : conversation.role)
+    const displaySenderRole =
+      msg.senderRole || (isMine ? currentSender?.role : conversation.role)
     const displaySenderColor =
-      msg.senderColor || (isMine ? currentSender?.avatarColor : conversation.avatarColor)
+      msg.senderColor ||
+      (isMine ? currentSender?.avatarColor : conversation.avatarColor)
 
     const reactionEntries = Object.entries(msg.reactions || {}).filter(
       ([, count]) => count > 0
@@ -414,24 +437,33 @@ export default function ChatWindow({
       matchedIds.length > 0 &&
       matchedIds[matchCursor % matchedIds.length] === msg.id
 
+    const showHeader = !isGroupedWithPrev && (isGroup || (!isMine && conversation.isVendor))
+
     messageNodes.push(
       <div
         key={msg.id}
         ref={(el) => {
           msgRefs.current[msg.id] = el
         }}
-        className={`flex items-end gap-2 ${isMine ? 'justify-end' : 'justify-start'}`}
+        className={`flex items-start gap-2.5 ${isGroupedWithPrev ? 'mt-1' : 'mt-3.5'} ${
+          isMine ? 'justify-end' : 'justify-start'
+        }`}
       >
         {!isMine && (
-          <SenderAvatar
-            name={displaySenderName}
-            color={displaySenderColor}
-            size={30}
-          />
+          <div className="w-8 shrink-0">
+            {!isGroupedWithPrev && (
+              <SenderAvatar
+                name={displaySenderName}
+                role={displaySenderRole}
+                color={displaySenderColor}
+                size={32}
+              />
+            )}
+          </div>
         )}
 
         <div
-          className={`flex max-w-[82%] flex-col sm:max-w-[72%] ${
+          className={`flex max-w-[82%] flex-col sm:max-w-[74%] ${
             isMine ? 'items-end' : 'items-start'
           }`}
         >
@@ -441,25 +473,24 @@ export default function ChatWindow({
             }`}
           >
             <div
-              className={`rounded-2xl px-3.5 py-2.5 shadow-xs ${
+              className={`rounded-2xl px-3.5 py-2 shadow-xs ${
                 isMine
-                  ? 'rounded-br-sm bg-[#00B074] text-white'
-                  : 'rounded-bl-sm border border-slate-200/80 bg-white text-[#464255] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100'
-              } ${isActiveMatch ? 'ring-2 ring-[#F7C604]' : ''}`}
+                  ? 'rounded-br-md bg-[#00B074] text-white'
+                  : 'rounded-bl-md border border-slate-200/75 bg-white text-[#343140] dark:border-slate-700/80 dark:bg-slate-800 dark:text-slate-100'
+              } ${isActiveMatch ? 'ring-2 ring-amber-400' : ''}`}
             >
-              {/* Show employee name + role inside group chats and staff threads */}
-              {(isGroup || (!isMine && conversation.isStaff)) && displaySenderName && (
+              {showHeader && displaySenderName && (
                 <div className="mb-1 flex flex-wrap items-center gap-1.5">
                   <span
-                    className={`text-[11.5px] font-bold ${
-                      isMine ? 'text-white/95' : 'text-[#464255] dark:text-white'
+                    className={`text-[12px] font-bold leading-tight ${
+                      isMine ? 'text-white' : 'text-[#343140] dark:text-white'
                     }`}
                   >
                     {isMine ? `${displaySenderName} (Siz)` : displaySenderName}
                   </span>
                   {displaySenderRole && (
                     <span
-                      className={`rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold leading-none ${
+                      className={`rounded-md px-1.5 py-[1px] text-[9.5px] font-bold leading-none ${
                         isMine
                           ? 'bg-white/20 text-white'
                           : getRoleBadgeClass(displaySenderRole)
@@ -476,7 +507,7 @@ export default function ChatWindow({
                   className={`mb-1.5 rounded-lg border-l-[3px] px-2.5 py-1 text-xs ${
                     isMine
                       ? 'border-white/80 bg-white/15'
-                      : 'border-[#00B074] bg-[#F3F2F7] dark:bg-slate-900/60'
+                      : 'border-[#00B074] bg-slate-50 dark:bg-slate-900/60'
                   }`}
                 >
                   <p className="font-bold">
@@ -500,10 +531,10 @@ export default function ChatWindow({
                         caption: msg.imageCaption || msg.text || 'Yuborilgan rasm',
                       })
                     }
-                    className="block w-[260px] max-w-full cursor-zoom-in rounded-xl transition hover:opacity-95"
+                    className="block w-[290px] max-w-full cursor-zoom-in rounded-xl transition hover:opacity-95"
                   />
                   {msg.imageCaption && (
-                    <p className="text-xs font-semibold opacity-90">
+                    <p className="text-[11.5px] font-semibold opacity-90">
                       {msg.imageCaption}
                     </p>
                   )}
@@ -515,7 +546,7 @@ export default function ChatWindow({
                   className={`mb-1 flex items-center gap-2.5 rounded-xl px-2.5 py-2 ${
                     isMine
                       ? 'bg-white/15'
-                      : 'bg-[#F3F2F7] dark:bg-slate-900/60'
+                      : 'bg-slate-50 dark:bg-slate-900/60'
                   }`}
                 >
                   <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/25">
@@ -529,7 +560,7 @@ export default function ChatWindow({
               )}
 
               {msg.type === 'order' && msg.orderSnapshot && (
-                <div className="mb-1 min-w-[235px] rounded-xl border border-slate-200 bg-[#F7F8FB] p-3 text-[#464255] dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100">
+                <div className="mb-1 min-w-[245px] rounded-xl border border-slate-200/80 bg-[#F7F9FC] p-3 text-[#464255] dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100">
                   <div className="mb-1.5 flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 text-xs font-bold">
                       <ShoppingBag className="h-3.5 w-3.5 text-[#00B074]" />
@@ -540,7 +571,7 @@ export default function ChatWindow({
                   <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">
                     {msg.orderSnapshot.summary}
                   </p>
-                  <div className="flex items-center justify-between border-t border-slate-200 pt-2 dark:border-slate-700">
+                  <div className="flex items-center justify-between border-t border-slate-200/80 pt-2 dark:border-slate-700">
                     <strong className="text-sm">
                       {formatCurrency(msg.orderSnapshot.total)}
                     </strong>
@@ -568,7 +599,7 @@ export default function ChatWindow({
               )}
 
               {msg.type !== 'voice' && msg.type !== 'order' && msg.text && (
-                <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">
+                <p className="whitespace-pre-wrap break-words text-[13.8px] leading-[1.48]">
                   {highlightMatch(msg.text, inChatQuery.trim())}
                 </p>
               )}
@@ -581,14 +612,14 @@ export default function ChatWindow({
                   ) : (
                     <CheckCheck
                       className={`h-3.5 w-3.5 ${
-                        msg.status === 'read' ? 'text-emerald-200' : ''
+                        msg.status === 'read' ? 'text-emerald-100' : ''
                       }`}
                     />
                   ))}
               </div>
             </div>
 
-            {/* Hover actions */}
+            {/* Hover action toolbar */}
             <div className="flex items-center gap-1 opacity-0 transition group-hover:opacity-100 focus-within:opacity-100">
               <button
                 type="button"
@@ -645,7 +676,7 @@ export default function ChatWindow({
             {reactionPickerFor === msg.id && (
               <div
                 data-reaction-popover
-                className={`absolute bottom-[calc(100%+6px)] z-20 flex items-center gap-0.5 rounded-full border border-slate-200 bg-white px-2 py-1 shadow-lg dark:border-slate-700 dark:bg-slate-800 ${
+                className={`absolute bottom-[calc(100%+6px)] z-20 flex items-center gap-0.5 rounded-full border border-slate-200 bg-white px-2 py-1 shadow-xl dark:border-slate-700 dark:bg-slate-800 ${
                   isMine ? 'right-0' : 'left-0'
                 }`}
               >
@@ -673,7 +704,7 @@ export default function ChatWindow({
                   key={emoji}
                   type="button"
                   onClick={() => onToggleReaction(msg.id, emoji)}
-                  className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2 py-0.5 text-xs shadow-xs transition hover:border-[#00B074] cursor-pointer dark:border-slate-700 dark:bg-slate-800"
+                  className="inline-flex items-center gap-1 rounded-full border border-slate-200/80 bg-white px-2 py-0.5 text-xs shadow-xs transition hover:border-[#00B074] cursor-pointer dark:border-slate-700 dark:bg-slate-800"
                 >
                   <span>{emoji}</span>
                   <span className="font-semibold text-slate-600 dark:text-slate-300">
@@ -690,12 +721,12 @@ export default function ChatWindow({
 
   return (
     <section
-      className="flex h-full min-h-0 min-w-0 flex-1 flex-col bg-[#F7F8FB] dark:bg-slate-900/50"
+      className="flex h-full min-h-0 min-w-0 flex-1 flex-col bg-[#F4F6FA] dark:bg-[#0F172A]"
       aria-label={`${conversation.name} bilan suhbat`}
     >
       {/* Header */}
-      <header className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-100 bg-white px-3 py-3 sm:px-5 dark:border-slate-700/80 dark:bg-slate-800/95">
-        <div className="flex min-w-0 items-center gap-2.5">
+      <header className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200/70 bg-white px-4 py-3 sm:px-5 dark:border-slate-700/80 dark:bg-slate-800/95">
+        <div className="flex min-w-0 items-center gap-3">
           <button
             type="button"
             onClick={onBackMobile}
@@ -705,63 +736,34 @@ export default function ChatWindow({
             <ArrowLeft className="h-5 w-5" />
           </button>
 
-          <ConversationAvatar conversation={conversation} size={40} />
+          <ConversationAvatar conversation={conversation} size={42} />
 
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h3 className="truncate text-sm font-bold text-[#464255] sm:text-base dark:text-white">
+              <h3 className="truncate text-[15.5px] font-extrabold text-[#464255] dark:text-white">
                 {conversation.name}
               </h3>
               <span
-                className={`hidden rounded-full px-2 py-0.5 text-[10px] font-semibold sm:inline-flex ${getRoleBadgeClass(conversation.role)}`}
+                className={`hidden shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold sm:inline-flex ${getRoleBadgeClass(conversation.role)}`}
               >
                 {conversation.role}
               </span>
             </div>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#A3A3A3] dark:text-slate-400">
+            <p className="truncate text-xs text-[#8E95A5] dark:text-slate-400">
               {isTyping ? (
                 <span className="font-semibold text-[#00B074]">
-                  {isGroup ? 'Xodim javob yozmoqda...' : 'Yozmoqda...'}
+                  {typingLabel || 'Yozmoqda...'}
                 </span>
+              ) : conversation.department ? (
+                `${conversation.department} · ${conversation.shift || conversation.lastSeen}`
               ) : (
-                <span>
-                  {conversation.department
-                    ? `${conversation.department} · ${conversation.shift || conversation.lastSeen}`
-                    : conversation.lastSeen}
-                </span>
+                conversation.lastSeen
               )}
-              {conversation.order?.id && (
-                <span className="hidden items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-600 sm:inline-flex dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-300">
-                  <ShoppingBag className="h-3 w-3" />
-                  {conversation.order.id}
-                </span>
-              )}
-            </div>
+            </p>
           </div>
         </div>
 
         <div className="flex shrink-0 items-center gap-1">
-          {allowSenderSwitch && currentSender && (
-            <label
-              title="Demo: qaysi xodim nomidan yozishni tanlang"
-              className="mr-1 hidden items-center gap-1.5 rounded-xl border border-slate-200 bg-[#F7F8FB] px-2 py-1 text-[11px] font-semibold text-slate-600 xl:flex dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-300"
-            >
-              <UserCheck className="h-3.5 w-3.5 text-[#00B074]" />
-              <select
-                value={currentSender.id}
-                onChange={(e) => onChangeSender(Number(e.target.value))}
-                aria-label="Qaysi xodim nomidan yozish"
-                className="bg-transparent text-[11.5px] font-bold text-[#464255] outline-none cursor-pointer dark:text-white"
-              >
-                {staffDirectory.map((s) => (
-                  <option key={s.id} value={s.id} className="text-slate-900">
-                    {s.name.split(' ')[0]} ({s.role})
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
-
           <button
             type="button"
             title="Ovozli qo'ng'iroq"
@@ -769,7 +771,7 @@ export default function ChatWindow({
             onClick={() => onNotify(`${conversation.name}ga qo'ng'iroq qilinmoqda...`)}
             className="hidden h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-[#464255] sm:flex cursor-pointer dark:text-slate-300 dark:hover:bg-slate-700"
           >
-            <Phone className="h-4 w-4" />
+            <Phone className="h-[17px] w-[17px]" />
           </button>
           <button
             type="button"
@@ -780,7 +782,7 @@ export default function ChatWindow({
             }
             className="hidden h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-[#464255] sm:flex cursor-pointer dark:text-slate-300 dark:hover:bg-slate-700"
           >
-            <Video className="h-4 w-4" />
+            <Video className="h-[17px] w-[17px]" />
           </button>
           <button
             type="button"
@@ -796,11 +798,11 @@ export default function ChatWindow({
                 : 'text-slate-500 hover:bg-slate-100 hover:text-[#464255] dark:text-slate-300 dark:hover:bg-slate-700'
             }`}
           >
-            <Search className="h-4 w-4" />
+            <Search className="h-[17px] w-[17px]" />
           </button>
           <button
             type="button"
-            title="Tafsilotlar va xodimlar"
+            title="Tafsilotlar va a'zolar"
             aria-label="Tafsilotlar paneli"
             onClick={onToggleInfoPanel}
             className={`flex h-9 w-9 items-center justify-center rounded-xl transition cursor-pointer ${
@@ -809,14 +811,14 @@ export default function ChatWindow({
                 : 'text-slate-500 hover:bg-slate-100 hover:text-[#464255] dark:text-slate-300 dark:hover:bg-slate-700'
             }`}
           >
-            <Info className="h-4 w-4" />
+            <Info className="h-[17px] w-[17px]" />
           </button>
         </div>
       </header>
 
       {/* In-chat search bar */}
       {searchOpen && (
-        <div className="flex items-center gap-2 border-b border-slate-100 bg-white px-4 py-2 dark:border-slate-700/80 dark:bg-slate-800">
+        <div className="flex shrink-0 items-center gap-2 border-b border-slate-200/70 bg-white px-4 py-2 dark:border-slate-700/80 dark:bg-slate-800">
           <Search className="h-4 w-4 text-[#A3A3A3]" />
           <input
             type="text"
@@ -870,28 +872,40 @@ export default function ChatWindow({
         </div>
       )}
 
-      {/* Message thread */}
-      <div className="flex-1 space-y-3 overflow-y-auto px-3 py-4 sm:px-5">
-        {messageNodes}
+      {/* Subtle dotted messenger canvas */}
+      <div
+        ref={threadScrollRef}
+        className="flex-1 overflow-y-auto bg-[radial-gradient(rgba(100,116,139,0.14)_1px,transparent_1px)] [background-size:20px_20px] px-4 py-4 [scrollbar-width:thin] [scrollbar-color:rgba(148,163,184,0.45)_transparent] sm:px-6 dark:bg-[radial-gradient(rgba(148,163,184,0.1)_1px,transparent_1px)] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300/70 dark:[&::-webkit-scrollbar-thumb]:bg-slate-600/70"
+      >
+        <div className="mx-auto flex max-w-4xl flex-col">
+          {messageNodes}
 
-        {isTyping && (
-          <div className="flex items-end gap-2">
-            <ConversationAvatar conversation={conversation} size={30} />
-            <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-sm border border-slate-200 bg-white px-4 py-3 shadow-xs dark:border-slate-700 dark:bg-slate-800">
-              <span className="h-2 w-2 animate-bounce rounded-full bg-[#00B074] [animation-delay:-0.2s]" />
-              <span className="h-2 w-2 animate-bounce rounded-full bg-[#00B074] [animation-delay:-0.1s]" />
-              <span className="h-2 w-2 animate-bounce rounded-full bg-[#00B074]" />
+          {isTyping && (
+            <div className="mt-3 flex items-end gap-2">
+              <ConversationAvatar conversation={conversation} size={32} />
+              <div className="flex items-center gap-2 rounded-2xl rounded-bl-md border border-slate-200/80 bg-white px-4 py-2.5 shadow-xs dark:border-slate-700 dark:bg-slate-800">
+                <div className="flex items-center gap-1">
+                  <span className="h-2 w-2 animate-bounce rounded-full bg-[#00B074] [animation-delay:-0.2s]" />
+                  <span className="h-2 w-2 animate-bounce rounded-full bg-[#00B074] [animation-delay:-0.1s]" />
+                  <span className="h-2 w-2 animate-bounce rounded-full bg-[#00B074]" />
+                </div>
+                {typingLabel && (
+                  <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                    {typingLabel}
+                  </span>
+                )}
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
-        <div ref={threadEndRef} />
+          <div ref={threadEndRef} />
+        </div>
       </div>
 
       {/* Quick replies */}
       {canReply && showQuickReplies && (
-        <div className="flex shrink-0 items-center gap-2 border-t border-slate-100 bg-white px-3 py-2 sm:px-4 dark:border-slate-700/80 dark:bg-slate-800/95">
-          <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-[#00B074]">
+        <div className="flex shrink-0 items-center gap-2 border-t border-slate-200/70 bg-white px-4 py-2 dark:border-slate-700/80 dark:bg-slate-800/95">
+          <span className="inline-flex shrink-0 items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#00B074]">
             <Zap className="h-3.5 w-3.5" />
             Tez
           </span>
@@ -921,9 +935,9 @@ export default function ChatWindow({
         </div>
       )}
 
-      {/* Reply preview */}
+      {/* Reply quote preview */}
       {replyTo && (
-        <div className="flex items-center gap-2.5 border-t border-slate-100 bg-white px-4 py-2 dark:border-slate-700/80 dark:bg-slate-800">
+        <div className="flex shrink-0 items-center gap-2.5 border-t border-slate-200/70 bg-white px-4 py-2 dark:border-slate-700/80 dark:bg-slate-800">
           <span className="h-8 w-1 rounded-full bg-[#00B074]" />
           <div className="min-w-0 flex-1 text-xs">
             <p className="font-bold text-[#464255] dark:text-white">
@@ -946,7 +960,7 @@ export default function ChatWindow({
 
       {/* Pending attachment */}
       {pendingAttachment && (
-        <div className="flex items-center gap-3 border-t border-slate-100 bg-white px-4 py-2 dark:border-slate-700/80 dark:bg-slate-800">
+        <div className="flex shrink-0 items-center gap-3 border-t border-slate-200/70 bg-white px-4 py-2 dark:border-slate-700/80 dark:bg-slate-800">
           {pendingAttachment.type === 'image' ? (
             <img
               src={pendingAttachment.url}
@@ -981,7 +995,7 @@ export default function ChatWindow({
       {canReply ? (
         <form
           onSubmit={handleSubmit}
-          className="relative flex shrink-0 items-end gap-2 border-t border-slate-100 bg-white px-3 py-3 sm:px-4 dark:border-slate-700/80 dark:bg-slate-800/95"
+          className="relative flex shrink-0 items-end gap-2 border-t border-slate-200/70 bg-white px-3 py-3 sm:px-4 dark:border-slate-700/80 dark:bg-slate-800/95"
         >
           <input
             ref={fileInputRef}
@@ -1006,7 +1020,7 @@ export default function ChatWindow({
             </button>
 
             {showEmojiPicker && (
-              <div className="absolute bottom-[calc(100%+12px)] left-0 z-30 max-h-72 w-72 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-xl dark:border-slate-700 dark:bg-slate-800">
+              <div className="absolute bottom-[calc(100%+12px)] left-0 z-30 max-h-72 w-72 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl dark:border-slate-700 dark:bg-slate-800">
                 {EMOJI_GROUPS.map((group) => (
                   <div key={group.label} className="mb-2.5 last:mb-0">
                     <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-[#A3A3A3]">
@@ -1079,12 +1093,8 @@ export default function ChatWindow({
               value={draft}
               onChange={(e) => onDraftChange(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder={
-                isGroup
-                  ? `${conversation.name} guruhiga xabar yozing...`
-                  : `${conversation.name.split(' ')[0]}ga xabar yozing...`
-              }
-              className="max-h-32 min-h-[40px] flex-1 resize-none rounded-xl border border-slate-200 bg-[#F7F8FB] px-3.5 py-2.5 text-sm text-[#464255] transition focus:border-[#00B074] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00B074]/20 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100"
+              placeholder={`${currentSender?.name?.split(' ')[0] || 'Siz'} nomidan xabar yozing...`}
+              className="max-h-28 min-h-[40px] flex-1 resize-none overflow-hidden rounded-xl border border-slate-200 bg-[#F4F6FA] px-3.5 py-2 text-sm leading-[22px] text-[#464255] transition focus:border-[#00B074] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00B074]/20 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100 dark:focus:bg-slate-900"
             />
           )}
 
@@ -1092,7 +1102,9 @@ export default function ChatWindow({
             <button
               type="button"
               onClick={handleVoiceToggle}
-              aria-label={isRecording ? 'Ovozli xabarni yuborish' : 'Ovozli xabar yozish'}
+              aria-label={
+                isRecording ? 'Ovozli xabarni yuborish' : 'Ovozli xabar yozish'
+              }
               className={`flex h-9 w-9 items-center justify-center rounded-xl transition cursor-pointer ${
                 isRecording
                   ? 'bg-[#FF5B5B]/15 text-[#FF5B5B]'

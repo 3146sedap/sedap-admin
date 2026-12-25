@@ -1,11 +1,21 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Check, MessageSquare, RotateCcw, Users, X } from 'lucide-react'
+import {
+  Check,
+  MessageSquare,
+  RotateCcw,
+  Store,
+  UserCheck,
+  Users,
+  X,
+} from 'lucide-react'
 import ChatWindow from '../components/chat/ChatWindow'
 import {
+  ALL_PARTICIPANTS,
   STAFF_DIRECTORY,
   STORAGE_KEY,
+  VENDORS_DIRECTORY,
   generateSmartReply,
-  getStaffById,
+  getParticipantById,
   hydrateConversations,
 } from '../components/chat/chatUtils'
 import ConversationList from '../components/chat/ConversationList'
@@ -50,7 +60,7 @@ export default function ChatPage() {
   const [filter, setFilter] = useState('all')
   const [typingMap, setTypingMap] = useState({})
   const [showInfoPanel, setShowInfoPanel] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth >= 1280 : true
+    typeof window !== 'undefined' ? window.innerWidth >= 1536 : false
   )
   const [mobileView, setMobileView] = useState('list')
   const [newChatOpen, setNewChatOpen] = useState(false)
@@ -68,16 +78,18 @@ export default function ChatPage() {
 
   const currentSender = useMemo(() => {
     if (selectedSenderId) {
-      const picked = getStaffById(selectedSenderId)
+      const picked = getParticipantById(selectedSenderId)
       if (picked) return picked
     }
     if (user?.id) {
-      const matched = getStaffById(user.id)
+      const matched = getParticipantById(user.id)
       if (matched) return matched
       return {
         id: user.id,
         name: user.name || 'Admin',
         role: user.role?.name || 'Xodim',
+        isStaff: true,
+        isVendor: false,
         avatarColor: ['#00B074', '#0D9488'],
       }
     }
@@ -94,7 +106,6 @@ export default function ChatPage() {
       }
     } catch (err) {
       if (err instanceof ApiError) throw err
-      // Backend hali ishga tushirilmagan bo'lsa vaqtinchalik JSON dan foydalanamiz
       const cached = loadCachedChats()
       if (cached) {
         return {
@@ -119,10 +130,7 @@ export default function ChatPage() {
     if (activeId && conversations.some((c) => c.id === activeId)) {
       return activeId
     }
-    if (
-      cachedActiveId &&
-      conversations.some((c) => c.id === cachedActiveId)
-    ) {
+    if (cachedActiveId && conversations.some((c) => c.id === cachedActiveId)) {
       return cachedActiveId
     }
     return conversations[0]?.id || null
@@ -145,7 +153,7 @@ export default function ChatPage() {
         })
       )
     } catch {
-      // Ignore storage quota errors
+      // Ignore quota errors
     }
   }, [data?.isFallback, conversations, effectiveActiveId, effectiveDrafts])
 
@@ -183,17 +191,12 @@ export default function ChatPage() {
     [conversations]
   )
 
-  const onlineStaffCount = useMemo(
-    () => STAFF_DIRECTORY.filter((s) => s.status === 'online').length,
-    []
-  )
-
   const filteredConversations = useMemo(() => {
     const query = searchQuery.trim().toLowerCase()
     const list = conversations.filter((conv) => {
       if (filter === 'staff' && conv.category !== 'staff') return false
+      if (filter === 'vendor' && conv.category !== 'vendor') return false
       if (filter === 'group' && conv.category !== 'group') return false
-      if (filter === 'customer' && conv.category !== 'customer') return false
       if (filter === 'pinned' && !conv.pinned) return false
 
       if (!query) return true
@@ -235,34 +238,37 @@ export default function ChatPage() {
     [updateConversations]
   )
 
-  const handleOpenStaffChat = useCallback(
-    (staff) => {
-      if (!staff) return
+  const handleOpenDirectChat = useCallback(
+    (person) => {
+      if (!person) return
       const existing = conversations.find(
-        (c) => c.category === 'staff' && c.staffId === staff.id
+        (c) => c.type === 'direct' && c.staffId === person.id
       )
       if (existing) {
         handleSelectConversation(existing.id)
         return
       }
 
-      const id = `staff-${staff.id}`
+      const id = `${person.isVendor ? 'vendor' : 'staff'}-${person.id}`
       const newConv = {
         id,
         type: 'direct',
-        category: 'staff',
-        isStaff: true,
-        staffId: staff.id,
-        name: staff.name,
-        role: staff.role,
-        department: staff.department,
-        shift: staff.shift,
-        status: staff.status,
-        lastSeen: staff.lastSeen,
-        avatarColor: staff.avatarColor,
-        phone: staff.phone,
-        email: staff.email,
-        location: staff.location,
+        category: person.isVendor ? 'vendor' : 'staff',
+        isStaff: !person.isVendor,
+        isVendor: Boolean(person.isVendor),
+        staffId: person.id,
+        name: person.name,
+        role: person.role,
+        department: person.department,
+        shift: person.shift,
+        status: person.status,
+        lastSeen: person.lastSeen,
+        avatarColor: person.avatarColor,
+        phone: person.phone,
+        email: person.email,
+        location: person.location,
+        rating: person.rating,
+        totalOrders: person.totalOrders,
         pinned: false,
         muted: false,
         unreadCount: 0,
@@ -272,8 +278,9 @@ export default function ChatPage() {
 
       updateConversations((items) => [newConv, ...items])
       setActiveId(id)
+      setFilter('all')
       setMobileView('chat')
-      showToast(`${staff.name} (${staff.role}) bilan chat ochildi`)
+      showToast(`${person.name} (${person.role}) bilan chat ochildi`)
     },
     [conversations, handleSelectConversation, showToast, updateConversations]
   )
@@ -293,15 +300,20 @@ export default function ChatPage() {
                 }
           )
         )
-      }, 500)
+      }, 450)
       replyTimersRef.current.push(tDelivered)
 
       if (convSnapshot.type !== 'group' && convSnapshot.status !== 'online') {
         return
       }
 
+      const replyPreview = generateSmartReply(convSnapshot, sentText, senderId)
+
       const tTyping = window.setTimeout(() => {
-        setTypingMap((prev) => ({ ...prev, [convSnapshot.id]: true }))
+        setTypingMap((prev) => ({
+          ...prev,
+          [convSnapshot.id]: `${replyPreview.senderName.split(' ')[0]} (${replyPreview.senderRole}) yozmoqda...`,
+        }))
         updateConversations((items) =>
           items.map((c) =>
             c.id !== convSnapshot.id
@@ -314,21 +326,20 @@ export default function ChatPage() {
                 }
           )
         )
-      }, 1000)
+      }, 900)
       replyTimersRef.current.push(tTyping)
 
       const tReply = window.setTimeout(() => {
-        setTypingMap((prev) => ({ ...prev, [convSnapshot.id]: false }))
-        const reply = generateSmartReply(convSnapshot, sentText, senderId)
+        setTypingMap((prev) => ({ ...prev, [convSnapshot.id]: '' }))
         const replyMsg = {
           id: `m-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
           sender: 'them',
-          senderId: reply.senderId,
-          senderName: reply.senderName,
-          senderRole: reply.senderRole,
-          senderColor: reply.senderColor,
+          senderId: replyPreview.senderId,
+          senderName: replyPreview.senderName,
+          senderRole: replyPreview.senderRole,
+          senderColor: replyPreview.senderColor,
           type: 'text',
-          text: reply.text,
+          text: replyPreview.text,
           timestamp: Date.now(),
           status: 'read',
           reactions: {},
@@ -340,7 +351,7 @@ export default function ChatPage() {
               : { ...c, messages: [...c.messages, replyMsg] }
           )
         )
-      }, 2600)
+      }, 2400)
       replyTimersRef.current.push(tReply)
     },
     [updateConversations]
@@ -504,10 +515,10 @@ export default function ChatPage() {
       if (!target?.order) return
 
       const etaMap = {
-        COOKING: '20 daq',
-        ON_DELIVERY: '8 daq',
+        COOKING: 'Ertaga 08:00',
+        ON_DELIVERY: '25 daq',
         DELIVERED: 'Yetkazildi',
-        CANCELED: 'Qaytarilgan',
+        CANCELED: 'Bekor qilingan',
       }
 
       const statusMsg = {
@@ -518,7 +529,7 @@ export default function ChatPage() {
         senderRole: currentSender.role,
         senderColor: currentSender.avatarColor,
         type: 'order',
-        text: `${target.order.id} buyurtma holati yangilandi`,
+        text: `${target.order.id} holati yangilandi`,
         orderSnapshot: {
           id: target.order.id,
           summary: target.order.items.map((i) => `${i.qty}× ${i.name}`).join(', '),
@@ -563,10 +574,10 @@ export default function ChatPage() {
   )
 
   const handleCreateGroup = useCallback(
-    ({ name, description, memberIds, firstMessage }) => {
+    ({ name, description, memberIds, hasVendors, firstMessage }) => {
       const id = `group-${Date.now()}`
       const onlineCount = memberIds.filter(
-        (mId) => getStaffById(mId)?.status === 'online'
+        (mId) => getParticipantById(mId)?.status === 'online'
       ).length
 
       const newGroup = {
@@ -574,12 +585,13 @@ export default function ChatPage() {
         type: 'group',
         category: 'group',
         isStaff: true,
+        hasVendors,
         name,
         description,
         role: 'Guruh',
         status: 'online',
-        lastSeen: `${memberIds.length} ta xodim · ${onlineCount} onlayn`,
-        avatarColor: ['#00B074', '#2D9CDB'],
+        lastSeen: `${memberIds.length} a'zo · ${onlineCount} onlayn`,
+        avatarColor: hasVendors ? ['#F59E0B', '#EA580C'] : ['#00B074', '#0D9488'],
         memberIds,
         pinned: false,
         muted: false,
@@ -628,37 +640,82 @@ export default function ChatPage() {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-[#464255] dark:text-white">
+    <div className="flex h-[calc(100dvh-108px)] min-h-[560px] w-full min-w-0 max-w-full flex-col gap-3">
+      {/* Compact single-row page bar */}
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h1 className="text-xl font-extrabold tracking-tight text-[#464255] sm:text-2xl dark:text-white">
             Chat
           </h1>
-          <p className="mt-0.5 text-sm text-[#A3A3A3] dark:text-slate-400">
-            Xodimlar o'zaro muloqoti, guruhlar va mijozlar bilan chat
-          </p>
+          <span className="inline-flex items-center gap-1 rounded-lg bg-[#00B074]/12 px-2.5 py-1 text-[11.5px] font-bold text-[#00B074]">
+            <Users className="h-3.5 w-3.5" />
+            {STAFF_DIRECTORY.length} xodim
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-lg bg-orange-500/12 px-2.5 py-1 text-[11.5px] font-bold text-orange-600 dark:text-orange-300">
+            <Store className="h-3.5 w-3.5" />
+            {VENDORS_DIRECTORY.length} sotuvchi
+          </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-xl bg-[#00B074]/12 px-3 py-1.5 text-xs font-bold text-[#00B074]">
-            <Users className="h-3.5 w-3.5" />
-            {STAFF_DIRECTORY.length} ta xodim · {onlineStaffCount} onlayn
-          </span>
-
           {data?.isFallback && (
             <>
-              <StatusBadge tone="warning" label="Demo ma'lumot (JSON)" />
-              <Button variant="outline" size="sm" onClick={handleResetDemo}>
-                <RotateCcw className="h-3.5 w-3.5" />
-                Tiklash
-              </Button>
+              <label
+                title="Demo: qaysi xodim yoki sotuvchi nomidan yozishni tanlang"
+                className="inline-flex h-9 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-500 shadow-xs dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+              >
+                <UserCheck className="h-4 w-4 text-[#00B074]" />
+                <span className="hidden sm:inline">Kim nomidan:</span>
+                <select
+                  value={currentSender.id}
+                  onChange={(e) => {
+                    const id = Number(e.target.value)
+                    setSelectedSenderId(id)
+                    const next = getParticipantById(id)
+                    if (next) {
+                      showToast(
+                        `Endi ${next.name} (${next.role}) nomidan yozmoqdasiz`
+                      )
+                    }
+                  }}
+                  aria-label="Kim nomidan yozish"
+                  className="bg-transparent text-xs font-bold text-[#464255] outline-none cursor-pointer dark:text-white"
+                >
+                  <optgroup label="Xodimlar">
+                    {STAFF_DIRECTORY.map((s) => (
+                      <option key={s.id} value={s.id} className="text-slate-900">
+                        {s.name} — {s.role}
+                      </option>
+                    ))}
+                  </optgroup>
+                  <optgroup label="Sotuvchilar">
+                    {VENDORS_DIRECTORY.map((v) => (
+                      <option key={v.id} value={v.id} className="text-slate-900">
+                        {v.name} — Sotuvchi
+                      </option>
+                    ))}
+                  </optgroup>
+                </select>
+              </label>
+
+              <StatusBadge tone="warning" label="Demo" />
+
+              <button
+                type="button"
+                onClick={handleResetDemo}
+                title="Demo ma'lumotlarni tiklash"
+                aria-label="Tiklash"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-xs transition hover:border-[#00B074] hover:text-[#00B074] cursor-pointer dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+              >
+                <RotateCcw className="h-4 w-4" />
+              </button>
             </>
           )}
         </div>
       </div>
 
       {loading && (
-        <Card>
+        <Card className="flex flex-1 items-center justify-center">
           <LoadingState message="Suhbatlar yuklanmoqda..." />
         </Card>
       )}
@@ -678,7 +735,7 @@ export default function ChatPage() {
           <EmptyState
             icon={MessageSquare}
             title="Hozircha suhbatlar yo'q"
-            message="Xodimlar bilan birinchi suhbat yoki guruhni yarating."
+            message="Xodimlar yoki sotuvchilar bilan suhbat boshlang."
             action={
               canReply ? (
                 <Button
@@ -696,25 +753,25 @@ export default function ChatPage() {
 
       {!loading && !error && conversations.length > 0 && (
         <div
-          className={`relative grid h-[calc(100vh-195px)] min-h-[560px] overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_20px_rgba(0,0,0,0.03)] dark:border-slate-700/80 dark:bg-slate-800/95 ${
+          className={`relative grid min-h-0 w-full min-w-0 max-w-full flex-1 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_8px_30px_rgba(15,23,42,0.04)] dark:border-slate-700/80 dark:bg-slate-800/95 ${
             showInfoPanel
-              ? 'grid-cols-1 lg:grid-cols-[320px_minmax(0,1fr)] xl:grid-cols-[320px_minmax(0,1fr)_305px]'
-              : 'grid-cols-1 lg:grid-cols-[320px_minmax(0,1fr)]'
+              ? 'grid-cols-[minmax(0,1fr)] lg:grid-cols-[296px_minmax(0,1fr)] 2xl:grid-cols-[316px_minmax(0,1fr)_310px]'
+              : 'grid-cols-[minmax(0,1fr)] lg:grid-cols-[296px_minmax(0,1fr)] xl:grid-cols-[316px_minmax(0,1fr)]'
           }`}
         >
           {/* Left column */}
           <div
-            className={`min-h-0 ${
+            className={`min-h-0 min-w-0 overflow-hidden ${
               mobileView === 'chat' ? 'hidden lg:block' : 'block'
             }`}
           >
             <ConversationList
               conversations={filteredConversations}
-              staffDirectory={STAFF_DIRECTORY}
+              participants={ALL_PARTICIPANTS}
               currentSenderId={currentSender.id}
               activeId={effectiveActiveId}
               onSelect={handleSelectConversation}
-              onOpenStaffChat={handleOpenStaffChat}
+              onOpenDirectChat={handleOpenDirectChat}
               searchQuery={searchQuery}
               onSearchChange={setSearchQuery}
               filter={filter}
@@ -726,7 +783,7 @@ export default function ChatPage() {
             />
           </div>
 
-          {/* Center column */}
+          {/* Center column — spacious chat canvas */}
           <div
             className={`min-h-0 min-w-0 ${
               mobileView === 'list' ? 'hidden lg:flex' : 'flex'
@@ -735,14 +792,7 @@ export default function ChatPage() {
             <ChatWindow
               key={activeConversation?.id || 'none'}
               conversation={activeConversation}
-              staffDirectory={STAFF_DIRECTORY}
               currentSender={currentSender}
-              onChangeSender={(id) => {
-                setSelectedSenderId(id)
-                const next = getStaffById(id)
-                if (next) showToast(`Endi ${next.name} (${next.role}) nomidan yozmoqdasiz`)
-              }}
-              allowSenderSwitch={Boolean(data?.isFallback)}
               draft={
                 activeConversation
                   ? effectiveDrafts[activeConversation.id] || ''
@@ -758,6 +808,9 @@ export default function ChatPage() {
               isTyping={Boolean(
                 activeConversation && typingMap[activeConversation.id]
               )}
+              typingLabel={
+                activeConversation ? typingMap[activeConversation.id] || '' : ''
+              }
               onBackMobile={() => setMobileView('list')}
               showInfoPanel={showInfoPanel}
               onToggleInfoPanel={() => setShowInfoPanel((v) => !v)}
@@ -767,20 +820,20 @@ export default function ChatPage() {
             />
           </div>
 
-          {/* Right column */}
+          {/* Right column: drawer below 2xl, docked on 2xl */}
           {showInfoPanel && activeConversation && (
             <>
               <div
                 onClick={() => setShowInfoPanel(false)}
-                className="absolute inset-0 z-20 bg-slate-900/35 xl:hidden"
+                className="absolute inset-0 z-20 bg-slate-900/35 backdrop-blur-[1px] 2xl:hidden"
                 aria-hidden="true"
               />
-              <div className="min-h-0 absolute inset-y-0 right-0 z-30 w-[min(315px,92%)] shadow-2xl xl:static xl:z-auto xl:w-auto xl:shadow-none">
+              <div className="min-h-0 absolute inset-y-0 right-0 z-30 w-[min(320px,92%)] shadow-2xl 2xl:static 2xl:z-auto 2xl:w-auto 2xl:shadow-none">
                 <CustomerInfoPanel
                   conversation={activeConversation}
-                  staffDirectory={STAFF_DIRECTORY}
+                  participants={ALL_PARTICIPANTS}
                   currentSenderId={currentSender.id}
-                  onOpenStaffChat={handleOpenStaffChat}
+                  onOpenDirectChat={handleOpenDirectChat}
                   onClose={() => setShowInfoPanel(false)}
                   onTogglePin={handleTogglePin}
                   onToggleMute={handleToggleMute}
@@ -800,9 +853,10 @@ export default function ChatPage() {
       {newChatOpen && (
         <NewChatModal
           staffDirectory={STAFF_DIRECTORY}
+          vendorsDirectory={VENDORS_DIRECTORY}
           currentSenderId={currentSender.id}
           onClose={() => setNewChatOpen(false)}
-          onOpenStaffChat={handleOpenStaffChat}
+          onOpenDirectChat={handleOpenDirectChat}
           onCreateGroup={handleCreateGroup}
         />
       )}

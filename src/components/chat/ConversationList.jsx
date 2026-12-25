@@ -9,6 +9,7 @@ import {
   Plus,
   Search,
   ShoppingBag,
+  Store,
   Users,
   VolumeX,
 } from 'lucide-react'
@@ -17,41 +18,54 @@ import { Button, EmptyState, Field } from '../ui'
 import { formatListTime, getRoleBadgeClass } from './chatUtils'
 
 const FILTERS = [
-  { key: 'all', label: 'Barchasi' },
-  { key: 'staff', label: 'Xodimlar' },
-  { key: 'group', label: 'Guruh' },
-  { key: 'customer', label: 'Mijozlar' },
-  { key: 'pinned', label: 'Muhim' },
+  { key: 'all', label: 'Barchasi', title: 'Barcha suhbatlar' },
+  { key: 'staff', label: 'Xodim', title: 'Xodimlar' },
+  { key: 'vendor', label: 'Sotuvchi', title: 'Sotuvchilar' },
+  { key: 'group', label: 'Guruh', title: 'Guruhlar' },
+  { key: 'pinned', label: 'Muhim', title: 'Muhim suhbatlar' },
 ]
 
 export function ConversationAvatar({ conversation, size = 44 }) {
   const [c1, c2] = conversation.avatarColor || ['#00B074', '#0D9488']
   const isGroup = conversation.type === 'group'
+  const isVendor = Boolean(conversation.isVendor)
   const dotColor =
     conversation.status === 'online'
-      ? 'bg-[#00B074]'
+      ? 'bg-emerald-500'
       : conversation.status === 'away'
-        ? 'bg-[#F7C604]'
+        ? 'bg-amber-400'
         : 'bg-slate-400'
 
   return (
     <div
-      className="relative flex shrink-0 items-center justify-center rounded-full font-bold text-white shadow-sm select-none"
+      className="relative flex shrink-0 items-center justify-center rounded-2xl font-bold text-white shadow-sm select-none"
       style={{
         width: size,
         height: size,
-        fontSize: Math.round(size * 0.36),
+        fontSize: Math.round(size * 0.34),
         background: `linear-gradient(135deg, ${c1}, ${c2})`,
       }}
     >
       {isGroup ? (
-        <Users style={{ width: Math.round(size * 0.48), height: Math.round(size * 0.48) }} />
+        <Users
+          style={{
+            width: Math.round(size * 0.46),
+            height: Math.round(size * 0.46),
+          }}
+        />
+      ) : isVendor ? (
+        <Store
+          style={{
+            width: Math.round(size * 0.46),
+            height: Math.round(size * 0.46),
+          }}
+        />
       ) : (
         <span>{getInitials(conversation.name)}</span>
       )}
       {!isGroup && (
         <span
-          className={`absolute right-0 bottom-0 h-3 w-3 rounded-full border-2 border-white dark:border-slate-800 ${dotColor}`}
+          className={`absolute -right-0.5 -bottom-0.5 h-3 w-3 rounded-full border-2 border-white dark:border-slate-800 ${dotColor}`}
           title={conversation.status}
         />
       )}
@@ -81,7 +95,7 @@ function LastMessagePreview({ conversation, isTyping, currentSenderId }) {
   if (last.type === 'image') {
     return (
       <span className="inline-flex items-center gap-1 truncate">
-        <ImageIcon className="h-3.5 w-3.5 shrink-0" />
+        <ImageIcon className="h-3.5 w-3.5 shrink-0 opacity-80" />
         <span className="truncate">
           {prefix}
           {last.imageCaption || 'Rasm'}
@@ -92,7 +106,7 @@ function LastMessagePreview({ conversation, isTyping, currentSenderId }) {
   if (last.type === 'voice') {
     return (
       <span className="inline-flex items-center gap-1 truncate">
-        <Mic className="h-3.5 w-3.5 shrink-0" />
+        <Mic className="h-3.5 w-3.5 shrink-0 opacity-80" />
         <span className="truncate">
           {prefix}Ovozli xabar ({last.duration || '0:12'})
         </span>
@@ -102,7 +116,7 @@ function LastMessagePreview({ conversation, isTyping, currentSenderId }) {
   if (last.type === 'order') {
     return (
       <span className="inline-flex items-center gap-1 truncate">
-        <ShoppingBag className="h-3.5 w-3.5 shrink-0" />
+        <ShoppingBag className="h-3.5 w-3.5 shrink-0 opacity-80" />
         <span className="truncate">
           {prefix}Buyurtma {last.orderSnapshot?.id}
         </span>
@@ -112,7 +126,7 @@ function LastMessagePreview({ conversation, isTyping, currentSenderId }) {
   if (last.type === 'file') {
     return (
       <span className="inline-flex items-center gap-1 truncate">
-        <Paperclip className="h-3.5 w-3.5 shrink-0" />
+        <Paperclip className="h-3.5 w-3.5 shrink-0 opacity-80" />
         <span className="truncate">
           {prefix}
           {last.fileName || 'Fayl'}
@@ -130,11 +144,11 @@ function LastMessagePreview({ conversation, isTyping, currentSenderId }) {
 
 export default function ConversationList({
   conversations,
-  staffDirectory,
+  participants,
   currentSenderId,
   activeId,
   onSelect,
-  onOpenStaffChat,
+  onOpenDirectChat,
   searchQuery,
   onSearchChange,
   filter,
@@ -144,20 +158,21 @@ export default function ConversationList({
   totalUnread,
   canReply,
 }) {
-  const colleagues = staffDirectory.filter((s) => s.id !== currentSenderId)
+  const quickPeople = participants.filter((p) => p.id !== currentSenderId)
 
   return (
     <aside
-      className="flex h-full min-h-0 flex-col border-r border-slate-100 bg-white dark:border-slate-700/80 dark:bg-slate-800/95"
+      className="flex h-full min-h-0 w-full min-w-0 max-w-full flex-col overflow-hidden border-r border-slate-200/70 bg-white dark:border-slate-700/80 dark:bg-slate-800/95"
       aria-label="Suhbatlar ro'yxati"
     >
-      <div className="flex items-center justify-between gap-2 px-4 pt-4 pb-3">
+      {/* Top title & new button */}
+      <div className="flex shrink-0 items-center justify-between gap-2 px-4 pt-3.5 pb-2.5">
         <div className="flex items-center gap-2">
-          <h2 className="text-lg font-bold text-[#464255] dark:text-white">
+          <h2 className="text-[17px] font-extrabold tracking-tight text-[#464255] dark:text-white">
             Suhbatlar
           </h2>
           {totalUnread > 0 && (
-            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#00B074] px-1.5 text-[11px] font-bold text-white">
+            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#00B074] px-1.5 text-[11px] font-bold text-white shadow-xs">
               {totalUnread}
             </span>
           )}
@@ -167,78 +182,76 @@ export default function ConversationList({
           <button
             type="button"
             onClick={onOpenNewChat}
-            title="Yangi xodim suhbati yoki guruh yaratish"
+            title="Yangi suhbat yoki guruh"
             aria-label="Yangi suhbat yoki guruh"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#00B074] text-white shadow-sm shadow-[#00B074]/25 transition hover:bg-[#009662] cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#00B074] text-white shadow-sm shadow-[#00B074]/25 transition hover:bg-[#009662] cursor-pointer"
           >
-            <Plus className="h-4 w-4" strokeWidth={2.5} />
+            <Plus className="h-4 w-4" strokeWidth={2.6} />
           </button>
         )}
       </div>
 
-      <div className="px-4 pb-3">
+      {/* Search */}
+      <div className="shrink-0 px-3.5 pb-2.5">
         <Field
           icon={Search}
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Xodim, guruh, mijoz..."
+          placeholder="Xodim, sotuvchi, guruh..."
           aria-label="Suhbatlarni qidirish"
         />
       </div>
 
-      {/* Xodimlar quick horizontal strip */}
-      <div className="border-b border-slate-100 px-3 pb-3 dark:border-slate-700/80">
-        <div className="mb-2 flex items-center justify-between px-1">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#A3A3A3]">
-            Xodimlar
-          </span>
-          <span className="text-[11px] font-semibold text-[#00B074]">
-            {colleagues.filter((s) => s.status === 'online').length} onlayn
-          </span>
-        </div>
-        <div className="flex gap-2 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {colleagues.map((staff) => {
-            const [c1, c2] = staff.avatarColor
+      {/* Compact avatar quick-start row with subtle fade edge */}
+      <div className="relative shrink-0 border-b border-slate-100 px-3.5 pb-2.5 dark:border-slate-700/70">
+        <div className="flex gap-2 overflow-x-auto pr-5 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {quickPeople.map((person) => {
+            const [c1, c2] = person.avatarColor
             return (
               <button
-                key={staff.id}
+                key={person.id}
                 type="button"
-                onClick={() => onOpenStaffChat(staff)}
-                title={`${staff.name} (${staff.role}) bilan yozishish`}
-                className="group flex w-14 shrink-0 flex-col items-center gap-1 rounded-xl p-1 text-center transition hover:bg-slate-50 cursor-pointer dark:hover:bg-slate-700/50"
+                onClick={() => onOpenDirectChat(person)}
+                title={`${person.name} (${person.role})`}
+                className="group flex w-11 shrink-0 flex-col items-center gap-1 cursor-pointer"
               >
                 <div
-                  className="relative flex h-10 w-10 items-center justify-center rounded-full text-xs font-bold text-white shadow-xs transition group-hover:scale-105"
+                  className="relative flex h-9 w-9 items-center justify-center rounded-xl text-[11px] font-bold text-white shadow-xs transition group-hover:-translate-y-0.5 group-hover:shadow-md"
                   style={{
                     background: `linear-gradient(135deg, ${c1}, ${c2})`,
                   }}
                 >
-                  {getInitials(staff.name)}
+                  {person.isVendor ? (
+                    <Store className="h-4 w-4" />
+                  ) : (
+                    getInitials(person.name)
+                  )}
                   <span
-                    className={`absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full border-2 border-white dark:border-slate-800 ${
-                      staff.status === 'online'
-                        ? 'bg-[#00B074]'
-                        : staff.status === 'away'
-                          ? 'bg-[#F7C604]'
+                    className={`absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 border-white dark:border-slate-800 ${
+                      person.status === 'online'
+                        ? 'bg-emerald-500'
+                        : person.status === 'away'
+                          ? 'bg-amber-400'
                           : 'bg-slate-400'
                     }`}
                   />
                 </div>
-                <span className="w-full truncate text-[10.5px] font-semibold text-[#464255] dark:text-slate-200">
-                  {staff.name.split(' ')[0]}
-                </span>
-                <span className="w-full truncate text-[9.5px] leading-none text-[#A3A3A3]">
-                  {staff.role}
+                <span className="w-full truncate text-center text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+                  {person.name.split(' ')[0]}
                 </span>
               </button>
             )
           })}
         </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 right-0 bottom-2.5 w-8 bg-gradient-to-l from-white to-transparent dark:from-slate-800"
+        />
       </div>
 
-      {/* Filter tabs */}
+      {/* 5 crisp filter tabs fitting 1 row cleanly even at 375px */}
       <div
-        className="flex items-center justify-between gap-0.5 overflow-x-auto border-b border-slate-100 px-2.5 py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden dark:border-slate-700/80"
+        className="flex shrink-0 items-center justify-between gap-1 border-b border-slate-100 px-2 py-2 dark:border-slate-700/70"
         role="tablist"
         aria-label="Suhbat filtrlari"
       >
@@ -249,11 +262,12 @@ export default function ConversationList({
               key={tab.key}
               type="button"
               role="tab"
+              title={tab.title}
               aria-selected={isActive}
               onClick={() => onFilterChange(tab.key)}
-              className={`shrink-0 rounded-full px-2.5 py-1 text-[11.5px] font-semibold transition cursor-pointer ${
+              className={`min-w-0 flex-1 rounded-lg px-1 py-1.5 text-center text-[11px] font-semibold whitespace-nowrap transition cursor-pointer sm:text-[11.5px] ${
                 isActive
-                  ? 'bg-[#00B074]/12 text-[#00B074] dark:bg-[#00B074]/20'
+                  ? 'bg-[#00B074] text-white shadow-xs'
                   : 'text-slate-500 hover:bg-slate-100 hover:text-[#464255] dark:text-slate-400 dark:hover:bg-slate-700/60 dark:hover:text-slate-200'
               }`}
             >
@@ -263,8 +277,8 @@ export default function ConversationList({
         })}
       </div>
 
-      {/* Conversations */}
-      <div className="flex-1 space-y-1 overflow-y-auto p-2">
+      {/* List */}
+      <div className="min-w-0 flex-1 space-y-1 overflow-y-auto p-2 [scrollbar-width:thin] [scrollbar-color:rgba(148,163,184,0.45)_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300/70 dark:[&::-webkit-scrollbar-thumb]:bg-slate-600/70">
         {conversations.length === 0 ? (
           <EmptyState
             icon={MessageSquare}
@@ -279,7 +293,7 @@ export default function ConversationList({
                   onFilterChange('all')
                 }}
               >
-                Filtrlarni tozalash
+                Tozalash
               </Button>
             }
           />
@@ -299,9 +313,9 @@ export default function ConversationList({
                 key={conv.id}
                 type="button"
                 onClick={() => onSelect(conv.id)}
-                className={`relative flex w-full items-start gap-3 rounded-xl px-2.5 py-2.5 text-left transition cursor-pointer ${
+                className={`relative flex w-full min-w-0 max-w-full items-center gap-3 overflow-hidden rounded-xl px-2.5 py-2.5 text-left transition cursor-pointer ${
                   isActive
-                    ? 'bg-[#00B074]/10 ring-1 ring-[#00B074]/25 dark:bg-[#00B074]/15'
+                    ? 'bg-[#00B074]/10 ring-1 ring-[#00B074]/25 dark:bg-[#00B074]/18'
                     : 'hover:bg-slate-50 dark:hover:bg-slate-700/40'
                 }`}
               >
@@ -309,18 +323,18 @@ export default function ConversationList({
                   <span className="absolute top-3 bottom-3 left-0 w-1 rounded-r-full bg-[#00B074]" />
                 )}
 
-                <ConversationAvatar conversation={conv} size={44} />
+                <ConversationAvatar conversation={conv} size={42} />
 
-                <div className="min-w-0 flex-1 space-y-1">
+                <div className="min-w-0 flex-1 space-y-0.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="truncate text-sm font-bold text-[#464255] dark:text-slate-100">
+                    <span className="truncate text-[13.5px] font-bold text-[#464255] dark:text-slate-100">
                       {conv.name}
                     </span>
                     <span
-                      className={`shrink-0 text-[11px] font-medium ${
+                      className={`shrink-0 text-[10.5px] ${
                         conv.unreadCount > 0
                           ? 'font-bold text-[#00B074]'
-                          : 'text-[#A3A3A3] dark:text-slate-400'
+                          : 'font-medium text-[#A3A3A3] dark:text-slate-400'
                       }`}
                     >
                       {lastMsg ? formatListTime(lastMsg.timestamp) : ''}
@@ -329,32 +343,26 @@ export default function ConversationList({
 
                   <div className="flex items-center gap-1.5">
                     <span
-                      className={`inline-flex rounded-full px-1.5 py-0.5 text-[10px] font-semibold leading-none ${getRoleBadgeClass(conv.role)}`}
+                      className={`inline-flex rounded-md px-1.5 py-[2px] text-[9.5px] font-bold leading-none ${getRoleBadgeClass(conv.role)}`}
                     >
                       {conv.role}
                     </span>
                     {conv.type === 'group' ? (
-                      <span className="text-[11px] font-medium text-[#A3A3A3] dark:text-slate-400">
+                      <span className="truncate text-[10.5px] font-medium text-[#A3A3A3] dark:text-slate-400">
                         {conv.memberIds?.length || 0} a'zo
                       </span>
-                    ) : conv.order?.id ? (
-                      <span className="text-[11px] font-semibold text-[#A3A3A3] dark:text-slate-400">
-                        {conv.order.id}
-                      </span>
                     ) : conv.department ? (
-                      <span className="truncate text-[11px] font-medium text-[#A3A3A3] dark:text-slate-400">
+                      <span className="truncate text-[10.5px] font-medium text-[#A3A3A3] dark:text-slate-400">
                         {conv.department}
                       </span>
                     ) : null}
-                    <div className="ml-auto flex items-center gap-1">
+                    <div className="ml-auto flex shrink-0 items-center gap-1">
                       {conv.pinned && <Pin className="h-3 w-3 text-[#00B074]" />}
-                      {conv.muted && (
-                        <VolumeX className="h-3 w-3 text-[#A3A3A3]" />
-                      )}
+                      {conv.muted && <VolumeX className="h-3 w-3 text-[#A3A3A3]" />}
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center justify-between gap-2 pt-0.5">
                     <span
                       className={`min-w-0 flex-1 truncate text-xs ${
                         conv.unreadCount > 0
@@ -370,7 +378,7 @@ export default function ConversationList({
                     </span>
 
                     {conv.unreadCount > 0 ? (
-                      <span className="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#00B074] px-1.5 text-[10px] font-bold text-white">
+                      <span className="inline-flex h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded-full bg-[#00B074] px-1 text-[10px] font-bold text-white">
                         {conv.unreadCount}
                       </span>
                     ) : lastIsMine ? (
