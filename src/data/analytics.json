@@ -1,0 +1,83 @@
+{
+  "week": {
+    "ordersDelta": 12.4,
+    "revenueDelta": 15.8,
+    "avgCheckDelta": 3.1,
+    "series": [
+      { "label": "Dush", "fullLabel": "Dushanba", "orders": 142, "canceled": 8, "revenue": 11850000 },
+      { "label": "Sesh", "fullLabel": "Seshanba", "orders": 158, "canceled": 6, "revenue": 13120000 },
+      { "label": "Chor", "fullLabel": "Chorshanba", "orders": 171, "canceled": 9, "revenue": 14480000 },
+      { "label": "Pay", "fullLabel": "Payshanba", "orders": 164, "canceled": 5, "revenue": 13960000 },
+      { "label": "Juma", "fullLabel": "Juma", "orders": 228, "canceled": 11, "revenue": 19840000 },
+      { "label": "Shan", "fullLabel": "Shanba", "orders": 264, "canceled": 12, "revenue": 23450000 },
+      { "label": "Yak", "fullLabel": "Yakshanba", "orders": 249, "canceled": 10, "revenue": 21920000 }
+    ],
+    "topDishes": [
+      { "id": 1, "name": "To'y oshi (Palov)", "category": "Milliy taomlar", "orders": 318, "revenue": 15264000, "rating": 4.9, "growth": 18.2, "isTrending": true, "isFavorite": true },
+      { "id": 2, "name": "Mol go'shti shashlik", "category": "Kabob va grill", "orders": 274, "revenue": 12330000, "rating": 4.8, "growth": 14.5, "isTrending": true, "isFavorite": true },
+      { "id": 3, "name": "Uyg'ur lag'mon", "category": "Milliy taomlar", "orders": 229, "revenue": 10305000, "rating": 4.7, "growth": 9.8, "isTrending": false, "isFavorite": true },
+      { "id": 4, "name": "Tandirdan somsa", "category": "Milliy taomlar", "orders": 215, "revenue": 3225000, "rating": 4.8, "growth": 21.4, "isTrending": true, "isFavorite": false },
+      { "id": 5, "name": "Qozon kabob", "category": "Kabob va grill", "orders": 176, "revenue": 11440000, "rating": 4.9, "growth": 11.2, "isTrending": false, "isFavorite": true },
+      { "id": 6, "name": "Klassik lavash", "category": "Fast-food", "orders": 164, "revenue": 5740000, "rating": 4.6, "growth": -2.4, "isTrending": false, "isFavorite": false },
+      { "id": 7, "name": "Manti (qovoq/go'sht)", "category": "Milliy taomlar", "orders": 149, "revenue": 6705000, "rating": 4.7, "growth": 6.3, "isTrending": false, "isFavorite": true },
+      { "id": 8, "name": "Ko'k choy (limonli)", "category": "Ichimliklar", "orders": 304, "revenue": 3040000, "rating": 4.8, "growth": 12.1, "isTrending": false, "isFavorite": true },
+      { "id": 9, "name": "Asal torti (Medovik)", "category": "Shirinliklar", "orders": 96, "revenue": 2880000, "rating": 4.9, "growth": 19.7, "isTrending": true, "isFavorite": true }
+    ]
+  },
+  "month": {
+    "ordersDelta": 9.2,
+    "revenueDelta": 13.6,
+    "avgCheckDelta": 4.0,
+    "series": [
+      { "label": "1-haf", "fullLabel": "1-hafta", "orders": 1120, "canceled": 54, "revenue": 94200000 },
+      { "label": "2-haf", "fullLabel": "2-hafta", "orders": 1195, "canceled": 48, "revenue": 101800000 },
+      { "label": "3-haf", "fullLabel": "3-hafta", "orders": 1160, "canceled": 51, "revenue": 98400000 },
+      { "label": "4-haf", "fullLabel": "4-hafta", "orders": 1284, "canceled": 46, "revenue": 110600000 },
+      { "label": "5-haf", "fullLabel": "5-hafta", "orders": 1312, "canceled": 59, "revenue": 113900000 },
+      { "label": "6-haf", "fullLabel": "6-hafta", "orders": 1396, "canceled": 52, "revenue": 122400000 },
+      { "label": "7-haf", "fullLabel": "7-hafta", "orders": 1348, "canceled": 47, "revenue": 119100000 },
+      { "label": "8-haf", "fullLabel": "8-hafta", "orders": 1472, "canceled": 44, "revenue": 131850000 }
+    ],
+    "topDishes": [
+      { "id": 1, "name": "To'y oshi (Palov)", "category": "Milliy taomlar", "orders": 2380, "revenue": 114240000, "rating": 4.9, "growth": 15.6, "isTrending": true, "isFavorite": true },
+      { "id": 2, "name": "Mol go'shti shashlik", "category": "Kabob va grill", "orders": 2015, "revenue": 90675000, "rating": 4.8, "growth": 12.1, "isTrending": true, "isFavorite": true },
+      { "id": 3, "name": "Qozon kabob", "category": "Kabob va grill", "orders": 1420, "revenue": 92300000, "rating": 4.9, "growth": 10.4, "isTrending": false, "isFavorite": true },
+      { "id": 4, "name": "Uyg'ur lag'mon", "category": "Milliy taomlar", "orders": 1690, "revenue": 76050000, "rating": 4.7, "growth": 7.5, "isTrending": false, "isFavorite": true },
+      { "id": 5, "name": "Tandirdan somsa", "category": "Milliy taomlar", "orders": 1610, "revenue": 24150000, "rating": 4.8, "growth": 16.8, "isTrending": true, "isFavorite": false },
+      { "id": 6, "name": "Klassik lavash", "category": "Fast-food", "orders": 1295, "revenue": 45325000, "rating": 4.6, "growth": 1.9, "isTrending": false, "isFavorite": false },
+      { "id": 7, "name": "Manti (qovoq/go'sht)", "category": "Milliy taomlar", "orders": 1118, "revenue": 50310000, "rating": 4.7, "growth": 5.2, "isTrending": false, "isFavorite": true },
+      { "id": 8, "name": "Ko'k choy (limonli)", "category": "Ichimliklar", "orders": 2210, "revenue": 22100000, "rating": 4.8, "growth": 8.7, "isTrending": false, "isFavorite": true },
+      { "id": 9, "name": "Asal torti (Medovik)", "category": "Shirinliklar", "orders": 742, "revenue": 22260000, "rating": 4.9, "growth": 17.4, "isTrending": true, "isFavorite": true }
+    ]
+  },
+  "year": {
+    "ordersDelta": 24.5,
+    "revenueDelta": 31.2,
+    "avgCheckDelta": 5.4,
+    "series": [
+      { "label": "Yan", "fullLabel": "Yanvar", "orders": 4120, "canceled": 195, "revenue": 342000000 },
+      { "label": "Fev", "fullLabel": "Fevral", "orders": 3980, "canceled": 174, "revenue": 334500000 },
+      { "label": "Mar", "fullLabel": "Mart", "orders": 4690, "canceled": 202, "revenue": 398200000 },
+      { "label": "Apr", "fullLabel": "Aprel", "orders": 4850, "canceled": 186, "revenue": 416800000 },
+      { "label": "May", "fullLabel": "May", "orders": 5210, "canceled": 198, "revenue": 452400000 },
+      { "label": "Iyun", "fullLabel": "Iyun", "orders": 5430, "canceled": 211, "revenue": 478100000 },
+      { "label": "Iyul", "fullLabel": "Iyul", "orders": 5190, "canceled": 190, "revenue": 459600000 },
+      { "label": "Avg", "fullLabel": "Avgust", "orders": 5640, "canceled": 205, "revenue": 504300000 },
+      { "label": "Sen", "fullLabel": "Sentabr", "orders": 5820, "canceled": 189, "revenue": 526900000 },
+      { "label": "Okt", "fullLabel": "Oktabr", "orders": 6040, "canceled": 196, "revenue": 548200000 },
+      { "label": "Noy", "fullLabel": "Noyabr", "orders": 6280, "canceled": 208, "revenue": 575600000 },
+      { "label": "Dek", "fullLabel": "Dekabr", "orders": 6790, "canceled": 221, "revenue": 634800000 }
+    ],
+    "topDishes": [
+      { "id": 1, "name": "To'y oshi (Palov)", "category": "Milliy taomlar", "orders": 14820, "revenue": 711360000, "rating": 4.9, "growth": 28.4, "isTrending": true, "isFavorite": true },
+      { "id": 2, "name": "Mol go'shti shashlik", "category": "Kabob va grill", "orders": 12450, "revenue": 560250000, "rating": 4.8, "growth": 22.7, "isTrending": true, "isFavorite": true },
+      { "id": 3, "name": "Qozon kabob", "category": "Kabob va grill", "orders": 8910, "revenue": 579150000, "rating": 4.9, "growth": 19.3, "isTrending": false, "isFavorite": true },
+      { "id": 4, "name": "Uyg'ur lag'mon", "category": "Milliy taomlar", "orders": 10340, "revenue": 465300000, "rating": 4.7, "growth": 16.5, "isTrending": false, "isFavorite": true },
+      { "id": 5, "name": "Tandirdan somsa", "category": "Milliy taomlar", "orders": 9820, "revenue": 147300000, "rating": 4.8, "growth": 31.2, "isTrending": true, "isFavorite": false },
+      { "id": 6, "name": "Klassik lavash", "category": "Fast-food", "orders": 7640, "revenue": 267400000, "rating": 4.6, "growth": 8.4, "isTrending": false, "isFavorite": false },
+      { "id": 7, "name": "Manti (qovoq/go'sht)", "category": "Milliy taomlar", "orders": 6920, "revenue": 311400000, "rating": 4.7, "growth": 14.1, "isTrending": false, "isFavorite": true },
+      { "id": 8, "name": "Ko'k choy (limonli)", "category": "Ichimliklar", "orders": 13980, "revenue": 139800000, "rating": 4.8, "growth": 20.8, "isTrending": false, "isFavorite": true },
+      { "id": 9, "name": "Asal torti (Medovik)", "category": "Shirinliklar", "orders": 4680, "revenue": 140400000, "rating": 4.9, "growth": 34.5, "isTrending": true, "isFavorite": true }
+    ]
+  }
+}
