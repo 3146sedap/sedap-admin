@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
   CheckCircle2,
   Plus,
@@ -23,7 +23,7 @@ import {
 } from '../components/ui'
 import FoodCard from '../components/foods/FoodCard'
 import FoodComparisonChart from '../components/foods/FoodComparisonChart'
-import fallbackFoodsData from '../data/foods.json'
+import { getDemoFoodsData, saveDemoFoods } from '../lib/foodsStore'
 import { useApi } from '../hooks/useApi'
 import { ApiError, api } from '../lib/api'
 import { formatCurrency } from '../lib/format'
@@ -69,24 +69,33 @@ function normalizeFoodsPayload(foodsRes, categoriesRes) {
 }
 
 export default function FoodsPage() {
+  const location = useLocation()
+  const navigate = useNavigate()
   const [searchQuery, setSearchQuery] = useState('')
   const [categoryFilter, setCategoryFilter] = useState('all')
   const [availabilityFilter, setAvailabilityFilter] = useState('all')
-  const [sortBy, setSortBy] = useState('popular')
+  const [sortBy, setSortBy] = useState('newest')
   const [currentPage, setCurrentPage] = useState(1)
   const [compareIds, setCompareIds] = useState([])
   const [duplicatingId, setDuplicatingId] = useState(null)
   const [togglingId, setTogglingId] = useState(null)
-  const [notice, setNotice] = useState(null)
+  const [notice, setNotice] = useState(() =>
+    location.state?.notice
+      ? { type: 'success', message: location.state.notice }
+      : null
+  )
   const noticeTimerRef = useRef(null)
 
   useEffect(() => {
+    if (location.state?.notice) {
+      navigate(location.pathname, { replace: true, state: {} })
+    }
     return () => {
       if (noticeTimerRef.current) {
         clearTimeout(noticeTimerRef.current)
       }
     }
-  }, [])
+  }, [location.pathname, location.state?.notice, navigate])
 
   const { data, loading, error, refetch, setData } = useApi(async () => {
     try {
@@ -101,10 +110,11 @@ export default function FoodsPage() {
       }
     } catch (err) {
       if (err instanceof ApiError) throw err
-      // Backend hali ishga tushirilmagan bo'lsa, vaqtinchalik JSON dan foydalanamiz
+      // Backend hali ishga tushirilmagan bo'lsa, vaqtinchalik JSON + localStorage dan foydalanamiz
+      const demo = getDemoFoodsData()
       return {
-        foods: fallbackFoodsData.foods,
-        categories: fallbackFoodsData.categories,
+        foods: demo.foods,
+        categories: demo.categories,
         isFallback: true,
       }
     }
@@ -159,6 +169,9 @@ export default function FoodsPage() {
       return true
     })
 
+    if (sortBy === 'newest') {
+      return list
+    }
     return [...list].sort((a, b) => {
       if (sortBy === 'price_asc') return Number(a.price) - Number(b.price)
       if (sortBy === 'price_desc') return Number(b.price) - Number(a.price)
@@ -190,13 +203,13 @@ export default function FoodsPage() {
     searchQuery.trim() !== '' ||
     categoryFilter !== 'all' ||
     availabilityFilter !== 'all' ||
-    sortBy !== 'popular'
+    sortBy !== 'newest'
 
   const resetFilters = () => {
     setSearchQuery('')
     setCategoryFilter('all')
     setAvailabilityFilter('all')
-    setSortBy('popular')
+    setSortBy('newest')
     setCurrentPage(1)
   }
 
@@ -261,10 +274,14 @@ export default function FoodsPage() {
             weekly: [],
           },
         }
-        setData((prev) => ({
-          ...prev,
-          foods: [cloned, ...(prev?.foods || [])],
-        }))
+        setData((prev) => {
+          const nextFoods = [cloned, ...(prev?.foods || [])]
+          saveDemoFoods(nextFoods)
+          return {
+            ...prev,
+            foods: nextFoods,
+          }
+        })
       }
       setCurrentPage(1)
       showNotice('success', `“${food.name}” muvaffaqiyatli nusxalandi.`)
@@ -287,14 +304,20 @@ export default function FoodsPage() {
         await new Promise((r) => setTimeout(r, 200))
       }
 
-      setData((prev) => ({
-        ...prev,
-        foods: (prev?.foods || []).map((item) =>
+      setData((prev) => {
+        const nextFoods = (prev?.foods || []).map((item) =>
           String(item.id) === String(food.id)
             ? { ...item, isAvailable: nextAvailable }
             : item
-        ),
-      }))
+        )
+        if (prev?.isFallback) {
+          saveDemoFoods(nextFoods)
+        }
+        return {
+          ...prev,
+          foods: nextFoods,
+        }
+      })
       showNotice(
         'success',
         `“${food.name}” holati: ${nextAvailable ? 'Mavjud' : 'Tugagan'}.`
@@ -525,6 +548,7 @@ export default function FoodsPage() {
                     }}
                     className="h-[42px] w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-sm text-[#464255] focus:border-[#00B074] focus:outline-none focus:ring-2 focus:ring-[#00B074]/20 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100"
                   >
+                    <option value="newest">Yangi qo‘shilgan</option>
                     <option value="popular">Eng ommabop</option>
                     <option value="rating">Yuqori reyting</option>
                     <option value="price_asc">Avval arzonlari</option>
