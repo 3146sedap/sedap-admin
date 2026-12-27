@@ -187,7 +187,7 @@
         "group": "food"
       },
       "price": 32000,
-      "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80",
+      "imageUrl": "https://images.pexels.com/photos/8104900/pexels-photo-8104900.jpeg?auto=compress&cs=tinysrgb&w=600",
       "servings": 1,
       "cookMinutes": 20,
       "isAvailable": true,
@@ -700,7 +700,7 @@
         "group": "food"
       },
       "price": 48000,
-      "imageUrl": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=600&q=80",
+      "imageUrl": "https://images.pexels.com/photos/9738983/pexels-photo-9738983.jpeg?auto=compress&cs=tinysrgb&w=600",
       "servings": 1,
       "cookMinutes": 35,
       "isAvailable": true,
@@ -773,7 +773,7 @@
         "group": "food"
       },
       "price": 50000,
-      "imageUrl": "https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80",
+      "imageUrl": "https://images.pexels.com/photos/35287414/pexels-photo-35287414/free-photo-of-delicious-indian-biriyani-in-white-bowl-on-yellow.jpeg?auto=compress&cs=tinysrgb&w=600",
       "servings": 1,
       "cookMinutes": 35,
       "isAvailable": true,
@@ -846,7 +846,7 @@
         "group": "food"
       },
       "price": 36000,
-      "imageUrl": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&q=80",
       "servings": 1,
       "cookMinutes": 25,
       "isAvailable": true,
@@ -919,7 +919,7 @@
         "group": "food"
       },
       "price": 38000,
-      "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1578552606388-a0f1d618a9dd?w=600&q=80",
       "servings": 1,
       "cookMinutes": 22,
       "isAvailable": true,
@@ -992,7 +992,7 @@
         "group": "food"
       },
       "price": 34000,
-      "imageUrl": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=600&q=80",
       "servings": 1,
       "cookMinutes": 30,
       "isAvailable": true,
@@ -1065,7 +1065,7 @@
         "group": "food"
       },
       "price": 28000,
-      "imageUrl": "https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=600&q=80",
       "servings": 1,
       "cookMinutes": 28,
       "isAvailable": true,
@@ -1138,7 +1138,7 @@
         "group": "food"
       },
       "price": 14000,
-      "imageUrl": "https://images.unsplash.com/photo-1529042410759-befb1204b468?w=600&q=80",
+      "imageUrl": "https://images.pexels.com/photos/37153389/pexels-photo-37153389/free-photo-of-crispy-fried-samosas-on-white-paper-towel.jpeg?auto=compress&cs=tinysrgb&w=600",
       "servings": 1,
       "cookMinutes": 20,
       "isAvailable": true,
@@ -1211,7 +1211,7 @@
         "group": "food"
       },
       "price": 13000,
-      "imageUrl": "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=600&q=80",
+      "imageUrl": "https://images.pexels.com/photos/29037265/pexels-photo-29037265/free-photo-of-freshly-fried-samosas-in-stainless-colander.jpeg?auto=compress&cs=tinysrgb&w=600",
       "servings": 1,
       "cookMinutes": 18,
       "isAvailable": true,
@@ -1283,7 +1283,7 @@
         "group": "food"
       },
       "price": 28000,
-      "imageUrl": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1645066804237-08145dd196e9?w=600&q=80",
       "servings": 1,
       "cookMinutes": 30,
       "isAvailable": true,
@@ -1356,7 +1356,7 @@
         "group": "food"
       },
       "price": 35000,
-      "imageUrl": "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1572171579626-e79450374587?w=600&q=80",
       "servings": 1,
       "cookMinutes": 45,
       "isAvailable": true,
@@ -1429,7 +1429,7 @@
         "group": "food"
       },
       "price": 42000,
-      "imageUrl": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80",
       "servings": 1,
       "cookMinutes": 20,
       "isAvailable": true,
@@ -1502,7 +1502,7 @@
         "group": "food"
       },
       "price": 36000,
-      "imageUrl": "https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&q=80",
       "servings": 1,
       "cookMinutes": 25,
       "isAvailable": true,
@@ -1574,7 +1574,7 @@
         "group": "food"
       },
       "price": 32000,
-      "imageUrl": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?w=600&q=80",
       "servings": 1,
       "cookMinutes": 25,
       "isAvailable": false,
@@ -1646,7 +1646,7 @@
         "group": "food"
       },
       "price": 30000,
-      "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?w=600&q=80",
       "servings": 1,
       "cookMinutes": 20,
       "isAvailable": true,
@@ -1719,7 +1719,7 @@
         "group": "food"
       },
       "price": 55000,
-      "imageUrl": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600&q=80",
       "servings": 1,
       "cookMinutes": 35,
       "isAvailable": true,
@@ -1792,7 +1792,7 @@
         "group": "food"
       },
       "price": 40000,
-      "imageUrl": "https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600&q=80",
       "servings": 1,
       "cookMinutes": 45,
       "isAvailable": true,
@@ -1865,7 +1865,7 @@
         "group": "food"
       },
       "price": 27000,
-      "imageUrl": "https://images.unsplash.com/photo-1529042410759-befb1204b468?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80",
       "servings": 1,
       "cookMinutes": 30,
       "isAvailable": true,
@@ -1938,7 +1938,7 @@
         "group": "food"
       },
       "price": 62000,
-      "imageUrl": "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80",
       "servings": 1,
       "cookMinutes": 30,
       "isAvailable": true,
@@ -2010,7 +2010,7 @@
         "group": "food"
       },
       "price": 29000,
-      "imageUrl": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=600&q=80",
       "servings": 1,
       "cookMinutes": 25,
       "isAvailable": true,
@@ -2082,7 +2082,7 @@
         "group": "food"
       },
       "price": 16000,
-      "imageUrl": "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600&q=80",
+      "imageUrl": "https://images.pexels.com/photos/29037265/pexels-photo-29037265/free-photo-of-freshly-fried-samosas-in-stainless-colander.jpeg?auto=compress&cs=tinysrgb&w=600",
       "servings": 1,
       "cookMinutes": 18,
       "isAvailable": true,
@@ -2154,7 +2154,7 @@
         "group": "food"
       },
       "price": 76000,
-      "imageUrl": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80",
       "servings": 2,
       "cookMinutes": 16,
       "isAvailable": true,
@@ -2226,7 +2226,7 @@
         "group": "food"
       },
       "price": 82000,
-      "imageUrl": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1593504049359-74330189a345?w=600&q=80",
       "servings": 2,
       "cookMinutes": 16,
       "isAvailable": true,
@@ -2298,7 +2298,7 @@
         "group": "food"
       },
       "price": 78000,
-      "imageUrl": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80",
       "servings": 2,
       "cookMinutes": 17,
       "isAvailable": true,
@@ -2442,7 +2442,7 @@
         "group": "food"
       },
       "price": 38000,
-      "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=600&q=80",
       "servings": 1,
       "cookMinutes": 12,
       "isAvailable": true,
@@ -2514,7 +2514,7 @@
         "group": "food"
       },
       "price": 34000,
-      "imageUrl": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&q=80",
       "servings": 1,
       "cookMinutes": 12,
       "isAvailable": true,
@@ -2586,7 +2586,7 @@
         "group": "food"
       },
       "price": 56000,
-      "imageUrl": "https://images.unsplash.com/photo-1562967914-608f82629710?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1637370988123-41bd9a6bcd48?w=600&q=80",
       "servings": 1,
       "cookMinutes": 15,
       "isAvailable": false,
@@ -2658,7 +2658,7 @@
         "group": "food"
       },
       "price": 39000,
-      "imageUrl": "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&q=80",
       "servings": 1,
       "cookMinutes": 13,
       "isAvailable": true,
@@ -2730,7 +2730,7 @@
         "group": "food"
       },
       "price": 34000,
-      "imageUrl": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600&q=80",
       "servings": 1,
       "cookMinutes": 10,
       "isAvailable": true,
@@ -2802,7 +2802,7 @@
         "group": "food"
       },
       "price": 30000,
-      "imageUrl": "https://images.unsplash.com/photo-1619740455993-9e612b1af08a?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600&q=80",
       "servings": 1,
       "cookMinutes": 10,
       "isAvailable": true,
@@ -2874,7 +2874,7 @@
         "group": "food"
       },
       "price": 38000,
-      "imageUrl": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600&q=80",
       "servings": 1,
       "cookMinutes": 11,
       "isAvailable": true,
@@ -2946,7 +2946,7 @@
         "group": "food"
       },
       "price": 32000,
-      "imageUrl": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600&q=80",
       "servings": 1,
       "cookMinutes": 10,
       "isAvailable": true,
@@ -3018,7 +3018,7 @@
         "group": "food"
       },
       "price": 36000,
-      "imageUrl": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600&q=80",
       "servings": 1,
       "cookMinutes": 12,
       "isAvailable": true,
@@ -3090,7 +3090,7 @@
         "group": "food"
       },
       "price": 18000,
-      "imageUrl": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600&q=80",
       "servings": 1,
       "cookMinutes": 8,
       "isAvailable": true,
@@ -3162,7 +3162,7 @@
         "group": "food"
       },
       "price": 20000,
-      "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600&q=80",
       "servings": 1,
       "cookMinutes": 10,
       "isAvailable": true,
@@ -3234,7 +3234,7 @@
         "group": "food"
       },
       "price": 26000,
-      "imageUrl": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1562967914-608f82629710?w=600&q=80",
       "servings": 1,
       "cookMinutes": 9,
       "isAvailable": true,
@@ -3378,7 +3378,7 @@
         "group": "food"
       },
       "price": 35000,
-      "imageUrl": "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=600&q=80",
       "servings": 1,
       "cookMinutes": 15,
       "isAvailable": true,
@@ -3450,7 +3450,7 @@
         "group": "food"
       },
       "price": 25000,
-      "imageUrl": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1619740455993-9e612b1af08a?w=600&q=80",
       "servings": 1,
       "cookMinutes": 8,
       "isAvailable": true,
@@ -3522,7 +3522,7 @@
         "group": "food"
       },
       "price": 27000,
-      "imageUrl": "https://images.unsplash.com/photo-1619740455993-9e612b1af08a?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1548340748-6d2b7d7da280?w=600&q=80",
       "servings": 1,
       "cookMinutes": 9,
       "isAvailable": true,
@@ -3594,7 +3594,7 @@
         "group": "drink"
       },
       "price": 16000,
-      "imageUrl": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=600&q=80",
       "servings": 1,
       "cookMinutes": 4,
       "isAvailable": true,
@@ -3667,7 +3667,7 @@
         "group": "drink"
       },
       "price": 20000,
-      "imageUrl": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=600&q=80",
       "servings": 1,
       "cookMinutes": 5,
       "isAvailable": true,
@@ -3739,7 +3739,7 @@
         "group": "drink"
       },
       "price": 22000,
-      "imageUrl": "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1661832069381-548d1972eacb?w=600&q=80",
       "servings": 1,
       "cookMinutes": 5,
       "isAvailable": true,
@@ -3811,7 +3811,7 @@
         "group": "drink"
       },
       "price": 14000,
-      "imageUrl": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80",
       "servings": 1,
       "cookMinutes": 4,
       "isAvailable": true,
@@ -3883,7 +3883,7 @@
         "group": "drink"
       },
       "price": 12000,
-      "imageUrl": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1641997825980-cbaf406765db?w=600&q=80",
       "servings": 3,
       "cookMinutes": 5,
       "isAvailable": true,
@@ -3954,7 +3954,7 @@
         "group": "drink"
       },
       "price": 12000,
-      "imageUrl": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1598099968270-f7a302af6d50?w=600&q=80",
       "servings": 3,
       "cookMinutes": 5,
       "isAvailable": true,
@@ -4025,7 +4025,7 @@
         "group": "drink"
       },
       "price": 18000,
-      "imageUrl": "https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80",
       "servings": 1,
       "cookMinutes": 4,
       "isAvailable": true,
@@ -4095,7 +4095,7 @@
         "group": "drink"
       },
       "price": 24000,
-      "imageUrl": "https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80",
       "servings": 1,
       "cookMinutes": 5,
       "isAvailable": true,
@@ -4166,7 +4166,7 @@
         "group": "drink"
       },
       "price": 26000,
-      "imageUrl": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80",
       "servings": 1,
       "cookMinutes": 5,
       "isAvailable": true,
@@ -4238,7 +4238,7 @@
         "group": "drink"
       },
       "price": 28000,
-      "imageUrl": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&q=80",
       "servings": 1,
       "cookMinutes": 6,
       "isAvailable": true,

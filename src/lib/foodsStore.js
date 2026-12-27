@@ -1,6 +1,6 @@
 import fallbackFoodsData from '../data/foods.json'
 
-const STORAGE_KEY = 'sedap_demo_foods_v1'
+const STORAGE_KEY = 'sedap_demo_foods_v2'
 
 function getCategories() {
   return Array.isArray(fallbackFoodsData.categories)
