@@ -1,24 +1,22 @@
-import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
-  Bell,
   LogOut,
   Menu,
   MessageCircle,
   Moon,
-  Search,
   Sun,
 } from 'lucide-react'
 import { PERMISSIONS } from '../../config/permissions'
 import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
 import { getInitials } from '../../lib/format'
+import HeaderSearch from './HeaderSearch'
+import NotificationsPopover from './NotificationsPopover'
 
 export default function Header({ onMenuClick }) {
   const { user, logout, can } = useAuth()
   const { theme, toggleTheme } = useTheme()
   const navigate = useNavigate()
-  const [search, setSearch] = useState('')
 
   const firstName = user?.name ? user.name.split(' ')[0] : 'Xodim'
   const roleName = user?.role?.name || 'Xodim'
@@ -42,17 +40,7 @@ export default function Header({ onMenuClick }) {
             <Menu className="h-5 w-5" />
           </button>
 
-          <div className="relative hidden max-w-md flex-1 sm:block">
-            <input
-              type="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Bu yerdan qidiring..."
-              aria-label="Qidirish"
-              className="h-10 w-full rounded-xl border border-transparent bg-white pl-4 pr-10 text-sm text-[#464255] placeholder-[#A3A3A3] shadow-xs transition focus:border-[#00B074] focus:outline-none dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-400"
-            />
-            <Search className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#A3A3A3]" />
-          </div>
+          <HeaderSearch />
         </div>
 
         {/* O'ng qism: tugmalar va profil */}
@@ -71,17 +59,7 @@ export default function Header({ onMenuClick }) {
             )}
           </button>
 
-          <button
-            type="button"
-            aria-label="Bildirishnomalar"
-            title="Bildirishnomalar"
-            className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-[#2D9CDB]/12 text-[#2D9CDB] transition hover:bg-[#2D9CDB]/20 cursor-pointer"
-          >
-            <Bell className="h-[18px] w-[18px]" />
-            <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#2D9CDB] px-1 text-[10px] font-bold text-white">
-              3
-            </span>
-          </button>
+          <NotificationsPopover />
 
           {can(PERMISSIONS.CHAT_REPLY) && (
             <button
