@@ -3,10 +3,13 @@ import { useNavigate } from 'react-router-dom'
 import {
   ArrowRight,
   ClipboardList,
+  Clock,
   Compass,
   MessageCircle,
   MessageSquareQuote,
   Search,
+  Users,
+  UtensilsCrossed,
   X,
 } from 'lucide-react'
 import { getVisibleNavItems } from '../../config/navigation'
@@ -19,6 +22,42 @@ import { formatCurrency } from '../../lib/format'
 import { StatusBadge } from '../ui'
 
 const MAX_PER_GROUP = 4
+const RECENT_KEY = 'sedap_recent_searches_v1'
+
+function loadRecent() {
+  try {
+    const raw = localStorage.getItem(RECENT_KEY)
+    const parsed = raw ? JSON.parse(raw) : []
+    return Array.isArray(parsed) ? parsed.slice(0, 5) : []
+  } catch {
+    return []
+  }
+}
+
+function saveRecent(list) {
+  try {
+    localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 5)))
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function HighlightText({ text, query }) {
+  const source = String(text || '')
+  const q = query.trim()
+  if (!q) return source
+  const idx = source.toLowerCase().indexOf(q.toLowerCase())
+  if (idx === -1) return source
+  return (
+    <>
+      {source.slice(0, idx)}
+      <mark className="rounded bg-[#00B074]/18 px-0.5 text-inherit dark:bg-[#00B074]/30">
+        {source.slice(idx, idx + q.length)}
+      </mark>
+      {source.slice(idx + q.length)}
+    </>
+  )
+}
 
 export default function HeaderSearch() {
   const { user, can } = useAuth()
@@ -28,12 +67,55 @@ export default function HeaderSearch() {
   const [open, setOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(-1)
+  const [recent, setRecent] = useState(loadRecent)
 
   const containerRef = useRef(null)
   const inputRef = useRef(null)
   const mobileInputRef = useRef(null)
+  const dropdownRef = useRef(null)
 
   const visibleNav = useMemo(() => getVisibleNavItems(user), [user])
+
+  // Orders ichidan unikal taom va mijozlarni ajratib olamiz
+  const { uniqueFoods, uniqueCustomers } = useMemo(() => {
+    const foodMap = new Map()
+    const customerMap = new Map()
+
+    for (const order of ordersData) {
+      if (order.customer?.id && !customerMap.has(order.customer.id)) {
+        customerMap.set(order.customer.id, {
+          id: order.customer.id,
+          name: order.customer.name,
+          phone: order.customer.phone,
+          orderCount: 1,
+          totalSpent: Number(order.total) || 0,
+        })
+      } else if (order.customer?.id) {
+        const c = customerMap.get(order.customer.id)
+        c.orderCount += 1
+        c.totalSpent += Number(order.total) || 0
+      }
+
+      for (const item of order.items || []) {
+        const foodKey = item.foodId ?? item.name
+        if (!foodMap.has(foodKey)) {
+          foodMap.set(foodKey, {
+            id: item.foodId,
+            name: item.name,
+            price: item.price,
+            ordersCount: item.quantity || 1,
+          })
+        } else {
+          foodMap.get(foodKey).ordersCount += item.quantity || 1
+        }
+      }
+    }
+
+    return {
+      uniqueFoods: Array.from(foodMap.values()),
+      uniqueCustomers: Array.from(customerMap.values()),
+    }
+  }, [])
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -50,7 +132,6 @@ export default function HeaderSearch() {
       .slice(0, q ? MAX_PER_GROUP : 5)
       .map((item) => ({
         key: `page-${item.path}`,
-        group: 'Sahifalar',
         title: item.label,
         subtitle: item.path,
         to: item.path,
@@ -59,7 +140,10 @@ export default function HeaderSearch() {
       }))
 
     if (!q) {
-      return { groups: pages.length ? [{ label: 'Tezkor sahifalar', items: pages }] : [], flat: pages }
+      return {
+        groups: pages.length ? [{ label: 'Tezkor sahifalar', items: pages }] : [],
+        flat: pages,
+      }
     }
 
     const orders = can(PERMISSIONS.ORDERS_READ)
@@ -72,13 +156,40 @@ export default function HeaderSearch() {
           .slice(0, MAX_PER_GROUP)
           .map((o) => ({
             key: `order-${o.id}`,
-            group: 'Buyurtmalar',
             title: `#${o.id} · ${o.customer?.name || 'Mijoz'}`,
             subtitle: `${formatCurrency(o.total)} · ${o.customer?.phone || ''}`,
             status: o.status,
             to: `/orders/${o.id}`,
             icon: ClipboardList,
             iconClass: 'bg-[#2D9CDB]/12 text-[#2D9CDB]',
+          }))
+      : []
+
+    const foods = can(PERMISSIONS.FOODS_WRITE)
+      ? uniqueFoods
+          .filter((f) => f.name.toLowerCase().includes(q))
+          .slice(0, MAX_PER_GROUP)
+          .map((f) => ({
+            key: `food-${f.id || f.name}`,
+            title: f.name,
+            subtitle: `${formatCurrency(f.price)} · ${f.ordersCount} ta buyurtmada`,
+            to: f.id ? `/foods/${f.id}` : '/foods',
+            icon: UtensilsCrossed,
+            iconClass: 'bg-orange-100 text-orange-600 dark:bg-orange-500/20 dark:text-orange-300',
+          }))
+      : []
+
+    const customers = can(PERMISSIONS.CUSTOMERS_READ)
+      ? uniqueCustomers
+          .filter((c) => `${c.name} ${c.phone}`.toLowerCase().includes(q))
+          .slice(0, MAX_PER_GROUP)
+          .map((c) => ({
+            key: `customer-${c.id}`,
+            title: c.name,
+            subtitle: `${c.phone} · ${c.orderCount} ta buyurtma`,
+            to: `/customers/${c.id}`,
+            icon: Users,
+            iconClass: 'bg-purple-100 text-purple-600 dark:bg-purple-500/20 dark:text-purple-300',
           }))
       : []
 
@@ -91,7 +202,6 @@ export default function HeaderSearch() {
           .slice(0, MAX_PER_GROUP)
           .map((r) => ({
             key: `review-${r.id}`,
-            group: 'Sharhlar',
             title: `${r.user?.name || 'Mijoz'} · ${r.food?.name || 'Taom'}`,
             subtitle: `${r.rating} ★ · ${r.text || ''}`,
             to: '/reviews',
@@ -109,7 +219,6 @@ export default function HeaderSearch() {
           .slice(0, MAX_PER_GROUP)
           .map((c) => ({
             key: `chat-${c.id}`,
-            group: 'Chat',
             title: c.name,
             subtitle: c.role || c.lastSeen || 'Suhbat',
             to: '/chat',
@@ -121,6 +230,8 @@ export default function HeaderSearch() {
     const groups = [
       pages.length ? { label: 'Sahifalar', items: pages } : null,
       orders.length ? { label: 'Buyurtmalar', items: orders } : null,
+      foods.length ? { label: 'Taomlar', items: foods } : null,
+      customers.length ? { label: 'Mijozlar', items: customers } : null,
       reviews.length ? { label: 'Sharhlar', items: reviews } : null,
       chats.length ? { label: 'Chat', items: chats } : null,
     ].filter(Boolean)
@@ -129,7 +240,7 @@ export default function HeaderSearch() {
       groups,
       flat: groups.flatMap((g) => g.items),
     }
-  }, [query, visibleNav, can])
+  }, [query, visibleNav, can, uniqueFoods, uniqueCustomers])
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -160,8 +271,30 @@ export default function HeaderSearch() {
     return () => document.removeEventListener('mousedown', onClickOutside)
   }, [])
 
+  useEffect(() => {
+    if (activeIndex < 0 || !dropdownRef.current) return
+    const el = dropdownRef.current.querySelector(`[data-search-index="${activeIndex}"]`)
+    if (el) el.scrollIntoView({ block: 'nearest' })
+  }, [activeIndex])
+
+  const rememberQuery = (value) => {
+    const trimmed = value.trim()
+    if (!trimmed) return
+    setRecent((prev) => {
+      const next = [trimmed, ...prev.filter((item) => item.toLowerCase() !== trimmed.toLowerCase())].slice(0, 5)
+      saveRecent(next)
+      return next
+    })
+  }
+
+  const clearRecent = () => {
+    setRecent([])
+    saveRecent([])
+  }
+
   const selectItem = (item) => {
     if (!item) return
+    rememberQuery(query)
     navigate(item.to)
     setOpen(false)
     setMobileOpen(false)
@@ -202,13 +335,49 @@ export default function HeaderSearch() {
   const renderDropdown = () => {
     if (!open) return null
     let runningIndex = -1
+    const showRecent = !query.trim() && recent.length > 0
 
     return (
       <div
+        ref={dropdownRef}
         role="listbox"
         aria-label="Qidiruv natijalari"
         className="absolute top-full left-0 z-50 mt-2 max-h-[70vh] w-full overflow-y-auto rounded-2xl border border-slate-200/80 bg-white p-2 shadow-xl dark:border-slate-700 dark:bg-slate-800"
       >
+        {showRecent && (
+          <div className="mb-2 border-b border-slate-100 px-3 pb-2.5 pt-1 dark:border-slate-700">
+            <div className="mb-1.5 flex items-center justify-between">
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#A3A3A3] dark:text-slate-400">
+                <Clock className="h-3 w-3" />
+                Oxirgi qidiruvlar
+              </span>
+              <button
+                type="button"
+                onClick={clearRecent}
+                className="cursor-pointer text-[11px] font-medium text-[#A3A3A3] hover:text-[#FF5B5B]"
+              >
+                Tozalash
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {recent.map((term) => (
+                <button
+                  key={term}
+                  type="button"
+                  onClick={() => {
+                    setQuery(term)
+                    setActiveIndex(-1)
+                    inputRef.current?.focus()
+                  }}
+                  className="cursor-pointer rounded-full bg-[#F3F2F7] px-2.5 py-1 text-xs font-medium text-[#464255] transition hover:bg-[#00B074]/12 hover:text-[#00B074] dark:bg-slate-700/70 dark:text-slate-200"
+                >
+                  {term}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         {results.groups.length === 0 ? (
           <div className="px-4 py-8 text-center">
             <Search className="mx-auto mb-2 h-6 w-6 text-[#A3A3A3]" />
@@ -237,6 +406,7 @@ export default function HeaderSearch() {
                         key={item.key}
                         type="button"
                         role="option"
+                        data-search-index={idx}
                         aria-selected={isActive}
                         onMouseEnter={() => setActiveIndex(idx)}
                         onClick={() => selectItem(item)}
@@ -254,14 +424,14 @@ export default function HeaderSearch() {
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2">
                             <p className="truncate text-sm font-semibold">
-                              {item.title}
+                              <HighlightText text={item.title} query={query} />
                             </p>
                             {item.status && (
                               <StatusBadge status={item.status} className="shrink-0" />
                             )}
                           </div>
                           <p className="truncate text-xs text-[#A3A3A3] dark:text-slate-400">
-                            {item.subtitle}
+                            <HighlightText text={item.subtitle} query={query} />
                           </p>
                         </div>
                         <ArrowRight className="h-4 w-4 shrink-0 text-[#A3A3A3]" />

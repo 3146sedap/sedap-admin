@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
+  ArrowRight,
   Bell,
+  Check,
   CheckCheck,
   ClipboardList,
   MessageCircle,
   MessageSquareQuote,
+  RotateCcw,
   Trash2,
   X,
 } from 'lucide-react'
@@ -119,6 +122,8 @@ export default function NotificationsPopover() {
     [notifications]
   )
 
+  const hasDismissed = state.dismissedIds.length > 0 && baseNotifications.length > 0
+
   const visibleItems = useMemo(() => {
     if (filter === 'unread') return notifications.filter((n) => n.unread)
     return notifications
@@ -162,6 +167,11 @@ export default function NotificationsPopover() {
         new Set([...prev.dismissedIds, ...notifications.map((n) => n.id)])
       ),
     }))
+  }
+
+  const restoreAll = () => {
+    updateState(() => ({ readIds: [], dismissedIds: [] }))
+    setFilter('all')
   }
 
   useEffect(() => {
@@ -288,6 +298,16 @@ export default function NotificationsPopover() {
                     ? "Barcha bildirishnomalar o'qib chiqilgan."
                     : "Hozircha ro'yxat bo'sh."}
                 </p>
+                {hasDismissed && (
+                  <button
+                    type="button"
+                    onClick={restoreAll}
+                    className="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#00B074]/12 px-3 py-1.5 text-xs font-semibold text-[#00B074] transition hover:bg-[#00B074]/20"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    Qayta tiklash
+                  </button>
+                )}
               </div>
             ) : (
               visibleItems.map((item) => {
@@ -333,19 +353,50 @@ export default function NotificationsPopover() {
                       </div>
                     </button>
 
-                    <button
-                      type="button"
-                      onClick={() => dismiss(item.id)}
-                      aria-label="Bildirishnomani o'chirish"
-                      className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[#A3A3A3] opacity-100 transition hover:bg-slate-200/70 hover:text-[#FF5B5B] sm:opacity-0 sm:group-hover:opacity-100 dark:hover:bg-slate-700"
-                    >
-                      <X className="h-3.5 w-3.5" />
-                    </button>
+                    <div className="flex shrink-0 flex-col gap-1">
+                      {item.unread && (
+                        <button
+                          type="button"
+                          onClick={() => markAsRead(item.id)}
+                          title="O'qilgan deb belgilash"
+                          aria-label="O'qilgan deb belgilash"
+                          className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-lg text-[#00B074] opacity-100 transition hover:bg-[#00B074]/12 sm:opacity-0 sm:group-hover:opacity-100"
+                        >
+                          <Check className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => dismiss(item.id)}
+                        title="O'chirish"
+                        aria-label="Bildirishnomani o'chirish"
+                        className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-lg text-[#A3A3A3] opacity-100 transition hover:bg-slate-200/70 hover:text-[#FF5B5B] sm:opacity-0 sm:group-hover:opacity-100 dark:hover:bg-slate-700"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
                   </div>
                 )
               })
             )}
           </div>
+
+          {/* Pastki havola */}
+          {can(PERMISSIONS.ORDERS_READ) && (
+            <div className="border-t border-slate-100 bg-[#F3F2F7]/50 px-4 py-2.5 dark:border-slate-700 dark:bg-slate-900/40">
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false)
+                  navigate('/orders')
+                }}
+                className="flex w-full cursor-pointer items-center justify-center gap-1.5 text-xs font-semibold text-[#2D9CDB] transition hover:text-[#00B074]"
+              >
+                Barcha buyurtmalarga o&apos;tish
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>
